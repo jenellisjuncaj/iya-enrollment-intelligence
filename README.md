@@ -110,3 +110,10 @@ Use Expand chart on the overview to open a larger modal view. The current applie
 
 Expand chart now applies and validates pending workspace filters before opening. Invalid filters keep the chart closed and show the validation message. The active period, semester selection and program scope are displayed inside the chart.
 
+
+## Compare individual courses
+On Overview, select up to six courses in Compare individual courses. Search by course code or title; searching does not clear selected courses. One color per course shows progression across the applied semesters. Select Fall only, Spring only, or Summer only for like-semester comparisons. Available courses follow the applied period and programs; selections outside that scope are identified and excluded. Choose enrollment, section count, enrollments per section, or utilization. Missing course records create gaps. Click points for section details, expand the comparison, or open the comparison data table. Exact course identities are used; no renumbering or Special Topics equivalence is inferred. Course selections are for the current visit.
+
+
+Course comparisons now default to separate fall, spring and summer panels across academic years. Every selected semester remains available as an alternative. Selected-course buttons allow removal without scrolling the catalog. Missing records remain gaps, single-observation histories remain dots, and enrollment/section axes use whole-number ticks.
+
