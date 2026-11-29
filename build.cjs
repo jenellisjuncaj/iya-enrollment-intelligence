@@ -1,0 +1,1 @@
+const fs=require('node:fs');const data=JSON.parse(fs.readFileSync('data.json','utf8'));fs.writeFileSync('data.js','window.PLANNER_DATA='+JSON.stringify(data).replace(/</g,'\\u003c')+';');console.log('Built browser data for',data.records.length,'sections.');
