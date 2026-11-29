@@ -107,3 +107,6 @@ The Enrollment by semester card offers Semester bars, Chronological line, and Sa
 ## Expanded chart
 Use Expand chart on the overview to open a larger modal view. The current applied filters and chart style are retained, and the chart style can be changed while expanded. Close chart or Escape restores the chart to its original position and returns keyboard focus to Expand chart.
 
+
+Expand chart now applies and validates pending workspace filters before opening. Invalid filters keep the chart closed and show the validation message. The active period, semester selection and program scope are displayed inside the chart.
+
