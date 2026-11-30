@@ -646,10 +646,100 @@
       ],
       "rules": [
         "Intended for USC undergraduate students. Biological and Medical foundations total 8 units: 4 biological science units plus 4 medical science units.",
-        "ACAD 572 is listed in the supplied Catalogue; retain this code pending confirmation rather than replacing it with another course prefix."
+        "ACAD 572 Embedded Computing for Human Performance (4 units) is confirmed by the program manager as an Intersectional course."
       ],
       "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32617",
-      "sourceDocument": "catalogue-sources/health-innovation.pdf"
+      "sourceDocument": "catalogue-sources/health-innovation.pdf",
+      "confirmations": {
+        "acad572": {
+          "confirmed": true,
+          "date": "2026-11-30",
+          "basis": "User confirmation and pasted Catalogue course list"
+        }
+      },
+      "acadPathways": [
+        {
+          "name": "Cross-Training Courses (8 units)",
+          "requiredGroupUnits": 8,
+          "rule": "Complete 8 units from listed courses",
+          "courses": [
+            {
+              "course": "ACAD 176",
+              "title": "Rapid Visualization",
+              "units": 4
+            },
+            {
+              "course": "ACAD 181g",
+              "title": "Disruptive Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 183",
+              "title": "Product Management for Challenge-Based Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 220",
+              "title": "Introduction to Data Innovation and Analytics",
+              "units": 4
+            },
+            {
+              "course": "ACAD 222",
+              "title": "Introduction to Machine Intelligence",
+              "units": 4
+            },
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            },
+            {
+              "course": "ACAD 245",
+              "title": "Fundamentals of Product Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 360",
+              "title": "Design Strategy: Problem Solving for Organizations",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Intersectional Courses (8 units)",
+          "requiredGroupUnits": 8,
+          "rule": "Complete 8 units from listed courses",
+          "courses": [
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            },
+            {
+              "course": "ACAD 260",
+              "title": "Introduction to Healthcare Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 572",
+              "title": "Embedded Computing for Human Performance",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Capstone (4 units)",
+          "requiredGroupUnits": 4,
+          "rule": "Required capstone",
+          "courses": [
+            {
+              "course": "ACAD 432",
+              "title": "Collaborative Prototyping in Health Innovation",
+              "units": 4
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "designing-products",
