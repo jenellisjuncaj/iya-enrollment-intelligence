@@ -125,3 +125,7 @@ Overview displays Student Credit Hours: the sum of enrollment multiplied by repo
 ## Updated rule: missing units default to 1 credit
 At the user's direction, all 234 sections without reported units now use 1 credit. This supersedes earlier documentation about withholding unknown-unit contributions. Original absence is retained as reportedCredits: null and unitsAssumed: true. The units column labels these values as assumed; overview totals and CSV exports disclose assumed sections. Student credit hours and charts now include enrollment multiplied by the assumed 1 credit for those sections. Reported unit values are unchanged. These are planning assumptions, not recovered SIS values.
 
+
+## Student Credit Hours by Semester
+A separate overview section shows enrollment multiplied by section units, summed for each applied semester and program selection. It offers semester bars, chronological lines, same-semester trends, and an expanded dialog. The chart data table includes the number of sections using assumed 1-credit units. Missing source periods remain gaps and in-progress periods are gold. Expand applies valid pending filters before opening.
+
