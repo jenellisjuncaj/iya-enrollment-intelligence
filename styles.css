@@ -36,3 +36,5 @@
 .minor-setup .minor-subsection>div{background:#fff;padding:18px 20px;border-radius:0 0 6px 0}
 .minor-setup .minor-subsection h3{font-size:16px}
 @media(max-width:600px){.minor-setup .minor-subsection{margin-left:12px}.minor-setup .minor-subsection>summary{font-size:15px;padding:15px 12px}.minor-setup .minor-subsection>div{padding:14px 12px}}
+
+.minor-purpose{max-width:1100px;line-height:1.7}.minor-leadership-question{font-size:20px;color:#203f61}.minor-hierarchy{padding:16px 20px;border-left:4px solid #247366;border-radius:5px;background:#edf7f5;color:#185b51}
