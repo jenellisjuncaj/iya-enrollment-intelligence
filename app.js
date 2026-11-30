@@ -53,6 +53,4 @@ const unitsCard=$('unitsCard'),unitsHome=document.createComment('units chart pos
 $('expandUnits').onclick=()=>{filtersAccepted=false;$('periodFilters').requestSubmit();if(!filtersAccepted){$('applyPeriod').focus();return}$('unitsDialogContent').append(unitsCard);$('expandUnits').hidden=true;$('unitsDialog').showModal();$('closeUnits').focus()};
 $('closeUnits').onclick=()=>$('unitsDialog').close();$('unitsDialog').addEventListener('close',()=>{unitsHome.after(unitsCard);$('expandUnits').hidden=false;$('expandUnits').focus()});
 
-$('openMinorPrograms').onclick=()=>{selectPage('minors');$('minorsPage').scrollIntoView({behavior:'smooth',block:'start'})};document.querySelectorAll('[data-minor-index]').forEach(button=>button.onclick=()=>{selectPage('minors');const panel=document.querySelectorAll('.minor-setup')[Number(button.dataset.minorIndex)];panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});panel.querySelector('summary').focus()});
-
 $('expandPlanningSteps').onclick=()=>document.querySelectorAll('#minorPlanningAhead .planning-step').forEach(d=>d.open=true);$('collapsePlanningSteps').onclick=()=>document.querySelectorAll('#minorPlanningAhead .planning-step').forEach(d=>d.open=false);
