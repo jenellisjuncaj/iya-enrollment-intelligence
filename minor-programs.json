@@ -1325,7 +1325,83 @@
         "Additional electives, including in other USC schools, may be considered through student advisement."
       ],
       "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32567",
-      "sourceDocument": "catalogue-sources/disruptive-innovation.pdf"
+      "sourceDocument": "catalogue-sources/disruptive-innovation.pdf",
+      "acadPathways": [
+        {
+          "name": "Required Courses (20 units)",
+          "requiredGroupUnits": 20,
+          "rule": "Complete all required courses",
+          "courses": [
+            {
+              "course": "ACAD 181g",
+              "title": "Disruptive Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 182",
+              "title": "Disruptive Validation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 220",
+              "title": "Introduction to Data Innovation and Analytics",
+              "units": 4
+            },
+            {
+              "course": "ACAD 324g",
+              "title": "The Practice of Design: Ideation to Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 360",
+              "title": "Design Strategy: Problem Solving for Organizations",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (4 units)",
+          "requiredGroupUnits": 4,
+          "rule": "Complete 4 units from listed electives",
+          "courses": [
+            {
+              "course": "ACAD 222",
+              "title": "Introduction to Machine Intelligence",
+              "units": 4
+            },
+            {
+              "course": "ACAD 245",
+              "title": "Fundamentals of Product Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 260",
+              "title": "Introduction to Healthcare Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 274",
+              "title": "Designing Interactive Data Systems",
+              "units": 4
+            },
+            {
+              "course": "ACAD 275",
+              "title": "Dev I",
+              "units": 4
+            },
+            {
+              "course": "ACAD 402",
+              "title": "Modern Brand and Community Playbook",
+              "units": 2
+            },
+            {
+              "course": "ACAD 406",
+              "title": "Purpose-Driven Innovation Incubator",
+              "units": 2
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "digital-experiences",
@@ -1501,7 +1577,83 @@
         "Additional electives, including in other USC schools, may be considered through student advisement."
       ],
       "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32661",
-      "sourceDocument": "catalogue-sources/digital-experiences.pdf"
+      "sourceDocument": "catalogue-sources/digital-experiences.pdf",
+      "acadPathways": [
+        {
+          "name": "Required Courses (16 units)",
+          "requiredGroupUnits": 16,
+          "rule": "Complete all required courses",
+          "courses": [
+            {
+              "course": "ACAD 177",
+              "title": "Digital Toolbox: Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 178",
+              "title": "Digital Toolbox: Motion Graphics",
+              "units": 2
+            },
+            {
+              "course": "ACAD 275",
+              "title": "Dev I",
+              "units": 4
+            },
+            {
+              "course": "ACAD 280",
+              "title": "Information Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 324g",
+              "title": "The Practice of Design: Ideation to Innovation",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (8 units)",
+          "requiredGroupUnits": 8,
+          "rule": "Complete 8 units from listed electives",
+          "courses": [
+            {
+              "course": "ACAD 180",
+              "title": "Digital Toolbox: Audio and Video",
+              "units": 2
+            },
+            {
+              "course": "ACAD 186",
+              "title": "Digital Toolbox: Computational Visual Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 207",
+              "title": "Narrative Technology and the Human Experience",
+              "units": 4
+            },
+            {
+              "course": "ACAD 217",
+              "title": "Extended Reality Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 276",
+              "title": "Dev II",
+              "units": 4
+            },
+            {
+              "course": "ACAD 402",
+              "title": "Modern Brand and Community Playbook",
+              "units": 2
+            },
+            {
+              "course": "ACAD 415",
+              "title": "Dev III: Designing Applications for Emerging Platforms",
+              "units": 4
+            }
+          ]
+        }
+      ]
     }
   ]
 }
