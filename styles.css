@@ -22,3 +22,17 @@
 .minor-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.minor-overview-link{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:20px;border:1px solid #cbd9e9;border-radius:8px;background:#f6f9fd;color:#234b77;cursor:pointer;font:inherit}.minor-overview-link:hover{background:#eaf2fd;border-color:#5383b8}.minor-overview-link strong{font-size:16px}.minor-overview-link>span:last-child{font-size:12px}.minor-overview-link:focus-visible{outline:3px solid #b18b28;outline-offset:2px}
 
 .minor-subsection{border:1px solid #d2deeb;border-radius:8px;margin:16px 0;background:#fbfdff}.minor-setup .minor-subsection>summary{padding:18px 20px;font-size:17px;font-weight:650;color:#233e5e}.minor-setup .minor-subsection>div{padding:0 20px 20px}.minor-subsection>summary:focus-visible{outline:3px solid #b18b28;outline-offset:2px}
+
+/* Nested minor sections: indentation, distinct accents, and secondary heading scale. */
+.minor-setup .minor-subsection{margin:18px 0 18px 30px;border-width:1px 1px 1px 5px;box-shadow:none}
+.minor-setup .minor-pathways{background:#edf7f5;border-color:#98c7bd;border-left-color:#247366}
+.minor-setup .minor-catalogue{background:#fbf5e8;border-color:#ddc994;border-left-color:#94701f}
+.minor-setup .minor-subsection>summary{font-size:16px;font-weight:650;padding:17px 18px}
+.minor-setup .minor-pathways>summary{color:#185b51}
+.minor-setup .minor-catalogue>summary{color:#6b5017}
+.minor-setup .minor-pathways>summary:hover{background:#dfefeb}
+.minor-setup .minor-catalogue>summary:hover{background:#f3e9cf}
+.minor-setup .minor-subsection[open]>summary{border-bottom:1px solid #cbd9d8}
+.minor-setup .minor-subsection>div{background:#fff;padding:18px 20px;border-radius:0 0 6px 0}
+.minor-setup .minor-subsection h3{font-size:16px}
+@media(max-width:600px){.minor-setup .minor-subsection{margin-left:12px}.minor-setup .minor-subsection>summary{font-size:15px;padding:15px 12px}.minor-setup .minor-subsection>div{padding:14px 12px}}
