@@ -644,11 +644,12 @@
           ]
         }
       ],
-      "sourceFile": "catalogue-sources/health-innovation.pdf",
       "rules": [
         "Intended for USC undergraduate students. Biological and Medical foundations total 8 units: 4 biological science units plus 4 medical science units.",
         "ACAD 572 is listed in the supplied Catalogue; retain this code pending confirmation rather than replacing it with another course prefix."
-      ]
+      ],
+      "catalogueUrl": null,
+      "sourceDocument": "catalogue-sources/health-innovation.pdf"
     },
     {
       "id": "designing-products",
@@ -765,8 +766,9 @@
           ]
         }
       ],
-      "sourceFile": "catalogue-sources/designing-products.pdf",
-      "rules": []
+      "rules": [],
+      "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32689",
+      "sourceDocument": "catalogue-sources/designing-products.pdf"
     },
     {
       "id": "xr-design-development",
@@ -923,10 +925,11 @@
           ]
         }
       ],
-      "sourceFile": "catalogue-sources/xr-design-development.pdf",
       "rules": [
         "Technical Core units cannot be double counted toward Elective requirements."
-      ]
+      ],
+      "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32828",
+      "sourceDocument": "catalogue-sources/xr-design-development.pdf"
     },
     {
       "id": "disruptive-innovation",
@@ -1109,10 +1112,11 @@
           ]
         }
       ],
-      "sourceFile": "catalogue-sources/disruptive-innovation.pdf",
       "rules": [
         "Additional electives, including in other USC schools, may be considered through student advisement."
-      ]
+      ],
+      "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32567",
+      "sourceDocument": "catalogue-sources/disruptive-innovation.pdf"
     },
     {
       "id": "digital-experiences",
@@ -1284,10 +1288,11 @@
           ]
         }
       ],
-      "sourceFile": "catalogue-sources/digital-experiences.pdf",
       "rules": [
         "Additional electives, including in other USC schools, may be considered through student advisement."
-      ]
+      ],
+      "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32661",
+      "sourceDocument": "catalogue-sources/digital-experiences.pdf"
     }
   ]
 }
