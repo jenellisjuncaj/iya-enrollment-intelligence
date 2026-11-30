@@ -137,3 +137,5 @@ Minor Programs now has five expandable setup pages, explicit unavailable counts,
 ## Catalogue requirements loaded
 Five user-supplied USC Catalogue 2026-2027 PDFs are now organized under Minor Programs, with source PDFs in catalogue-sources. Requirement groups, course options, Catalogue units, and explicit rules are stored in minor-programs.json and rendered in the pages. Health Innovation totals 28 units; each other minor totals 24 units. Requirements are version-specific. Declared counts, completions, and historical course-demand mappings remain unavailable/unverified. Do not infer student eligibility or substitutions from these pages.
 
+
+The in-progress inclusion checkbox has been removed. Valid selected ranges automatically include 2026–27 records; in-progress labels remain. Apply filters and reversed-range validation remain in use.
