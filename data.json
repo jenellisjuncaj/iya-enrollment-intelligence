@@ -1407,10 +1407,12 @@
       "section": "34105",
       "enrolled": 0,
       "capacity": 40,
-      "credits": null,
+      "credits": 1,
       "unitType": "Variable",
       "session": "068",
-      "source": "https://iya-academic-year-2017-18.netlify.app/"
+      "source": "https://iya-academic-year-2017-18.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2017-18",
@@ -4962,10 +4964,12 @@
       "section": "10220",
       "enrolled": 2,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -4977,10 +4981,12 @@
       "section": "10229",
       "enrolled": 0,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -4992,10 +4998,12 @@
       "section": "10238",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5007,10 +5015,12 @@
       "section": "10239",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5022,10 +5032,12 @@
       "section": "10246",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5037,10 +5049,12 @@
       "section": "10226",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5052,10 +5066,12 @@
       "section": "10227",
       "enrolled": 1,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5067,10 +5083,12 @@
       "section": "10228",
       "enrolled": 0,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5082,10 +5100,12 @@
       "section": "10231",
       "enrolled": 0,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5337,10 +5357,12 @@
       "section": "34176",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5352,10 +5374,12 @@
       "section": "34177",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5367,10 +5391,12 @@
       "section": "34179",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5382,10 +5408,12 @@
       "section": "34181",
       "enrolled": 4,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5397,10 +5425,12 @@
       "section": "34182",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5412,10 +5442,12 @@
       "section": "34183",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5427,10 +5459,12 @@
       "section": "34185",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5442,10 +5476,12 @@
       "section": "34188",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5457,10 +5493,12 @@
       "section": "34190",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5472,10 +5510,12 @@
       "section": "34191",
       "enrolled": 5,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5487,10 +5527,12 @@
       "section": "34193",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -5502,10 +5544,12 @@
       "section": "34194",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6087,10 +6131,12 @@
       "section": "10220",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6117,10 +6163,12 @@
       "section": "10227",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6132,10 +6180,12 @@
       "section": "10228",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6147,10 +6197,12 @@
       "section": "10241",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6177,10 +6229,12 @@
       "section": "10248",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6192,10 +6246,12 @@
       "section": "10249",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6372,10 +6428,12 @@
       "section": "34181",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6387,10 +6445,12 @@
       "section": "34187",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6402,10 +6462,12 @@
       "section": "34191",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6597,10 +6659,12 @@
       "section": "10248",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6612,10 +6676,12 @@
       "section": "10249",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6837,10 +6903,12 @@
       "section": "34184",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6852,10 +6920,12 @@
       "section": "34185",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6867,10 +6937,12 @@
       "section": "34188",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6882,10 +6954,12 @@
       "section": "34189",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6897,10 +6971,12 @@
       "section": "34190",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -6912,10 +6988,12 @@
       "section": "34191",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2020-21.netlify.app/"
+      "source": "https://iya-academic-year-2020-21.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2020-21",
@@ -7347,10 +7425,12 @@
       "section": "10220",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7362,10 +7442,12 @@
       "section": "10229",
       "enrolled": 0,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7377,10 +7459,12 @@
       "section": "10226",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7392,10 +7476,12 @@
       "section": "10227",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7407,10 +7493,12 @@
       "section": "10228",
       "enrolled": 1,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7422,10 +7510,12 @@
       "section": "10231",
       "enrolled": 1,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7437,10 +7527,12 @@
       "section": "10236",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7452,10 +7544,12 @@
       "section": "10237",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7467,10 +7561,12 @@
       "section": "10247",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7482,10 +7578,12 @@
       "section": "10248",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7707,10 +7805,12 @@
       "section": "34181",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -7722,10 +7822,12 @@
       "section": "34191",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8367,10 +8469,12 @@
       "section": "10220",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8397,10 +8501,12 @@
       "section": "10227",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8412,10 +8518,12 @@
       "section": "10228",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8427,10 +8535,12 @@
       "section": "10251",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8442,10 +8552,12 @@
       "section": "10252",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8457,10 +8569,12 @@
       "section": "10253",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8487,10 +8601,12 @@
       "section": "10241",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8517,10 +8633,12 @@
       "section": "10248",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8532,10 +8650,12 @@
       "section": "10249",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8772,10 +8892,12 @@
       "section": "34181",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8787,10 +8909,12 @@
       "section": "34186",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8802,10 +8926,12 @@
       "section": "34191",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8817,10 +8943,12 @@
       "section": "34193",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -8997,10 +9125,12 @@
       "section": "34725",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9012,10 +9142,12 @@
       "section": "34726",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9027,10 +9159,12 @@
       "section": "34727",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9057,10 +9191,12 @@
       "section": "10248",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9072,10 +9208,12 @@
       "section": "10249",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9327,10 +9465,12 @@
       "section": "34181",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9342,10 +9482,12 @@
       "section": "34187",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9357,10 +9499,12 @@
       "section": "34191",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2021-22.netlify.app/"
+      "source": "https://iya-academic-year-2021-22.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2021-22",
@@ -9822,10 +9966,12 @@
       "section": "10287",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -9837,10 +9983,12 @@
       "section": "10291",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -9852,10 +10000,12 @@
       "section": "10292",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -9867,10 +10017,12 @@
       "section": "10288",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -9882,10 +10034,12 @@
       "section": "10289",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -9897,10 +10051,12 @@
       "section": "10298",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -9912,10 +10068,12 @@
       "section": "10299",
       "enrolled": 0,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10167,10 +10325,12 @@
       "section": "34181",
       "enrolled": 8,
       "capacity": 9,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10182,10 +10342,12 @@
       "section": "34186",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10197,10 +10359,12 @@
       "section": "34187",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10212,10 +10376,12 @@
       "section": "34190",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10227,10 +10393,12 @@
       "section": "34191",
       "enrolled": 4,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10242,10 +10410,12 @@
       "section": "34194",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10422,10 +10592,12 @@
       "section": "34800",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10437,10 +10609,12 @@
       "section": "34805",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10452,10 +10626,12 @@
       "section": "34810",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10467,10 +10643,12 @@
       "section": "34815",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10482,10 +10660,12 @@
       "section": "34820",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10947,10 +11127,12 @@
       "section": "10287",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10962,10 +11144,12 @@
       "section": "10288",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10977,10 +11161,12 @@
       "section": "10289",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -10992,10 +11178,12 @@
       "section": "10290",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11322,10 +11510,12 @@
       "section": "34194",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11337,10 +11527,12 @@
       "section": "34181",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11352,10 +11544,12 @@
       "section": "34187",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11367,10 +11561,12 @@
       "section": "34191",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11487,10 +11683,12 @@
       "section": "34800",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11697,10 +11895,12 @@
       "section": "34181",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11712,10 +11912,12 @@
       "section": "34186",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11727,10 +11929,12 @@
       "section": "34187",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11742,10 +11946,12 @@
       "section": "34190",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2022-23",
@@ -11757,10 +11963,12 @@
       "section": "34191",
       "enrolled": 4,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2022-23.netlify.app/"
+      "source": "https://iya-academic-year-2022-23.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12147,10 +12355,12 @@
       "section": "10288",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12162,10 +12372,12 @@
       "section": "10289",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12177,10 +12389,12 @@
       "section": "10290",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12192,10 +12406,12 @@
       "section": "10291",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12222,10 +12438,12 @@
       "section": "10298",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12447,10 +12665,12 @@
       "section": "34181",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12462,10 +12682,12 @@
       "section": "34182",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12477,10 +12699,12 @@
       "section": "34186",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12492,10 +12716,12 @@
       "section": "34187",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12507,10 +12733,12 @@
       "section": "34192",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12522,10 +12750,12 @@
       "section": "34194",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -12987,10 +13217,12 @@
       "section": "10284",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13002,10 +13234,12 @@
       "section": "10285",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13017,10 +13251,12 @@
       "section": "10287",
       "enrolled": 7,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13032,10 +13268,12 @@
       "section": "10288",
       "enrolled": 3,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13047,10 +13285,12 @@
       "section": "10289",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13062,10 +13302,12 @@
       "section": "10293",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13317,10 +13559,12 @@
       "section": "34179",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13332,10 +13576,12 @@
       "section": "34183",
       "enrolled": 4,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13347,10 +13593,12 @@
       "section": "34184",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13362,10 +13610,12 @@
       "section": "34187",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13377,10 +13627,12 @@
       "section": "34190",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13392,10 +13644,12 @@
       "section": "34192",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13407,10 +13661,12 @@
       "section": "34193",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13437,10 +13693,12 @@
       "section": "34800",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13452,10 +13710,12 @@
       "section": "10277",
       "enrolled": 0,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13467,10 +13727,12 @@
       "section": "10276",
       "enrolled": 0,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2023-24",
@@ -13602,10 +13864,12 @@
       "section": "34172",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2023-24.netlify.app/"
+      "source": "https://iya-academic-year-2023-24.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -13917,10 +14181,12 @@
       "section": "10259",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -13932,10 +14198,12 @@
       "section": "10276",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -13992,10 +14260,12 @@
       "section": "10288",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14007,10 +14277,12 @@
       "section": "10289",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14337,10 +14609,12 @@
       "section": "34181",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14352,10 +14626,12 @@
       "section": "34182",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14367,10 +14643,12 @@
       "section": "34183",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14382,10 +14660,12 @@
       "section": "34184",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14397,10 +14677,12 @@
       "section": "34185",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14412,10 +14694,12 @@
       "section": "34186",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14427,10 +14711,12 @@
       "section": "34187",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14442,10 +14728,12 @@
       "section": "34188",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14742,10 +15030,12 @@
       "section": "10290",
       "enrolled": 4,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14817,10 +15107,12 @@
       "section": "10288",
       "enrolled": 2,
       "capacity": 6,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14832,10 +15124,12 @@
       "section": "10291",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14847,10 +15141,12 @@
       "section": "10292",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14862,10 +15158,12 @@
       "section": "10293",
       "enrolled": 7,
       "capacity": 11,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -14877,10 +15175,12 @@
       "section": "10295",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15237,10 +15537,12 @@
       "section": "34183",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15252,10 +15554,12 @@
       "section": "34173",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15267,10 +15571,12 @@
       "section": "34174",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15282,10 +15588,12 @@
       "section": "34175",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15297,10 +15605,12 @@
       "section": "34176",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15312,10 +15622,12 @@
       "section": "34177",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15327,10 +15639,12 @@
       "section": "34178",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15342,10 +15656,12 @@
       "section": "34179",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15357,10 +15673,12 @@
       "section": "34180",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15402,10 +15720,12 @@
       "section": "10297",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15417,10 +15737,12 @@
       "section": "10276",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15432,10 +15754,12 @@
       "section": "10296",
       "enrolled": 2,
       "capacity": 4,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15507,10 +15831,12 @@
       "section": "34182",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15522,10 +15848,12 @@
       "section": "34171",
       "enrolled": 0,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15537,10 +15865,12 @@
       "section": "34173",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15552,10 +15882,12 @@
       "section": "34174",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15567,10 +15899,12 @@
       "section": "34175",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15582,10 +15916,12 @@
       "section": "34176",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15597,10 +15933,12 @@
       "section": "34177",
       "enrolled": 3,
       "capacity": 4,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15612,10 +15950,12 @@
       "section": "34178",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15627,10 +15967,12 @@
       "section": "34180",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -15642,10 +15984,12 @@
       "section": "34179",
       "enrolled": 5,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2024-25.netlify.app/"
+      "source": "https://iya-academic-year-2024-25.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2024-25",
@@ -16017,10 +16361,12 @@
       "section": "10259",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16032,10 +16378,12 @@
       "section": "10276",
       "enrolled": 5,
       "capacity": 6,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16332,10 +16680,12 @@
       "section": "34189",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16347,10 +16697,12 @@
       "section": "34190",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16362,10 +16714,12 @@
       "section": "34172",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16377,10 +16731,12 @@
       "section": "34173",
       "enrolled": 0,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16392,10 +16748,12 @@
       "section": "34174",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16407,10 +16765,12 @@
       "section": "34175",
       "enrolled": 3,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16422,10 +16782,12 @@
       "section": "34181",
       "enrolled": 1,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16887,10 +17249,12 @@
       "section": "10276",
       "enrolled": 8,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16902,10 +17266,12 @@
       "section": "10277",
       "enrolled": 3,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16962,10 +17328,12 @@
       "section": "10289",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16977,10 +17345,12 @@
       "section": "10291",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -16992,10 +17362,12 @@
       "section": "10292",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17232,10 +17604,12 @@
       "section": "34172",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17247,10 +17621,12 @@
       "section": "34173",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17262,10 +17638,12 @@
       "section": "34174",
       "enrolled": 2,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17277,10 +17655,12 @@
       "section": "34175",
       "enrolled": 1,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17292,10 +17672,12 @@
       "section": "34176",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17307,10 +17689,12 @@
       "section": "34177",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17322,10 +17706,12 @@
       "section": "34178",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17337,10 +17723,12 @@
       "section": "34179",
       "enrolled": 1,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17352,10 +17740,12 @@
       "section": "34180",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17367,10 +17757,12 @@
       "section": "34183",
       "enrolled": 2,
       "capacity": 4,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17382,10 +17774,12 @@
       "section": "34186",
       "enrolled": 1,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17397,10 +17791,12 @@
       "section": "34187",
       "enrolled": 0,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17592,10 +17988,12 @@
       "section": "10258",
       "enrolled": 14,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17607,10 +18005,12 @@
       "section": "10260",
       "enrolled": 2,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17622,10 +18022,12 @@
       "section": "10262",
       "enrolled": 0,
       "capacity": 5,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17637,10 +18039,12 @@
       "section": "10263",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17652,10 +18056,12 @@
       "section": "10259",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17712,10 +18118,12 @@
       "section": "34172",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17727,10 +18135,12 @@
       "section": "34173",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2025-26",
@@ -17742,10 +18152,12 @@
       "section": "34174",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2025-26.netlify.app/"
+      "source": "https://iya-academic-year-2025-26.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18132,10 +18544,12 @@
       "section": "10259",
       "enrolled": 10,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18192,10 +18606,12 @@
       "section": "10288",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18207,10 +18623,12 @@
       "section": "10289",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18222,10 +18640,12 @@
       "section": "10290",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18252,10 +18672,12 @@
       "section": "10295",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18597,10 +19019,12 @@
       "section": "34172",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18612,10 +19036,12 @@
       "section": "34173",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18627,10 +19053,12 @@
       "section": "34174",
       "enrolled": 2,
       "capacity": 2,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18642,10 +19070,12 @@
       "section": "34175",
       "enrolled": 3,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18762,10 +19192,12 @@
       "section": "34176",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18777,10 +19209,12 @@
       "section": "10296",
       "enrolled": 0,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18792,10 +19226,12 @@
       "section": "10297",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18807,10 +19243,12 @@
       "section": "10298",
       "enrolled": 3,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18822,10 +19260,12 @@
       "section": "10299",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18837,10 +19277,12 @@
       "section": "10291",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18852,10 +19294,12 @@
       "section": "10255",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18867,10 +19311,12 @@
       "section": "34180",
       "enrolled": 5,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18882,10 +19328,12 @@
       "section": "34181",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18897,10 +19345,12 @@
       "section": "10258",
       "enrolled": 3,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18912,10 +19362,12 @@
       "section": "34099",
       "enrolled": 2,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18927,10 +19379,12 @@
       "section": "34097",
       "enrolled": 0,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18942,10 +19396,12 @@
       "section": "10261",
       "enrolled": 0,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18957,10 +19413,12 @@
       "section": "10262",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18972,10 +19430,12 @@
       "section": "34096",
       "enrolled": 3,
       "capacity": 20,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -18987,10 +19447,12 @@
       "section": "10263",
       "enrolled": 3,
       "capacity": 3,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -19392,10 +19854,12 @@
       "section": "34173",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -19932,10 +20396,12 @@
       "section": "10276",
       "enrolled": 1,
       "capacity": 10,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     },
     {
       "year": "2026-27",
@@ -19992,10 +20458,12 @@
       "section": "10289",
       "enrolled": 1,
       "capacity": 1,
-      "credits": null,
+      "credits": 1,
       "unitType": null,
       "session": null,
-      "source": "https://iya-academic-year-2026-27.netlify.app/"
+      "source": "https://iya-academic-year-2026-27.netlify.app/",
+      "reportedCredits": null,
+      "unitsAssumed": true
     }
   ],
   "sources": [
@@ -20428,5 +20896,6 @@
       "sourceType": "USC API snapshot",
       "excluded": null
     }
-  ]
+  ],
+  "unitAssumption": "Missing reported course units default to 1 credit at user direction; assumed values are not reported SIS units."
 }

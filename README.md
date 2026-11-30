@@ -117,3 +117,11 @@ On Overview, select up to six courses in Compare individual courses. Search by c
 
 Course comparisons now default to separate fall, spring and summer panels across academic years. Every selected semester remains available as an alternative. Selected-course buttons allow removal without scrolling the catalog. Missing records remain gaps, single-observation histories remain dots, and enrollment/section axes use whole-number ticks.
 
+
+## Units and student credit hours
+Overview displays Student Credit Hours: the sum of enrollment multiplied by reported section course units. Totals are labeled partial when enrolled sections have unavailable fixed units. Course review displays reported Course units and labels partial credit-hour subtotals. CSV exports include units. Unknown units are not inferred from other terms or treated as known zero. Source snapshots may differ from newer annual dashboards.
+
+
+## Updated rule: missing units default to 1 credit
+At the user's direction, all 234 sections without reported units now use 1 credit. This supersedes earlier documentation about withholding unknown-unit contributions. Original absence is retained as reportedCredits: null and unitsAssumed: true. The units column labels these values as assumed; overview totals and CSV exports disclose assumed sections. Student credit hours and charts now include enrollment multiplied by the assumed 1 credit for those sections. Reported unit values are unchanged. These are planning assumptions, not recovered SIS values.
+
