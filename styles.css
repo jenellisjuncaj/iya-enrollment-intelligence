@@ -78,3 +78,11 @@
 @media(max-width:650px){.planning-main-summary{padding:18px;align-items:flex-start}.planning-main-summary>.badge{display:none}.planning-main-body{padding:16px}.planning-main-body .planning-step{margin-left:6px}.planning-data>summary>span{display:block;margin:6px 0 0}}
 
 .participation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.participation-heading h3{margin:0;font-size:18px}.minor-participation-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 22px}.minor-participation-table caption{text-align:left;font-weight:650;font-size:15px;color:#294765;padding:8px 0 12px}.minor-participation-table th:not(:first-child){text-align:right}.minor-participation-table tfoot{background:#eaf1f9;font-weight:750;color:#203f61}.participation-scope{margin:16px 0 0;border-top:1px solid #dce5ef;padding-top:14px}.participation-scope summary{font-size:12px;color:#426383;cursor:pointer}.participation-scope>div{font-size:12px;color:#62758a;line-height:1.7;max-width:1000px}@media(max-width:700px){.minor-participation-kpis{grid-template-columns:1fr}}
+/* Larger participation table typography */
+.minor-participation-table caption{font-size:20px;line-height:1.4;padding-bottom:16px}
+.minor-participation-table th{font-size:15px;line-height:1.5}
+.minor-participation-table td{font-size:18px;line-height:1.55}
+.minor-participation-table th,.minor-participation-table td{padding:16px 18px}
+.minor-participation-table tfoot th,.minor-participation-table tfoot td{font-size:18px;font-weight:750}
+#minorsPage .table-wrap:has(.minor-participation-table)+p.fine{font-size:14px;line-height:1.65}
+@media(max-width:700px){.minor-participation-table td{font-size:16px}.minor-participation-table th{font-size:14px}.minor-participation-table th,.minor-participation-table td{padding:14px}.minor-participation-table{min-width:650px}}
