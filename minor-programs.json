@@ -858,7 +858,63 @@
       ],
       "rules": [],
       "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32689",
-      "sourceDocument": "catalogue-sources/designing-products.pdf"
+      "sourceDocument": "catalogue-sources/designing-products.pdf",
+      "acadPathways": [
+        {
+          "name": "Required Courses (16 units)",
+          "requiredGroupUnits": 16,
+          "rule": "Complete all required courses",
+          "courses": [
+            {
+              "course": "ACAD 176",
+              "title": "Rapid Visualization",
+              "units": 4
+            },
+            {
+              "course": "ACAD 245",
+              "title": "Fundamentals of Product Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 444",
+              "title": "Designing Products for Industry",
+              "units": 4
+            },
+            {
+              "course": "ACAD 445",
+              "title": "Designing Products For Licensing",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (8 units)",
+          "requiredGroupUnits": 8,
+          "rule": "Complete 8 units from listed electives",
+          "courses": [
+            {
+              "course": "ACAD 188",
+              "title": "Modeling Products with Solidworks",
+              "units": 2
+            },
+            {
+              "course": "ACAD 189",
+              "title": "3D Tools for Product Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 190",
+              "title": "Making with Materials",
+              "units": 2
+            },
+            {
+              "course": "ACAD 288",
+              "title": "Constructing Digital Worlds",
+              "units": 4
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "xr-design-development",
