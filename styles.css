@@ -38,3 +38,19 @@
 @media(max-width:600px){.minor-setup .minor-subsection{margin-left:12px}.minor-setup .minor-subsection>summary{font-size:15px;padding:15px 12px}.minor-setup .minor-subsection>div{padding:14px 12px}}
 
 .minor-purpose{max-width:1100px;line-height:1.7}.minor-leadership-question{font-size:20px;color:#203f61}.minor-hierarchy{padding:16px 20px;border-left:4px solid #247366;border-radius:5px;background:#edf7f5;color:#185b51}
+
+/* Leadership brief */
+#minorsPage>.card:first-child{padding:26px 28px;background:#fff;border-top:3px solid #315d87}
+#minorsPage>.card:first-child>h2{font-size:25px;line-height:1.25;margin:9px 0 12px}
+.minor-purpose.minor-brief{max-width:none;line-height:1.55}
+.minor-brief-description{font-size:14px;color:#52667d;max-width:850px;margin:0 0 22px}
+.minor-brief-objective{padding:18px 22px;background:#f0f5fa;border:1px solid #dce6ef;border-left:4px solid #315d87;border-radius:6px}
+.minor-brief-label{display:block;font-size:10px;line-height:1.4;letter-spacing:1.5px;font-weight:750;color:#58718b}
+.minor-brief-objective>p{font-size:18px;font-weight:600;line-height:1.45;color:#203c58;max-width:950px;margin:8px 0 0}
+.minor-brief-flow{padding:22px 0 0}
+.minor-brief-flow>ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;padding:0;margin:10px 0 0;counter-reset:minor-flow}
+.minor-brief-flow li{display:flex;align-items:center;font-size:12px;font-weight:600;color:#334f6b;counter-increment:minor-flow}
+.minor-brief-flow li::before{content:counter(minor-flow);width:22px;height:22px;display:inline-flex;justify-content:center;align-items:center;border:1px solid #cedce8;border-radius:50%;background:#f4f8fb;color:#365c7f;font-size:10px;margin-right:7px;flex-shrink:0}
+.minor-brief-flow li:not(:last-child)::after{content:'→';margin:0 14px;color:#90a4b7;font-size:15px;font-weight:400}
+.minor-brief-note{font-size:12px;color:#62758a;line-height:1.6;max-width:1000px;margin:16px 0 22px;padding-bottom:18px;border-bottom:1px solid #e3eaf1}
+@media(max-width:650px){#minorsPage>.card:first-child{padding:20px}.minor-brief-objective{padding:16px}.minor-brief-objective>p{font-size:16px}.minor-brief-flow>ol{display:grid;gap:10px}.minor-brief-flow li:not(:last-child)::after{content:none}}
