@@ -1075,7 +1075,70 @@
         "Technical Core units cannot be double counted toward Elective requirements."
       ],
       "catalogueUrl": "https://catalogue.usc.edu/preview_program.php?catoid=22&poid=32828",
-      "sourceDocument": "catalogue-sources/xr-design-development.pdf"
+      "sourceDocument": "catalogue-sources/xr-design-development.pdf",
+      "acadPathways": [
+        {
+          "name": "Required Courses (8 units)",
+          "requiredGroupUnits": 8,
+          "rule": "Complete both required courses",
+          "courses": [
+            {
+              "course": "ACAD 217",
+              "title": "Extended Reality Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 281",
+              "title": "Constructing Experiences",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Technical Core (4 units)",
+          "requiredGroupUnits": 4,
+          "rule": "Complete 4 units from listed courses",
+          "courses": [
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (12 units)",
+          "requiredGroupUnits": 12,
+          "rule": "Complete 12 units; Technical Core units cannot also count as electives",
+          "courses": [
+            {
+              "course": "ACAD 177",
+              "title": "Digital Toolbox: Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 178",
+              "title": "Digital Toolbox: Motion Graphics",
+              "units": 2
+            },
+            {
+              "course": "ACAD 180",
+              "title": "Digital Toolbox: Audio and Video",
+              "units": 2
+            },
+            {
+              "course": "ACAD 207",
+              "title": "Narrative Technology and the Human Experience",
+              "units": 4
+            },
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "disruptive-innovation",
