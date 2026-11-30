@@ -1,0 +1,50 @@
+{
+  "asOf": "2026-11-20T10:25:25-08:00",
+  "source": "Advise USC Active IYA Minors export",
+  "scope": "Five current minors",
+  "uniqueStudents": 163,
+  "declarations": 167,
+  "expectedSpring2027UniqueStudents": 37,
+  "expectedSpring2027Declarations": 37,
+  "programs": [
+    {
+      "name": "Disruptive Innovation",
+      "declarations": 48,
+      "expectedSpring2027": 8
+    },
+    {
+      "name": "Designing Products",
+      "declarations": 47,
+      "expectedSpring2027": 7
+    },
+    {
+      "name": "Designing for Digital Experiences",
+      "declarations": 29,
+      "expectedSpring2027": 11
+    },
+    {
+      "name": "Health Innovation",
+      "declarations": 24,
+      "expectedSpring2027": 5
+    },
+    {
+      "name": "Extended Reality Design and Development",
+      "declarations": 19,
+      "expectedSpring2027": 6
+    }
+  ],
+  "allExport": {
+    "declarations": 170,
+    "uniqueStudents": 166,
+    "otherPrograms": [
+      {
+        "name": "Designing for Live Experiences",
+        "declarations": 1
+      },
+      {
+        "name": "Designing Multimedia Experiences",
+        "declarations": 2
+      }
+    ]
+  }
+}
