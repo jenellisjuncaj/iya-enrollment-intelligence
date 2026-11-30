@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": 1,
+  "notes": "Program names supplied by user. Requirements and counts await verification. Empty arrays mean unavailable, not zero.",
+  "programs": [
+    {
+      "id": "health-innovation",
+      "name": "Health Innovation Minor",
+      "status": "Catalogue requirements loaded; participation data unavailable",
+      "courseMappings": [
+        {
+          "course": "BISC 220Lg",
+          "requirementGroup": "Biological Science Requirement (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "BISC 221Lg",
+          "requirementGroup": "Biological Science Requirement (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 315",
+          "requirementGroup": "Medical Science Requirement (4 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 355",
+          "requirementGroup": "Medical Science Requirement (4 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 360",
+          "requirementGroup": "Medical Science Requirement (4 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 440",
+          "requirementGroup": "Medical Science Requirement (4 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 445",
+          "requirementGroup": "Medical Science Requirement (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 450",
+          "requirementGroup": "Medical Science Requirement (4 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 176",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 181g",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 183",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 220",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 222",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 230",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 245",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 360",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "BME 415",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "BKN 610L",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "BKN 611L",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "DANC 305g",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "DANC 362",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "HP 200",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "HP 300",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "HP 446",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 220",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "MEDS 225",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "PPD 202",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "PPD 205",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "PPD 325",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "RXRS 406",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "RXRS 416",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "RXRS 417",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "RXRS 418",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "RXRS 422",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 110",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 210",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 323",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 417",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 506",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 605",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 631",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 637",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 638",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 644",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 645",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "SOWK 660",
+          "requirementGroup": "Cross-Training Courses (8 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 230",
+          "requirementGroup": "Intersectional Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 260",
+          "requirementGroup": "Intersectional Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 572",
+          "requirementGroup": "Intersectional Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "BME 415",
+          "requirementGroup": "Intersectional Courses (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "BPSI 411",
+          "requirementGroup": "Intersectional Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "RXRS 416",
+          "requirementGroup": "Intersectional Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "RXRS 418",
+          "requirementGroup": "Intersectional Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 432",
+          "requirementGroup": "Capstone (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        }
+      ],
+      "declaredCounts": [],
+      "completionCounts": [],
+      "catalogueYear": "2026-27",
+      "totalRequiredUnits": 28,
+      "totalUnitsBasis": "Explicit Catalogue total",
+      "requirementGroups": [
+        {
+          "name": "Biological Science Requirement (4 units)",
+          "requiredUnits": 4,
+          "rule": "Choose one course",
+          "courses": [
+            {
+              "course": "BISC 220Lg",
+              "title": "General Biology: Cell Biology and Physiology",
+              "units": 4
+            },
+            {
+              "course": "BISC 221Lg",
+              "title": "Advanced General Biology: Cell Biology and Physiology",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Medical Science Requirement (4 units)",
+          "requiredUnits": 4,
+          "rule": "Complete 4 units",
+          "courses": [
+            {
+              "course": "MEDS 315",
+              "title": "Human Anatomy, Physiology, and the Technology of Medicine",
+              "units": 2
+            },
+            {
+              "course": "MEDS 355",
+              "title": "Skeletal Biology and Pathology",
+              "units": 2
+            },
+            {
+              "course": "MEDS 360",
+              "title": "Bench to Bedside: Application of the Basic Sciences",
+              "units": 2
+            },
+            {
+              "course": "MEDS 440",
+              "title": "Introduction to Surgical Principles",
+              "units": 2
+            },
+            {
+              "course": "MEDS 445",
+              "title": "Cancer: Biology, Prevention and Therapy from the Bench to the Bedside",
+              "units": 4
+            },
+            {
+              "course": "MEDS 450",
+              "title": "OB/GYN: The Medicine and Surgery of Reproduction",
+              "units": 2
+            }
+          ]
+        },
+        {
+          "name": "Cross-Training Courses (8 units)",
+          "requiredUnits": 8,
+          "rule": "Complete 8 units from listed courses",
+          "courses": [
+            {
+              "course": "ACAD 176",
+              "title": "Rapid Visualization",
+              "units": 4
+            },
+            {
+              "course": "ACAD 181g",
+              "title": "Disruptive Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 183",
+              "title": "Product Management for Challenge-Based Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 220",
+              "title": "Introduction to Data Innovation and Analytics",
+              "units": 4
+            },
+            {
+              "course": "ACAD 222",
+              "title": "Introduction to Machine Intelligence",
+              "units": 4
+            },
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            },
+            {
+              "course": "ACAD 245",
+              "title": "Fundamentals of Product Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 360",
+              "title": "Design Strategy: Problem Solving for Organizations",
+              "units": 4
+            },
+            {
+              "course": "BME 415",
+              "title": "Regulation of Medical Products",
+              "units": 2
+            },
+            {
+              "course": "BKN 610L",
+              "title": "Technology in Sport: Field Assessment of Athlete Performance",
+              "units": 2
+            },
+            {
+              "course": "BKN 611L",
+              "title": "Technology in Sport: Physiological Assessments",
+              "units": 2
+            },
+            {
+              "course": "DANC 305g",
+              "title": "Dance Science: Analysis of Dance Movement",
+              "units": 4
+            },
+            {
+              "course": "DANC 362",
+              "title": "Pilates Mat Training",
+              "units": 2
+            },
+            {
+              "course": "HP 200",
+              "title": "Introduction to Health Promotion and Disease Prevention",
+              "units": 4
+            },
+            {
+              "course": "HP 300",
+              "title": "Principles of Human Behavior",
+              "units": 4
+            },
+            {
+              "course": "HP 446",
+              "title": "Poisons, People, and Politics",
+              "units": 4
+            },
+            {
+              "course": "MEDS 220",
+              "title": "Healthcare Foundations: Core Concepts and Terminology",
+              "units": 2
+            },
+            {
+              "course": "MEDS 225",
+              "title": "Introduction to Professionalism and the Practice of Medicine",
+              "units": 2
+            },
+            {
+              "course": "PPD 202",
+              "title": "Health and Health Care in America Today",
+              "units": 2
+            },
+            {
+              "course": "PPD 205",
+              "title": "Introduction to Health Policy and Law",
+              "units": 2
+            },
+            {
+              "course": "PPD 325",
+              "title": "Fundamentals of Health Policy and Management",
+              "units": 4
+            },
+            {
+              "course": "RXRS 406",
+              "title": "Clinical Pharmacology and Medication Management",
+              "units": 4
+            },
+            {
+              "course": "RXRS 416",
+              "title": "Medical Products: From Idea to Market",
+              "units": 4
+            },
+            {
+              "course": "RXRS 417",
+              "title": "Food Safety: The Good, The Bad and The Deadly",
+              "units": 4
+            },
+            {
+              "course": "RXRS 418",
+              "title": "More than Prescriptions: An Integrative Approach to Modern Healthcare",
+              "units": 4
+            },
+            {
+              "course": "RXRS 422",
+              "title": "Regulation, Guidance and Control of Medical Products",
+              "units": 2
+            },
+            {
+              "course": "SOWK 110",
+              "title": "Thriving: Connecting Wellness, Identity and Systems",
+              "units": 4
+            },
+            {
+              "course": "SOWK 210",
+              "title": "Global Well-being and Human Performance",
+              "units": 4
+            },
+            {
+              "course": "SOWK 323",
+              "title": "Intercultural Coaching, Care Coordination and Perspectives",
+              "units": 4
+            },
+            {
+              "course": "SOWK 417",
+              "title": "Introduction to Substance Use Disorders and Recovery",
+              "units": 4
+            },
+            {
+              "course": "SOWK 506",
+              "title": "Human Behavior and the Social Environment",
+              "units": 3
+            },
+            {
+              "course": "SOWK 605",
+              "title": "Human Development and Mental Health",
+              "units": 3
+            },
+            {
+              "course": "SOWK 631",
+              "title": "Advanced Theories and Clinical Interventions in Health Care",
+              "units": 3
+            },
+            {
+              "course": "SOWK 637",
+              "title": "Assessing Wellness to Improve Recovery in Integrated Care",
+              "units": 3
+            },
+            {
+              "course": "SOWK 638",
+              "title": "Policy in Integrated Care",
+              "units": 3
+            },
+            {
+              "course": "SOWK 644",
+              "title": "Explanatory Theories of Health and Mental Health",
+              "units": 3
+            },
+            {
+              "course": "SOWK 645",
+              "title": "Clinical Interventions: Evidence Based Practice in Health and Mental Health Settings",
+              "units": 3
+            },
+            {
+              "course": "SOWK 660",
+              "title": "Health Care Delivery Systems: Planning for Health and Social Services",
+              "units": 3
+            }
+          ]
+        },
+        {
+          "name": "Intersectional Courses (8 units)",
+          "requiredUnits": 8,
+          "rule": "Complete 8 units from listed courses",
+          "courses": [
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            },
+            {
+              "course": "ACAD 260",
+              "title": "Introduction to Healthcare Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 572",
+              "title": "Embedded Computing for Human Performance",
+              "units": 4
+            },
+            {
+              "course": "BME 415",
+              "title": "Regulation of Medical Products",
+              "units": 2
+            },
+            {
+              "course": "BPSI 411",
+              "title": "Biopharmaceutical Marketing Analysis and Strategy",
+              "units": 4
+            },
+            {
+              "course": "RXRS 416",
+              "title": "Medical Products: From Idea to Market",
+              "units": 4
+            },
+            {
+              "course": "RXRS 418",
+              "title": "More than Prescriptions: An Integrative Approach to Modern Healthcare",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Capstone (4 units)",
+          "requiredUnits": 4,
+          "rule": "Required capstone",
+          "courses": [
+            {
+              "course": "ACAD 432",
+              "title": "Collaborative Prototyping in Health Innovation",
+              "units": 4
+            }
+          ]
+        }
+      ],
+      "sourceFile": "catalogue-sources/health-innovation.pdf",
+      "rules": [
+        "Intended for USC undergraduate students. Biological and Medical foundations total 8 units: 4 biological science units plus 4 medical science units.",
+        "ACAD 572 is listed in the supplied Catalogue; retain this code pending confirmation rather than replacing it with another course prefix."
+      ]
+    },
+    {
+      "id": "designing-products",
+      "name": "Designing Products Minor",
+      "status": "Catalogue requirements loaded; participation data unavailable",
+      "courseMappings": [
+        {
+          "course": "ACAD 176",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 245",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 444",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 445",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 188",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 189",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 190",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 288",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        }
+      ],
+      "declaredCounts": [],
+      "completionCounts": [],
+      "catalogueYear": "2026-27",
+      "totalRequiredUnits": 24,
+      "totalUnitsBasis": "Sum of Catalogue requirement-group units",
+      "requirementGroups": [
+        {
+          "name": "Required Courses (16 units)",
+          "requiredUnits": 16,
+          "rule": "Complete all required courses",
+          "courses": [
+            {
+              "course": "ACAD 176",
+              "title": "Rapid Visualization",
+              "units": 4
+            },
+            {
+              "course": "ACAD 245",
+              "title": "Fundamentals of Product Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 444",
+              "title": "Designing Products for Industry",
+              "units": 4
+            },
+            {
+              "course": "ACAD 445",
+              "title": "Designing Products For Licensing",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (8 units)",
+          "requiredUnits": 8,
+          "rule": "Complete 8 units from listed electives",
+          "courses": [
+            {
+              "course": "ACAD 188",
+              "title": "Modeling Products with Solidworks",
+              "units": 2
+            },
+            {
+              "course": "ACAD 189",
+              "title": "3D Tools for Product Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 190",
+              "title": "Making with Materials",
+              "units": 2
+            },
+            {
+              "course": "ACAD 288",
+              "title": "Constructing Digital Worlds",
+              "units": 4
+            }
+          ]
+        }
+      ],
+      "sourceFile": "catalogue-sources/designing-products.pdf",
+      "rules": []
+    },
+    {
+      "id": "xr-design-development",
+      "name": "Extended Reality Design and Development Minor",
+      "status": "Catalogue requirements loaded; participation data unavailable",
+      "courseMappings": [
+        {
+          "course": "ACAD 217",
+          "requirementGroup": "Required Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 281",
+          "requirementGroup": "Required Courses (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 230",
+          "requirementGroup": "Technical Core (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "IDSN 539",
+          "requirementGroup": "Technical Core (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 177",
+          "requirementGroup": "Electives (12 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 178",
+          "requirementGroup": "Electives (12 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 180",
+          "requirementGroup": "Electives (12 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 207",
+          "requirementGroup": "Electives (12 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 230",
+          "requirementGroup": "Electives (12 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "IDSN 537",
+          "requirementGroup": "Electives (12 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "IDSN 539",
+          "requirementGroup": "Electives (12 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        }
+      ],
+      "declaredCounts": [],
+      "completionCounts": [],
+      "catalogueYear": "2026-27",
+      "totalRequiredUnits": 24,
+      "totalUnitsBasis": "Sum of Catalogue requirement-group units",
+      "requirementGroups": [
+        {
+          "name": "Required Courses (8 units)",
+          "requiredUnits": 8,
+          "rule": "Complete both required courses",
+          "courses": [
+            {
+              "course": "ACAD 217",
+              "title": "Extended Reality Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 281",
+              "title": "Constructing Experiences",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Technical Core (4 units)",
+          "requiredUnits": 4,
+          "rule": "Complete 4 units from listed courses",
+          "courses": [
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            },
+            {
+              "course": "IDSN 539",
+              "title": "Extended Reality Development",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (12 units)",
+          "requiredUnits": 12,
+          "rule": "Complete 12 units; Technical Core units cannot also count as electives",
+          "courses": [
+            {
+              "course": "ACAD 177",
+              "title": "Digital Toolbox: Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 178",
+              "title": "Digital Toolbox: Motion Graphics",
+              "units": 2
+            },
+            {
+              "course": "ACAD 180",
+              "title": "Digital Toolbox: Audio and Video",
+              "units": 2
+            },
+            {
+              "course": "ACAD 207",
+              "title": "Narrative Technology and the Human Experience",
+              "units": 4
+            },
+            {
+              "course": "ACAD 230",
+              "title": "Introduction to Interactive Physical Computing",
+              "units": 4
+            },
+            {
+              "course": "IDSN 537",
+              "title": "Extended Reality for Fashion",
+              "units": 4
+            },
+            {
+              "course": "IDSN 539",
+              "title": "Extended Reality Development",
+              "units": 4
+            }
+          ]
+        }
+      ],
+      "sourceFile": "catalogue-sources/xr-design-development.pdf",
+      "rules": [
+        "Technical Core units cannot be double counted toward Elective requirements."
+      ]
+    },
+    {
+      "id": "disruptive-innovation",
+      "name": "Disruptive Innovation Minor",
+      "status": "Catalogue requirements loaded; participation data unavailable",
+      "courseMappings": [
+        {
+          "course": "ACAD 181g",
+          "requirementGroup": "Required Courses (20 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 182",
+          "requirementGroup": "Required Courses (20 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 220",
+          "requirementGroup": "Required Courses (20 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 324g",
+          "requirementGroup": "Required Courses (20 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 360",
+          "requirementGroup": "Required Courses (20 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 222",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 245",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 260",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 274",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 275",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 402",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 406",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "IDSN 577",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 3,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "TAC 479",
+          "requirementGroup": "Electives (4 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        }
+      ],
+      "declaredCounts": [],
+      "completionCounts": [],
+      "catalogueYear": "2026-27",
+      "totalRequiredUnits": 24,
+      "totalUnitsBasis": "Sum of Catalogue requirement-group units",
+      "requirementGroups": [
+        {
+          "name": "Required Courses (20 units)",
+          "requiredUnits": 20,
+          "rule": "Complete all required courses",
+          "courses": [
+            {
+              "course": "ACAD 181g",
+              "title": "Disruptive Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 182",
+              "title": "Disruptive Validation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 220",
+              "title": "Introduction to Data Innovation and Analytics",
+              "units": 4
+            },
+            {
+              "course": "ACAD 324g",
+              "title": "The Practice of Design: Ideation to Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 360",
+              "title": "Design Strategy: Problem Solving for Organizations",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (4 units)",
+          "requiredUnits": 4,
+          "rule": "Complete 4 units from listed electives",
+          "courses": [
+            {
+              "course": "ACAD 222",
+              "title": "Introduction to Machine Intelligence",
+              "units": 4
+            },
+            {
+              "course": "ACAD 245",
+              "title": "Fundamentals of Product Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 260",
+              "title": "Introduction to Healthcare Innovation",
+              "units": 4
+            },
+            {
+              "course": "ACAD 274",
+              "title": "Designing Interactive Data Systems",
+              "units": 4
+            },
+            {
+              "course": "ACAD 275",
+              "title": "Dev I",
+              "units": 4
+            },
+            {
+              "course": "ACAD 402",
+              "title": "Modern Brand and Community Playbook",
+              "units": 2
+            },
+            {
+              "course": "ACAD 406",
+              "title": "Purpose-Driven Innovation Incubator",
+              "units": 2
+            },
+            {
+              "course": "IDSN 577",
+              "title": "Finance for Entrepreneurs",
+              "units": 3
+            },
+            {
+              "course": "TAC 479",
+              "title": "Cyber Law and Privacy",
+              "units": 4
+            }
+          ]
+        }
+      ],
+      "sourceFile": "catalogue-sources/disruptive-innovation.pdf",
+      "rules": [
+        "Additional electives, including in other USC schools, may be considered through student advisement."
+      ]
+    },
+    {
+      "id": "digital-experiences",
+      "name": "Designing for Digital Experiences Minor",
+      "status": "Catalogue requirements loaded; participation data unavailable",
+      "courseMappings": [
+        {
+          "course": "ACAD 177",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 178",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 275",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 280",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 324g",
+          "requirementGroup": "Required Courses (16 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 180",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 186",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 207",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 217",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 276",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 402",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 2,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "ACAD 415",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        },
+        {
+          "course": "DSCI 454",
+          "requirementGroup": "Electives (8 units)",
+          "catalogueUnits": 4,
+          "historicalEnrollmentMatchStatus": "Not yet verified"
+        }
+      ],
+      "declaredCounts": [],
+      "completionCounts": [],
+      "catalogueYear": "2026-27",
+      "totalRequiredUnits": 24,
+      "totalUnitsBasis": "Sum of Catalogue requirement-group units",
+      "requirementGroups": [
+        {
+          "name": "Required Courses (16 units)",
+          "requiredUnits": 16,
+          "rule": "Complete all required courses",
+          "courses": [
+            {
+              "course": "ACAD 177",
+              "title": "Digital Toolbox: Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 178",
+              "title": "Digital Toolbox: Motion Graphics",
+              "units": 2
+            },
+            {
+              "course": "ACAD 275",
+              "title": "Dev I",
+              "units": 4
+            },
+            {
+              "course": "ACAD 280",
+              "title": "Information Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 324g",
+              "title": "The Practice of Design: Ideation to Innovation",
+              "units": 4
+            }
+          ]
+        },
+        {
+          "name": "Electives (8 units)",
+          "requiredUnits": 8,
+          "rule": "Complete 8 units from listed electives",
+          "courses": [
+            {
+              "course": "ACAD 180",
+              "title": "Digital Toolbox: Audio and Video",
+              "units": 2
+            },
+            {
+              "course": "ACAD 186",
+              "title": "Digital Toolbox: Computational Visual Design",
+              "units": 2
+            },
+            {
+              "course": "ACAD 207",
+              "title": "Narrative Technology and the Human Experience",
+              "units": 4
+            },
+            {
+              "course": "ACAD 217",
+              "title": "Extended Reality Design",
+              "units": 4
+            },
+            {
+              "course": "ACAD 276",
+              "title": "Dev II",
+              "units": 4
+            },
+            {
+              "course": "ACAD 402",
+              "title": "Modern Brand and Community Playbook",
+              "units": 2
+            },
+            {
+              "course": "ACAD 415",
+              "title": "Dev III: Designing Applications for Emerging Platforms",
+              "units": 4
+            },
+            {
+              "course": "DSCI 454",
+              "title": "Visualization for Data-driven Decision Making",
+              "units": 4
+            }
+          ]
+        }
+      ],
+      "sourceFile": "catalogue-sources/digital-experiences.pdf",
+      "rules": [
+        "Additional electives, including in other USC schools, may be considered through student advisement."
+      ]
+    }
+  ]
+}

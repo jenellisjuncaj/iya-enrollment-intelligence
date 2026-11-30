@@ -16,3 +16,7 @@
 #unitsDialog{width:min(1600px,96vw);max-width:96vw;max-height:94vh;padding:20px;border:1px solid #b8cbe0;border-radius:12px;background:#f1f5f9;color:#18334f}#unitsDialog::backdrop{background:#10243cd1}#unitsDialog #unitsCard{margin:0}#unitsDialog svg{height:min(52vh,520px)!important}#expandUnits[hidden]{display:none!important}
 
 .metric-definitions{display:grid;grid-template-columns:1fr 1fr;gap:24px}.metric-definitions p{margin:5px 0 0;line-height:1.6}@media(max-width:700px){.metric-definitions{grid-template-columns:1fr}}
+
+.minor-setup{border:1px solid #d2deeb;border-radius:7px;margin:12px 0;background:#fff}.minor-setup summary{padding:20px;cursor:pointer;font-size:18px;font-weight:650;color:#233e5e}.minor-setup summary .badge{float:right;font-size:11px;margin-left:12px}.minor-setup>div{padding:0 20px 20px}.minor-setup p{line-height:1.6}@media(max-width:600px){.minor-setup summary .badge{float:none;display:block;width:max-content;margin:8px 0}}
+
+.minor-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.minor-overview-link{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:20px;border:1px solid #cbd9e9;border-radius:8px;background:#f6f9fd;color:#234b77;cursor:pointer;font:inherit}.minor-overview-link:hover{background:#eaf2fd;border-color:#5383b8}.minor-overview-link strong{font-size:16px}.minor-overview-link>span:last-child{font-size:12px}.minor-overview-link:focus-visible{outline:3px solid #b18b28;outline-offset:2px}

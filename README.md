@@ -129,3 +129,11 @@ At the user's direction, all 234 sections without reported units now use 1 credi
 ## Student Credit Hours by Semester
 A separate overview section shows enrollment multiplied by section units, summed for each applied semester and program selection. It offers semester bars, chronological lines, same-semester trends, and an expanded dialog. The chart data table includes the number of sections using assumed 1-credit units. Missing source periods remain gaps and in-progress periods are gold. Expand applies valid pending filters before opening.
 
+
+## Minor Programs setup
+Minor Programs now has five expandable setup pages, explicit unavailable counts, and a downloadable data organization guide. No course mappings or minor-student counts are inferred. minor-programs.json is a starter schema, not an active importer. See Minor-Programs-Data-Guide.md for the five recommended source tables.
+
+
+## Catalogue requirements loaded
+Five user-supplied USC Catalogue 2026-2027 PDFs are now organized under Minor Programs, with source PDFs in catalogue-sources. Requirement groups, course options, Catalogue units, and explicit rules are stored in minor-programs.json and rendered in the pages. Health Innovation totals 28 units; each other minor totals 24 units. Requirements are version-specific. Declared counts, completions, and historical course-demand mappings remain unavailable/unverified. Do not infer student eligibility or substitutions from these pages.
+
