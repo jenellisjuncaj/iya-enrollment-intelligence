@@ -1,0 +1,98 @@
+name: Refresh Spring 2027 enrollment intelligence
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Pacific time
+        id: pacific-time
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$(TZ=America/Los_Angeles date +%H)" = "06" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.pacific-time.outputs.run == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: steps.pacific-time.outputs.run == 'true'
+        with:
+          node-version: 22
+
+      - name: Refresh USC Spring 2027 data
+        if: steps.pacific-time.outputs.run == 'true'
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const TERM_CODE = 20271, YEAR = '2026-27', TERM = 'spring';
+          const PROGRAMS = ['ACAD', 'IDSN', 'PRIN'];
+          const API = 'https://classes.usc.edu/api/Courses/CoursesByTermSchoolProgram';
+          const SOURCE_URL = 'https://classes.usc.edu/term/20271/catalogue/school';
+          async function get(program) {
+            const url = new URL(API);
+            url.searchParams.set('termCode', TERM_CODE);
+            url.searchParams.set('school', 'ACAD');
+            url.searchParams.set('program', program);
+            const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
+            if (!response.ok) throw new Error(`${program} request failed: ${response.status}`);
+            const payload = await response.json();
+            if (payload.termCode !== TERM_CODE || !Array.isArray(payload.courses) || !payload.courses.length) throw new Error(`Invalid ${program} response`);
+            return { program, courses: payload.courses };
+          }
+          const number = value => Number.isFinite(Number(value)) ? Number(value) : null;
+          const data = JSON.parse(fs.readFileSync('data.json', 'utf8'));
+          if (!Array.isArray(data.records) || !Array.isArray(data.sources)) throw new Error('Invalid data.json structure');
+          const lists = await Promise.all(PROGRAMS.map(get));
+          const sections = new Map();
+          for (const list of lists) for (const course of list.courses) {
+            const code = course.scheduledCourseCode;
+            if (!PROGRAMS.includes(code?.prefix)) continue;
+            for (const section of course.sections || []) {
+              if (section.termCode !== TERM_CODE || !section.sisSectionId) throw new Error('Unexpected USC section');
+              const id = String(section.sisSectionId);
+              if (!sections.has(id) || list.program === code.prefix) sections.set(id, { course, section, code });
+            }
+          }
+          const records = [...sections.values()].map(({ course, section, code }) => {
+            const capacity = number(section.totalSeats), enrolled = number(section.registeredSeats);
+            if (capacity === null || enrolled === null || capacity < 0 || enrolled < 0) throw new Error(`Invalid seat count: ${section.sisSectionId}`);
+            const units = (section.units || []).map(number).filter(value => value !== null);
+            return { capacity, course: code.courseSpace, credits: units.length === 1 ? units[0] : 1, enrolled, number: code.number, prefix: code.prefix, section: String(section.sisSectionId), session: null, source: SOURCE_URL, term: TERM, title: course.name, unitType: null, year: YEAR };
+          }).sort((a, b) => a.course.localeCompare(b.course) || a.section.localeCompare(b.section));
+          if (!records.length) throw new Error('No IYA sections returned; preserving the previous data');
+          const now = new Date().toISOString();
+          data.records = data.records.filter(record => !(record.year === YEAR && record.term === TERM)).concat(records);
+          data.sources = data.sources.filter(source => !(source.year === YEAR && source.term === TERM)).concat({ available: true, excluded: 0, originalAsOf: null, retrievedAt: now, sections: records.length, sourceType: 'USC API snapshot', term: TERM, url: SOURCE_URL, year: YEAR });
+          data.preparedAt = now;
+          fs.writeFileSync('data.json', JSON.stringify(data, null, 2) + '\n');
+          console.log(`Refreshed ${records.length} Spring 2027 IYA sections.`);
+          NODE
+
+      - name: Rebuild browser data
+        if: steps.pacific-time.outputs.run == 'true'
+        run: node build.cjs
+
+      - name: Commit changed data
+        if: steps.pacific-time.outputs.run == 'true'
+        run: |
+          git add data.json data.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Spring 2027 enrollment intelligence"
+          git push origin HEAD:main
