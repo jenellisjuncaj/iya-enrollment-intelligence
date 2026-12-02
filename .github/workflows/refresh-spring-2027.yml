@@ -38,7 +38,7 @@ jobs:
         if: steps.pacific-time.outputs.run == 'true'
         run: |
           node <<'NODE'
-          const fs = require('node:fs');
+          const fs = await import('node:fs');
           const TERM_CODE = 20271, YEAR = '2026-27', TERM = 'spring';
           const PROGRAMS = ['ACAD', 'IDSN', 'PRIN'];
           const API = 'https://classes.usc.edu/api/Courses/CoursesByTermSchoolProgram';
