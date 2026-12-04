@@ -23,3 +23,5 @@
 .faculty-review h3{font-size:25px}.faculty-review h4{font-size:16px}
 
 .review-score-grid .review-missing-score{font-size:12px;line-height:1.6;overflow-wrap:anywhere;color:var(--muted)}
+
+.faculty-context.faculty-context-single{grid-template-columns:minmax(0,1fr)}
