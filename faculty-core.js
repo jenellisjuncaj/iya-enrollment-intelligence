@@ -36,7 +36,16 @@
   }
   function unique(rows,key,label){const m=new Map();for(const row of rows){const k=key(row);if(m.has(k))throw Error('Duplicate '+label+': '+k);m.set(k,row);}return m;}
   function nullableNumber(v){if(v===null||v===undefined||v==='')return null;if(typeof v!=='number'||!Number.isFinite(v)||v<0)throw Error('Invalid numeric source value');return v;}
+  function excludeCourseAssistants(source){
+    if(source?.termCode!=='20253')return source;
+    const excluded=new Set(['barriaga','skshastr']);
+    const result={...source};
+    for(const key of ['faculty','assignments','evaluations','issues','feedback','evaluationHistory'])if(Array.isArray(source[key]))result[key]=source[key].filter(r=>!excluded.has(r.faculty_id));
+    if(result.feedbackMeta&&Array.isArray(result.feedback))result.feedbackMeta={...result.feedbackMeta,entryCount:result.feedback.length,questionCounts:Object.fromEntries(feedbackQuestions.map(([q])=>[q,result.feedback.filter(r=>r.question===q).length]))};
+    return result;
+  }
   function build(payload,enrollment){
+    payload=excludeCourseAssistants(payload);
     if(payload?.schemaVersion!==1||payload.termCode!=='20253'||!Array.isArray(payload.faculty)||!Array.isArray(payload.assignments)||!Array.isArray(payload.evaluations)||!Array.isArray(payload.sections))throw Error('Invalid faculty dataset schema');
     const people=unique(payload.faculty,r=>r.faculty_id,'faculty');
     const covered=unique(payload.sections,r=>sectionKey(r.section_id),'evaluation section');
@@ -94,6 +103,7 @@
     let source;try{source=JSON.parse(text.replace(/^\ufeff/,''));}catch{throw Error('This is not a valid faculty JSON file. Choose the prepared dashboard data file.');}
     if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw Error('Choose the prepared Fall 2025 faculty data file, not a raw CSV or another dashboard file.');
     if(!source.provenance||!Array.isArray(source.provenance.sourceFiles)||source.faculty.some(p=>typeof p.first_name!=='string'||typeof p.last_name!=='string'))throw Error('The faculty file is missing its names or source information.');
+    source=excludeCourseAssistants(source);
     const pick=(r,keys)=>Object.fromEntries(keys.map(k=>[k,r[k]??null]));
     const payload={schemaVersion:1,termCode:'20253',preparedAt:source.preparedAt,provenance:{evaluationExportDate:source.provenance.evaluationExportDate,scheduleLabel:source.provenance.scheduleLabel,sourceFiles:source.provenance.sourceFiles.map(r=>pick(r,['filename','sha256']))},policy:{approved:false,sourceValues:true,minimumResponses:null,scale:null},
       faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
@@ -109,6 +119,6 @@
       evaluationHistory:normalizeEvaluationHistory(source.evaluationHistory,source.faculty)};
     return build(payload,enrollment);
   }
-  const api={sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
+  const api={excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);

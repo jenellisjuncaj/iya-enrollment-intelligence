@@ -1,0 +1,75 @@
+import { createRemoteJWKSet, jwtVerify } from 'jose';
+import FacultyEngine from '../../faculty-core.js';
+
+export const allowedRoles=['Faculty.Reviewer','Faculty.Dean','Faculty.Provost'];
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const scoreKeys=['course.design.avg','instruction.practice.avg','inclusion.practice.avg','assessment.practice.avg','course.impact.avg'];
+export function configuration(env){
+  const tenantId=env.FACULTY_ENTRA_TENANT_ID,clientId=env.FACULTY_SPA_CLIENT_ID,apiId=env.FACULTY_API_CLIENT_ID;
+  const configured=[tenantId,clientId,apiId].every(v=>uuid.test(v||''))&&!!env.FACULTY_API_CLIENT_SECRET&&!!env.FACULTY_SHAREPOINT_DRIVE_ID&&!!env.FACULTY_SHAREPOINT_ITEM_ID;
+  return configured?{mode:'entra',tenantId,clientId,apiId,scope:'api://'+apiId+'/access_as_user'}:{mode:'unconfigured'};
+}
+export function httpError(status,message){return Object.assign(new Error(message),{status});}
+const jwksByTenant=new Map();
+export async function authorize(header,env,{keySet}={}){
+  const c=configuration(env);
+  if(c.mode!=='entra')throw httpError(503,'Faculty connection is not configured.');
+  const match=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(header||'');
+  if(!match)throw httpError(401,'Sign in with an authorized USC account.');
+  let payload;
+  try{
+    if(!keySet){if(!jwksByTenant.has(c.tenantId))jwksByTenant.set(c.tenantId,createRemoteJWKSet(new URL('https://login.microsoftonline.com/'+c.tenantId+'/discovery/v2.0/keys')));keySet=jwksByTenant.get(c.tenantId);}
+    ({payload}=await jwtVerify(match[1],keySet,{issuer:'https://login.microsoftonline.com/'+c.tenantId+'/v2.0',audience:c.apiId,algorithms:['RS256'],requiredClaims:['exp','iat','sub','tid','oid','azp','scp']}));
+  }catch{throw httpError(401,'Your session could not be verified. Sign in again.');}
+  if(payload.tid!==c.tenantId||payload.ver!=='2.0'||payload.azp!==c.clientId)throw httpError(403,'This account or application is not authorized.');
+  if(!String(payload.scp).split(' ').includes('access_as_user')||!Array.isArray(payload.roles)||!payload.roles.some(r=>allowedRoles.includes(r)))throw httpError(403,'Faculty reviewer access is required.');
+  return {id:payload.oid,roles:payload.roles.filter(r=>allowedRoles.includes(r))};
+}
+export async function loadSharePoint(env,fetcher=fetch){
+  const c=configuration(env);
+  if(c.mode!=='entra')throw httpError(503,'Faculty connection is not configured.');
+  const tokenResponse=await fetcher('https://login.microsoftonline.com/'+c.tenantId+'/oauth2/v2.0/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:c.apiId,client_secret:env.FACULTY_API_CLIENT_SECRET,scope:'https://graph.microsoft.com/.default',grant_type:'client_credentials'}),signal:AbortSignal.timeout(15000)});
+  if(!tokenResponse.ok)throw httpError(502,'The restricted source could not be opened. Contact the data administrator.');
+  const token=await tokenResponse.json();
+  if(!token.access_token)throw httpError(502,'The restricted source did not authorize a connection.');
+  // Drive and item are deployment configuration, never accepted from browser input.
+  const url='https://graph.microsoft.com/v1.0/drives/'+encodeURIComponent(env.FACULTY_SHAREPOINT_DRIVE_ID)+'/items/'+encodeURIComponent(env.FACULTY_SHAREPOINT_ITEM_ID)+'/content';
+  const response=await fetcher(url,{headers:{Authorization:'Bearer '+token.access_token},signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw httpError(502,'The restricted dataset is unavailable. No prior faculty data has been substituted.');
+  const text=await response.text();
+  if(text.length>2000000)throw httpError(502,'The faculty dataset exceeds the supported size.');
+  try{return JSON.parse(text);}catch{throw httpError(502,'The faculty source is not valid JSON.');}
+}
+function pick(row,keys){return Object.fromEntries(keys.map(k=>[k,row[k]??null]));}
+export function projectDataset(source,env={}){
+  source=FacultyEngine.excludeCourseAssistants(source);
+  if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw httpError(502,'The faculty dataset has an unsupported schema.');
+  const min=Number(env.FACULTY_MIN_RESPONSES),scaleMin=Number(env.FACULTY_SCALE_MIN),scaleMax=Number(env.FACULTY_SCALE_MAX);
+  const approved=env.FACULTY_EVALUATION_POLICY_APPROVED==='true'&&Number.isInteger(min)&&min>0&&env.FACULTY_SCALE_MIN!==undefined&&env.FACULTY_SCALE_MAX!==undefined&&Number.isFinite(scaleMin)&&Number.isFinite(scaleMax)&&scaleMax>scaleMin;
+  return {
+    schemaVersion:1,termCode:'20253',preparedAt:source.preparedAt,
+    provenance:source.provenance,
+    policy:{approved,minimumResponses:approved?min:null,scale:approved?{min:scaleMin,max:scaleMax}:null},
+    faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
+    sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
+    assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','teaching_share'])),
+    evaluations:source.evaluations.map(r=>{
+      const valid=approved&&Number.isInteger(r.responded)&&r.responded>=min;
+      const scoresValid=scoreKeys.every(k=>r[k]==null||(typeof r[k]==='number'&&r[k]>=scaleMin&&r[k]<=scaleMax));
+      return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename']),...Object.fromEntries(scoreKeys.map(k=>[k,valid&&scoresValid?r[k]??null:null])),ratingStatus:!approved?'Instrument scale and reporting policy awaiting verification':!valid?'Below approved reporting minimum or response count unavailable':!scoresValid?'Source rating falls outside the verified scale':'Reported category means'};
+    }),
+    issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail'])),
+    feedback:FacultyEngine.normalizeFeedback(source.feedback,source.assignments),
+    feedbackMeta:source.feedbackMeta?pick(source.feedbackMeta,['available','sourceFilename','sourceSha256','preparedAt','entryCount','reviewStatus','originalsIncluded']):null,
+    evaluationHistory:FacultyEngine.normalizeEvaluationHistory(source.evaluationHistory,source.faculty)
+  };
+}
+export const responseHeaders={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store','Vary':'Authorization','X-Content-Type-Options':'nosniff'};
+export async function facultyResponse(request,env,dependencies={}){
+  if(request.method!=='GET')return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers:{...responseHeaders,Allow:'GET'}});
+  try{
+    await authorize(request.headers.get('authorization'),env,dependencies);
+    const source=await (dependencies.load||loadSharePoint)(env);
+    return new Response(JSON.stringify(projectDataset(source,env)),{headers:responseHeaders});
+  }catch(error){return new Response(JSON.stringify({error:error.status?error.message:'The faculty service is unavailable. Try again later.'}),{status:error.status||502,headers:responseHeaders});}
+}
