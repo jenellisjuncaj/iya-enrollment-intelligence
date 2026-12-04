@@ -50,6 +50,23 @@
   }
   function responseRate(e){return !e||e.invited==null||e.invited===0||e.responded==null?null:e.responded/e.invited;}
   function csv(rows){return '\ufeff'+rows.map(row=>row.map(v=>{let text=String(v??'');if(/^[\s]*[=+@-]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}).join(',')).join('\r\n');}
-  const api={sectionKey,build,summary,select,responseRate,csv,categories};
+  function openLocalFile(text,enrollment){
+    if(typeof text!=='string'||text.length>2000000)throw Error('Choose a prepared faculty JSON file smaller than 2 MB.');
+    let source;try{source=JSON.parse(text.replace(/^\ufeff/,''));}catch{throw Error('This is not a valid faculty JSON file. Choose the prepared dashboard data file.');}
+    if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw Error('Choose the prepared Fall 2025 faculty data file, not a raw CSV or another dashboard file.');
+    if(!source.provenance||!Array.isArray(source.provenance.sourceFiles)||source.faculty.some(p=>typeof p.first_name!=='string'||typeof p.last_name!=='string'))throw Error('The faculty file is missing its names or source information.');
+    const pick=(r,keys)=>Object.fromEntries(keys.map(k=>[k,r[k]??null]));
+    const payload={schemaVersion:1,termCode:'20253',preparedAt:source.preparedAt,provenance:{evaluationExportDate:source.provenance.evaluationExportDate,scheduleLabel:source.provenance.scheduleLabel,sourceFiles:source.provenance.sourceFiles.map(r=>pick(r,['filename','sha256']))},policy:{approved:false,sourceValues:true,minimumResponses:null,scale:null},
+      faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
+      sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
+      assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','teaching_share'])),
+      evaluations:source.evaluations.map(r=>{
+        for(const [key] of categories)nullableNumber(r[key]);
+        return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename',...categories.map(c=>c[0])]),ratingStatus:'Reported source means; rating scale not verified'};
+      }),
+      issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail']))};
+    return build(payload,enrollment);
+  }
+  const api={sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);
