@@ -4,15 +4,29 @@ import FacultyEngine from '../../faculty-core.js';
 export const allowedRoles=['Faculty.Reviewer','Faculty.Dean','Faculty.Provost'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const scoreKeys=['course.design.avg','instruction.practice.avg','inclusion.practice.avg','assessment.practice.avg','course.impact.avg'];
+function sourceConfigured(env){
+  if((env.FACULTY_DATA_SOURCE||'sharepoint')==='sharepoint')return !!env.FACULTY_API_CLIENT_SECRET&&!!env.FACULTY_SHAREPOINT_DRIVE_ID&&!!env.FACULTY_SHAREPOINT_ITEM_ID;
+  if(env.FACULTY_DATA_SOURCE!=='github')return false;
+  const path=env.FACULTY_GITHUB_PATH||'';
+  return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(env.FACULTY_GITHUB_REPO||'')&&!!env.FACULTY_GITHUB_TOKEN&&path.endsWith('.json')&&!path.startsWith('/')&&!path.includes('\\')&&path.split('/').every(s=>s&&s!=='.'&&s!=='..');
+}
 export function configuration(env){
+  if(env.FACULTY_AUTH_PROVIDER==='netlify')return sourceConfigured(env)&&!!env.FACULTY_ALLOWED_EMAILS?.trim()?{mode:'netlify'}:{mode:'unconfigured'};
   const tenantId=env.FACULTY_ENTRA_TENANT_ID,clientId=env.FACULTY_SPA_CLIENT_ID,apiId=env.FACULTY_API_CLIENT_ID;
-  const configured=[tenantId,clientId,apiId].every(v=>uuid.test(v||''))&&!!env.FACULTY_API_CLIENT_SECRET&&!!env.FACULTY_SHAREPOINT_DRIVE_ID&&!!env.FACULTY_SHAREPOINT_ITEM_ID;
+  const configured=[tenantId,clientId,apiId].every(v=>uuid.test(v||''))&&sourceConfigured(env);
   return configured?{mode:'entra',tenantId,clientId,apiId,scope:'api://'+apiId+'/access_as_user'}:{mode:'unconfigured'};
 }
 export function httpError(status,message){return Object.assign(new Error(message),{status});}
 const jwksByTenant=new Map();
-export async function authorize(header,env,{keySet}={}){
+export async function authorize(header,env,{keySet,getIdentityUser}={}){
   const c=configuration(env);
+  if(c.mode==='netlify'){
+    const user=await (getIdentityUser||(async()=> (await import('@netlify/identity')).getUser()))();
+    if(!user?.id)throw httpError(401,'Sign in to your faculty workspace.');
+    const emails=env.FACULTY_ALLOWED_EMAILS.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+    if(!user.confirmedAt||!user.email||!emails.includes(user.email.toLowerCase()))throw httpError(403,'This account does not have faculty reviewer access.');
+    return {id:user.id,roles:['Faculty.Reviewer']};
+  }
   if(c.mode!=='entra')throw httpError(503,'Faculty connection is not configured.');
   const match=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(header||'');
   if(!match)throw httpError(401,'Sign in with an authorized USC account.');
@@ -40,8 +54,22 @@ export async function loadSharePoint(env,fetcher=fetch){
   if(text.length>2000000)throw httpError(502,'The faculty dataset exceeds the supported size.');
   try{return JSON.parse(text);}catch{throw httpError(502,'The faculty source is not valid JSON.');}
 }
+export async function loadGitHub(env,fetcher=fetch){
+  if(env.FACULTY_DATA_SOURCE!=='github'||!sourceConfigured(env))throw httpError(503,'The private GitHub source is not configured.');
+  const repo=env.FACULTY_GITHUB_REPO.split('/').map(encodeURIComponent).join('/');
+  const path=env.FACULTY_GITHUB_PATH.split('/').map(encodeURIComponent).join('/');
+  const url=new URL('https://api.github.com/repos/'+repo+'/contents/'+path);
+  if(env.FACULTY_GITHUB_REF)url.searchParams.set('ref',env.FACULTY_GITHUB_REF);
+  const response=await fetcher(url.href,{headers:{Authorization:'Bearer '+env.FACULTY_GITHUB_TOKEN,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2026-03-10'},redirect:'error',signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw httpError(502,'The private GitHub dataset could not be read. Ask the administrator to check the file path and repository credential.');
+  const text=await response.text();
+  if(text.length>2000000)throw httpError(502,'The faculty dataset exceeds the supported size.');
+  try{return JSON.parse(text);}catch{throw httpError(502,'The private GitHub source is not valid JSON.');}
+}
+export function loadConnectedSource(env){return env.FACULTY_DATA_SOURCE==='github'?loadGitHub(env):loadSharePoint(env);}
 function pick(row,keys){return Object.fromEntries(keys.map(k=>[k,row[k]??null]));}
 export function projectDataset(source,env={}){
+  source=FacultyEngine.excludeCourseAssistants(source);
   if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw httpError(502,'The faculty dataset has an unsupported schema.');
   const min=Number(env.FACULTY_MIN_RESPONSES),scaleMin=Number(env.FACULTY_SCALE_MIN),scaleMax=Number(env.FACULTY_SCALE_MAX);
   const approved=env.FACULTY_EVALUATION_POLICY_APPROVED==='true'&&Number.isInteger(min)&&min>0&&env.FACULTY_SCALE_MIN!==undefined&&env.FACULTY_SCALE_MAX!==undefined&&Number.isFinite(scaleMin)&&Number.isFinite(scaleMax)&&scaleMax>scaleMin;
@@ -63,12 +91,12 @@ export function projectDataset(source,env={}){
     evaluationHistory:FacultyEngine.normalizeEvaluationHistory(source.evaluationHistory,source.faculty)
   };
 }
-export const responseHeaders={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store','Vary':'Authorization','X-Content-Type-Options':'nosniff'};
+export const responseHeaders={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store','Vary':'Authorization, Cookie','X-Content-Type-Options':'nosniff'};
 export async function facultyResponse(request,env,dependencies={}){
   if(request.method!=='GET')return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers:{...responseHeaders,Allow:'GET'}});
   try{
     await authorize(request.headers.get('authorization'),env,dependencies);
-    const source=await (dependencies.load||loadSharePoint)(env);
+    const source=await (dependencies.load||loadConnectedSource)(env);
     return new Response(JSON.stringify(projectDataset(source,env)),{headers:responseHeaders});
   }catch(error){return new Response(JSON.stringify({error:error.status?error.message:'The faculty service is unavailable. Try again later.'}),{status:error.status||502,headers:responseHeaders});}
 }
