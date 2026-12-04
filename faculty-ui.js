@@ -10,7 +10,7 @@
   const score=v=>v==null?'Not supplied':Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   let config=null,client=null,model=null,selected=null,view='directory',state={program:'all',query:'',coverage:'all'},epoch=0,lockTimer=null;
   let feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
-  let reviewDrafts={},compareCourse=null;
+  let compareCourse=null;
   function button(text,id,primary=false){return '<button type="button" class="btn '+(primary?'primary':'')+'" id="'+id+'">'+text+'</button>';}
   const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='.json,application/json';fileInput.hidden=true;fileInput.id='facultyLocalFile';fileInput.setAttribute('aria-label','Open prepared faculty data file');document.body.append(fileInput);
   fileInput.onchange=async()=>{
@@ -25,7 +25,7 @@
   };
   function openFile(){fileInput.click();}
   function lock(message='Open your faculty data'){
-    epoch++;clearTimeout(lockTimer);model=null;selected=null;reviewDrafts={};compareCourse=null;feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
+    epoch++;clearTimeout(lockTimer);model=null;selected=null;compareCourse=null;feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
     root.innerHTML='<section class="card faculty-lock"><div class="faculty-lock-icon" aria-hidden="true">▧</div><div class="eyebrow">FACULTY & TEACHING · FALL 2025</div><h2>'+esc(message)+'</h2><p>Open the prepared faculty JSON file to connect teaching assignments and evaluation scores with enrollment.</p><div class="faculty-lock-actions">'+button('Open faculty data file','facultyOpenFile',true)+reportsButton+'</div><p class="fine">No SharePoint connection or sign-in is needed. The file is read in this browser; it is not uploaded or saved by the dashboard. Reopen it after refreshing the page. Share the file directly with the Dean through your approved internal channel.</p><div id="facultyAccessMessage" role="status" aria-live="polite"></div><details class="faculty-optional-connection"><summary>Optional: use the institutional connection</summary><p class="fine">For organizations with USC sign-in and restricted SharePoint already configured.</p>'+button('Connect institutional workspace','facultyConnect')+'</details></section>';
     document.getElementById('facultyOpenFile').onclick=openFile;
     document.getElementById('facultyConnect').onclick=connect;
@@ -81,7 +81,7 @@
     if(!selection.profiles.some(p=>p.faculty_id===selected))selected=selection.profiles[0].faculty_id;
     return '<div class="faculty-split"><div class="faculty-directory"><div class="table-wrap faculty-scroll"><table><caption class="sr-only">Faculty directory, alphabetical by last name</caption><thead><tr><th scope="col">Faculty</th><th scope="col" class="num">Sections</th><th scope="col" class="num">Assigned-section enrollments</th></tr></thead><tbody>'+selection.profiles.map(p=>'<tr class="'+(p.faculty_id===selected?'faculty-selected':'')+'"><th scope="row"><button type="button" class="faculty-name" data-faculty-id="'+esc(p.faculty_id)+'" aria-pressed="'+(p.faculty_id===selected)+'">'+esc(name(p))+'</button><span class="cell-sub">'+[...new Set(p.sections.map(s=>s.prefix))].join(' · ')+'</span></th><td class="num">'+p.sections.length+'</td><td class="num">'+num(F.summary(p.sections).enrollment)+'</td></tr>').join('')+'</tbody></table></div><p class="fine faculty-table-note">Assigned-section counts overlap when faculty co-teach. Do not add this column to obtain school enrollment.</p></div>'+profile(selection.profiles.find(p=>p.faculty_id===selected))+'</div>';
   }
-  function profile(p){if(compareCourse&&!p.sections.some(s=>s.course===compareCourse))compareCourse=null;return window.FacultyReview.render(model,p,F,reviewDrafts[p.faculty_id]||{},compareCourse);}
+  function profile(p){if(compareCourse&&!p.sections.some(s=>s.course===compareCourse))compareCourse=null;return window.FacultyReview.render(model,p,F,compareCourse);}
   function coverage(rows){return '<div class="table-wrap faculty-scroll"><table class="faculty-coverage-table"><caption class="sr-only">Section enrollment and evaluation coverage</caption><thead><tr><th scope="col">Course / section</th><th scope="col">Faculty assignments</th><th scope="col" class="num">Enrollments</th><th scope="col" class="num">Capacity</th><th scope="col">Evaluation coverage</th></tr></thead><tbody>'+(rows.map(s=>'<tr><th scope="row"><button type="button" class="course-link" data-open="'+esc(s.year+'|'+s.term+'|'+s.course)+'">'+esc(s.course)+'</button><span class="cell-sub">'+esc(s.title)+'</span><span class="cell-sub">Section '+esc(s.section)+'</span></th><td>'+(s.teaching.length?s.teaching.map(a=>'<button type="button" class="faculty-name" data-faculty-id="'+esc(a.faculty_id)+'">'+esc(name(a.faculty))+'</button>').join('<br>'):'<span class="faculty-muted">Assignment not supplied</span>')+'</td><td class="num">'+num(s.enrolled)+'</td><td class="num">'+num(s.capacity)+'</td><td><span class="faculty-pill '+(s.hasEvaluation?'':'faculty-pill-missing')+'">'+(s.hasEvaluation?'Record available':'Evaluation unavailable')+'</span>'+(s.coTaught?'<span class="cell-sub">Co-taught · counted once</span>':'')+'</td></tr>').join('')||'<tr><td colspan="5" class="faculty-empty">No sections match. Reset the filters to see the full term.</td></tr>')+'</tbody></table></div>';}
   function quality(){
     const all=F.summary(model.sections),issues=model.payload.issues;
@@ -117,12 +117,6 @@
     document.querySelectorAll('[data-review-feedback]').forEach(b=>b.onclick=()=>{feedbackState={faculty:b.dataset.reviewFaculty,course:'all',section:b.dataset.reviewSection,question:b.dataset.reviewFeedback,query:'',page:1,pageSize:10};view='feedback';render();document.getElementById('facultyTab-feedback').focus();});
     document.querySelectorAll('[data-review-compare]').forEach(b=>b.onclick=()=>{compareCourse=b.dataset.reviewCompare;render();document.querySelector('.review-comparison')?.scrollIntoView({block:'start'});});
     if(document.getElementById('reviewCloseComparison'))document.getElementById('reviewCloseComparison').onclick=()=>{compareCourse=null;render();};
-    document.querySelectorAll('[data-review-note]').forEach(input=>input.oninput=()=>{reviewDrafts[selected]??={};reviewDrafts[selected][input.dataset.reviewNote]=input.value;document.getElementById('reviewNoteStatus').textContent='Draft updated for this visit. Download before leaving or clearing data.';});
-    if(document.getElementById('reviewDownload'))document.getElementById('reviewDownload').onclick=()=>{
-      const person=F.select(model,state).profiles.find(p=>p.faculty_id===selected);if(!person)return;
-      const record={documentType:'IYA faculty review notes',facultyId:person.faculty_id,facultyName:name(person),termCode:'20253',exportedAt:new Date().toISOString(),evidenceSections:person.sections.map(s=>({course:s.course,section:s.section})),reviewerNotes:Object.fromEntries(['strengths','priorities','actions','owner','followUpDate'].map(k=>[k,reviewDrafts[selected]?.[k]||'']))};
-      const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='IYA-Faculty-Review-'+selected.replace(/[^a-z0-9-]/gi,'-')+'-Fall-2025.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    };
     document.getElementById('facultyAAR').onclick=()=>{
       const selection=F.select(model,state),rows=window.FacultyReview.aarRows(model,selection.sections,F),url=URL.createObjectURL(new Blob([F.csv(rows)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='IYA-AAR-Faculty-Course-Ratings-Fall-2025.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
