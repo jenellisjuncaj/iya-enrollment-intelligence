@@ -18,13 +18,22 @@ export function configuration(env){
 }
 export function httpError(status,message){return Object.assign(new Error(message),{status});}
 const jwksByTenant=new Map();
-export async function authorize(header,env,{keySet,getIdentityUser}={}){
+export async function authorize(header,env,{keySet,getIdentityUser,getIdentityProfile}={}){
   const c=configuration(env);
   if(c.mode==='netlify'){
     const user=await (getIdentityUser||(async()=> (await import('@netlify/identity')).getUser()))();
     if(!user?.id)throw httpError(401,'Sign in to your faculty workspace.');
     const emails=env.FACULTY_ALLOWED_EMAILS.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
-    if(!user.confirmedAt||!user.email||!emails.includes(user.email.toLowerCase()))throw httpError(403,'This account does not have faculty reviewer access.');
+    const email=String(user.email||'').trim().toLowerCase();
+    if(!email||!emails.includes(email))throw httpError(403,'Your signed-in email is not on the faculty reviewer list. Ask the site owner to check FACULTY_ALLOWED_EMAILS.');
+    // Verified JWT fallback sessions omit confirmedAt. Read the authoritative
+    // account rather than treating an absent JWT field as an unconfirmed email.
+    if(!user.confirmedAt){
+      let profile;
+      try{profile=await (getIdentityProfile||(async id=>(await import('@netlify/identity')).admin.getUser(id)))(user.id);}
+      catch{throw httpError(503,'Your sign-in was recognized, but account confirmation could not be checked. Please try again.');}
+      if(profile?.id!==user.id||String(profile.email||'').trim().toLowerCase()!==email||!profile.confirmedAt)throw httpError(403,'Your account email confirmation is incomplete. Please complete your invitation or contact the site owner.');
+    }
     return {id:user.id,roles:['Faculty.Reviewer']};
   }
   if(c.mode!=='entra')throw httpError(503,'Faculty connection is not configured.');
@@ -71,19 +80,23 @@ function pick(row,keys){return Object.fromEntries(keys.map(k=>[k,row[k]??null]))
 export function projectDataset(source,env={}){
   source=FacultyEngine.excludeCourseAssistants(source);
   if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw httpError(502,'The faculty dataset has an unsupported schema.');
-  const min=Number(env.FACULTY_MIN_RESPONSES),scaleMin=Number(env.FACULTY_SCALE_MIN),scaleMax=Number(env.FACULTY_SCALE_MAX);
-  const approved=env.FACULTY_EVALUATION_POLICY_APPROVED==='true'&&Number.isInteger(min)&&min>0&&env.FACULTY_SCALE_MIN!==undefined&&env.FACULTY_SCALE_MAX!==undefined&&Number.isFinite(scaleMin)&&Number.isFinite(scaleMax)&&scaleMax>scaleMin;
+  // Fall 2025 questionnaire scale confirmed by the source owner on Dec 4, 2026.
+  const min=Number(env.FACULTY_MIN_RESPONSES),scaleMin=Number(env.FACULTY_SCALE_MIN??1),scaleMax=Number(env.FACULTY_SCALE_MAX??4);
+  const scaleVerified=Number.isFinite(scaleMin)&&Number.isFinite(scaleMax)&&scaleMax>scaleMin;
+  const minimumVerified=!!env.FACULTY_MIN_RESPONSES?.trim()&&Number.isInteger(min)&&min>0;
+  const approved=env.FACULTY_EVALUATION_POLICY_APPROVED==='true'&&minimumVerified&&scaleVerified;
+  const scoreStatus=!scaleVerified?'Evaluation scale settings need correction.':!minimumVerified?'Scores are not displayed because the minimum-response reporting rule has not been confirmed.':!approved?'Scores are not displayed because reporting approval has not been configured.':'Scores follow the confirmed scale and approved response minimum.';
   return {
     schemaVersion:1,termCode:'20253',preparedAt:source.preparedAt,
     provenance:source.provenance,
-    policy:{approved,minimumResponses:approved?min:null,scale:approved?{min:scaleMin,max:scaleMax}:null},
+    policy:{approved,scaleVerified,scoreStatus,minimumResponses:minimumVerified?min:null,scale:scaleVerified?{min:scaleMin,max:scaleMax}:null},
     faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
     sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
     assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','teaching_share'])),
     evaluations:source.evaluations.map(r=>{
       const valid=approved&&Number.isInteger(r.responded)&&r.responded>=min;
       const scoresValid=scoreKeys.every(k=>r[k]==null||(typeof r[k]==='number'&&r[k]>=scaleMin&&r[k]<=scaleMax));
-      return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename']),...Object.fromEntries(scoreKeys.map(k=>[k,valid&&scoresValid?r[k]??null:null])),ratingStatus:!approved?'Instrument scale and reporting policy awaiting verification':!valid?'Below approved reporting minimum or response count unavailable':!scoresValid?'Source rating falls outside the verified scale':'Reported category means'};
+      return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename']),...Object.fromEntries(scoreKeys.map(k=>[k,valid&&scoresValid?r[k]??null:null])),ratingStatus:!approved?scoreStatus:!valid?'Below approved reporting minimum or response count unavailable':!scoresValid?'Source rating falls outside the verified scale':'Reported category means'};
     }),
     issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail'])),
     feedback:FacultyEngine.normalizeFeedback(source.feedback,source.assignments),

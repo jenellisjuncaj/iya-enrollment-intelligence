@@ -1,0 +1,7 @@
+CONFIRMED SCALE UPDATE
+Upload faculty.css and faculty-viz.js to the dashboard repository main file list.
+Upload faculty-service.mjs INSIDE netlify/lib, replacing that exact file.
+Keep folder paths when uploading. Commit changes and wait for Netlify Published.
+The confirmed scale is 1-4, with 4 highest. No new environment settings are required.
+Scores remain hidden while the minimum-response rule is unresolved; the dashboard now explains why.
+This code-only update contains no faculty JSON or credentials.
