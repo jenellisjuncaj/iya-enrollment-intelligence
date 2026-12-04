@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2026-12-04T16:09:46.160Z",
+  "preparedAt": "2026-12-04T16:10:49.020Z",
   "historicalBasis": "User confirmed one saved end-of-semester count per semester; original observation dates not provided. 2026–27 is in progress.",
   "records": [
     {
@@ -20898,7 +20898,7 @@
       "available": true,
       "excluded": 0,
       "originalAsOf": null,
-      "retrievedAt": "2026-12-04T16:09:46.160Z",
+      "retrievedAt": "2026-12-04T16:10:49.020Z",
       "sections": 68,
       "sourceType": "USC API snapshot",
       "term": "spring",
