@@ -1,0 +1,102 @@
+(function(){
+  'use strict';
+  const root=document.getElementById('evaluationsPage'),F=window.FacultyEngine;
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num=v=>v==null?'Not supplied':Number(v).toLocaleString('en-US',{maximumFractionDigits:1});
+  const percent=v=>v==null?'Unavailable':(100*v).toFixed(1)+'%';
+  const name=p=>p.first_name+' '+p.last_name;
+  let config=null,client=null,model=null,selected=null,view='directory',state={program:'all',query:'',coverage:'all'},epoch=0,lockTimer=null;
+  function button(text,id,primary=false){return '<button type="button" class="btn '+(primary?'primary':'')+'" id="'+id+'">'+text+'</button>';}
+  function lock(message='Faculty records are locked.'){
+    epoch++;clearTimeout(lockTimer);model=null;selected=null;
+    root.innerHTML='<section class="card faculty-lock"><div class="faculty-lock-icon" aria-hidden="true">▧</div><div class="eyebrow">FACULTY & TEACHING · FALL 2025</div><h2>'+esc(message)+'</h2><p>Connect teaching assignments and course evaluation coverage to the enrollment record.</p><p class="fine">Enrollment remains available in the other workspace tabs. Faculty records are loaded only from the restricted service.</p><div id="facultyAccessMessage" role="status" aria-live="polite"></div><div class="faculty-lock-actions">'+button('Connect faculty workspace','facultyConnect',true)+'</div></section>';
+    document.getElementById('facultyConnect').onclick=connect;
+  }
+  async function initClient(){
+    if(client)return client;
+    if(!window.msal)throw Error('The sign-in library is unavailable. Ask the administrator to rebuild with dependencies installed.');
+    client=new msal.PublicClientApplication({auth:{clientId:config.clientId,authority:'https://login.microsoftonline.com/'+config.tenantId,redirectUri:location.origin+'/auth-redirect.html'},cache:{cacheLocation:'memoryStorage'}});
+    await client.initialize();return client;
+  }
+  async function connect(){
+    const current=epoch,connectButton=document.getElementById('facultyConnect'),message=document.getElementById('facultyAccessMessage');
+    connectButton.disabled=true;message.textContent='Checking the faculty connection…';
+    try{
+      let response=await fetch('/api/faculty-config',{cache:'no-store'});
+      if(!response.ok)throw Error('The faculty connection could not be checked.');
+      config=await response.json();
+      if(config.mode==='unconfigured')throw Error('Restricted SharePoint and USC sign-in are not configured yet. The enrollment workspace is available; no faculty data has been published.');
+      const headers={};
+      if(config.mode==='entra'){
+        await initClient();let account=client.getActiveAccount()||client.getAllAccounts()[0],token;
+        if(account){try{token=await client.acquireTokenSilent({scopes:[config.scope],account});}catch(error){if(!(error instanceof msal.InteractionRequiredAuthError))throw error;}}
+        if(!token){token=await client.acquireTokenPopup({scopes:[config.scope],...(account?{account}:{prompt:'select_account'})});}
+        client.setActiveAccount(token.account);headers.Authorization='Bearer '+token.accessToken;
+      }else if(config.mode!=='local'||location.hostname!=='127.0.0.1')throw Error('Unsupported faculty connection mode.');
+      message.textContent='Loading and validating Fall 2025 records…';
+      response=await fetch('/api/faculty',{headers,cache:'no-store',credentials:'same-origin'});
+      let payload;try{payload=await response.json();}catch{throw Error('The faculty service returned an invalid response.');}
+      if(!response.ok)throw Error(payload.error||'Faculty records are unavailable.');
+      if(current!==epoch)return;
+      model=F.build(payload,window.PLANNER_DATA);state={program:'all',query:'',coverage:'all'};selected=null;view='directory';
+      lockTimer=setTimeout(()=>{if(client)client.clearCache();lock('Session locked after 20 minutes.');},20*60*1000);
+      render();
+    }catch(error){
+      if(current!==epoch)return;
+      message.textContent=error.message||'Faculty records could not be loaded.';message.className='faculty-error';connectButton.disabled=false;
+    }
+  }
+  function kpi(label,value,note){return '<article class="kpi"><div class="kpi-label">'+label+'</div><div class="kpi-value">'+value+'</div><div class="kpi-note">'+note+'</div></article>';}
+  function render(){
+    const selection=F.select(model,state),s=selection.summary,total=F.summary(model.sections),policy=model.payload.policy;
+    const sources=model.payload.provenance;
+    root.innerHTML='<section class="faculty-intro card"><div><div class="eyebrow">CONNECTED ACADEMIC RECORDS</div><h2>Faculty & Teaching <span class="faculty-term">Fall 2025</span></h2><p>Teaching assignments, enrollment context, and course evaluation coverage in one place.</p><div class="faculty-access-badge"><span aria-hidden="true">●</span> '+(config.mode==='local'?'Private local preview':'Restricted reviewer workspace')+'</div></div><div class="faculty-toolbar">'+button('Refresh records','facultyRefresh')+button('Lock workspace','facultyLock')+'</div></section>'+
+      '<div class="faculty-kpis kpi-grid">'+kpi('FACULTY IN SELECTED RECORDS',num(selection.profiles.length),'Evaluation export roster; not the full faculty census')+kpi('ENROLLMENT SECTIONS',num(s.sections),num(s.enrollment)+' course enrollments · not unique students')+kpi('EVALUATION COVERAGE',s.evaluated+' <small>/ '+s.sections+'</small>','Sections with a faculty evaluation record')+kpi('CO-TAUGHT SECTIONS',num(s.coTaught),'Each section is counted once in enrollment totals')+'</div>'+
+      '<section class="faculty-context" aria-label="Data interpretation"><div><strong>Reported credit hours / units</strong><span>'+(s.sections===0?'No sections':s.unknownUnitSections===s.sections?'Not available':num(s.knownSch)+' known units')+'</span><small>'+s.unknownUnitSections+' sections / '+num(s.unknownUnitEnrollment)+' enrollments have unverified units. No 1-credit assumptions are added here.</small></div><div><strong>Evaluation export</strong><span>'+esc(sources.evaluationExportDate)+'</span><small>Scheduling snapshot: '+esc(sources.scheduleLabel)+'. Invitation counts are not enrollment totals.</small></div><div><strong>Ratings & workload</strong><span>'+(policy.approved?'Verified reporting policy applied':'Verification pending')+'</span><small>'+(policy.approved?'Category means use a verified '+esc(policy.scale.min)+'–'+esc(policy.scale.max)+' scale and minimum '+policy.minimumResponses+' responses.':'Rating means are withheld until the instrument scale and reporting rules are approved.')+' Appointment, FTE, and teaching shares are not supplied.</small></div></section>'+
+      '<section class="card faculty-workspace"><form id="facultyFilters" class="faculty-filters" role="search"><label>Academic period<select id="facultyTerm"><option>Fall 2025 · AY 2025–26</option></select></label><label>Program<select id="facultyProgram"><option value="all">All programs</option><option>ACAD</option><option>IDSN</option><option>PRIN</option></select></label><label class="faculty-search-label">Search faculty, course, or section<input id="facultySearch" type="search" placeholder="e.g. faculty name, ACAD 174, 10200" value="'+esc(state.query)+'"></label><label>Section coverage<select id="facultyCoverage"><option value="all">All sections</option><option value="evaluated">Evaluation record available</option><option value="missing">No evaluation record</option><option value="coTaught">Co-taught sections</option></select></label>'+button('Reset','facultyReset')+'</form>'+
+      '<div class="faculty-viewbar"><div role="tablist" aria-label="Faculty workspace view">'+[['directory','Faculty directory'],['coverage','Section coverage'],['quality','Data quality']].map(([id,label])=>'<button type="button" role="tab" id="facultyTab-'+id+'" aria-controls="facultyPanel" aria-selected="'+(view===id)+'" tabindex="'+(view===id?'0':'-1')+'" data-faculty-view="'+id+'">'+label+'</button>').join('')+'</div>'+button('Export section coverage','facultyExport')+'</div><p class="fine faculty-results" id="facultyResults" aria-live="polite">'+selection.profiles.length+' faculty · '+s.sections+' sections in view. Whole-term coverage: '+total.evaluated+' of '+total.sections+'.</p><div role="tabpanel" id="facultyPanel" aria-labelledby="facultyTab-'+view+'">'+(view==='directory'?directory(selection):view==='coverage'?coverage(selection.sections):quality())+'</div></section>'+
+      '<details class="card faculty-provenance"><summary>Sources, definitions & reporting limits</summary><p>Join key: term code + section number. Faculty assignments are a many-to-many relationship; co-taught enrollments overlap across faculty profiles. No school-wide headcount or workload total is inferred from assignments.</p><p>Enrollment source retrieved '+esc(model.source?.retrievedAt??'date unavailable')+'. Original enrollment observation date: '+esc(model.source?.originalAsOf??'not supplied')+'. Dataset prepared '+esc(model.payload.preparedAt)+'. These are separate from the evaluation export date.</p><ul>'+sources.sourceFiles.map(f=>'<li>'+esc(f.filename)+'</li>').join('')+'</ul><p>Missing evaluation records do not imply poor performance or that a section was not taught. Source category averages are not combined into an overall faculty score. Survey respondents may appear in multiple instructor evaluations. Raw comments and student-level responses are not loaded.</p></details>';
+    bind();
+  }
+  function directory(selection){
+    if(!selection.profiles.length)return '<div class="faculty-empty"><h3>No faculty assignments match this view.</h3><p>Sections without assignments remain in Section coverage.</p>'+button('View section coverage','facultyShowCoverage')+'</div>';
+    if(!selection.profiles.some(p=>p.faculty_id===selected))selected=selection.profiles[0].faculty_id;
+    return '<div class="faculty-split"><div class="faculty-directory"><div class="table-wrap faculty-scroll"><table><caption class="sr-only">Faculty directory, alphabetical by last name</caption><thead><tr><th scope="col">Faculty</th><th scope="col" class="num">Sections</th><th scope="col" class="num">Assigned-section enrollments</th></tr></thead><tbody>'+selection.profiles.map(p=>'<tr class="'+(p.faculty_id===selected?'faculty-selected':'')+'"><th scope="row"><button type="button" class="faculty-name" data-faculty-id="'+esc(p.faculty_id)+'" aria-pressed="'+(p.faculty_id===selected)+'">'+esc(name(p))+'</button><span class="cell-sub">'+[...new Set(p.sections.map(s=>s.prefix))].join(' · ')+'</span></th><td class="num">'+p.sections.length+'</td><td class="num">'+num(F.summary(p.sections).enrollment)+'</td></tr>').join('')+'</tbody></table></div><p class="fine faculty-table-note">Assigned-section counts overlap when faculty co-teach. Do not add this column to obtain school enrollment.</p></div>'+profile(selection.profiles.find(p=>p.faculty_id===selected))+'</div>';
+  }
+  function profile(p){
+    const s=F.summary(p.sections);
+    return '<aside class="faculty-profile" aria-label="Selected faculty profile"><div class="eyebrow">FACULTY RECORD · SELECTED SCOPE</div><h3 id="facultyProfileTitle" tabindex="-1">'+esc(name(p))+'</h3><p class="fine">'+esc(p.email)+'</p><div class="faculty-profile-stats"><div><b>'+s.sections+'</b><span>Assigned sections</span></div><div><b>'+num(s.enrollment)+'</b><span>Enrollments in those sections</span></div><div><b>'+s.coTaught+'</b><span>Co-taught sections</span></div></div><p class="fine">Enrollment context, not unique students or allocated workload. Teaching shares and appointment/FTE are unknown.</p><h4>Teaching & evaluation records</h4>'+p.sections.map(section=>{
+      const assignment=section.teaching.find(a=>a.faculty_id===p.faculty_id),e=assignment.evaluation;
+      return '<article class="faculty-course"><div class="faculty-course-head"><button type="button" class="course-link" data-open="'+esc(section.year+'|'+section.term+'|'+section.course)+'">'+esc(section.course)+'</button><span>Section '+esc(section.section)+'</span></div><p>'+esc(section.title)+'</p><div class="faculty-course-facts"><span><strong>'+num(section.enrolled)+'</strong> enrolled</span><span>'+esc(!section.evaluation?.modality_source?'Modality unavailable':['On Campus','Online','Hybrid'].includes(section.evaluation.modality_source)?section.evaluation.modality_source:'Source modality code: '+section.evaluation.modality_source+' (unverified)')+'</span>'+(section.coTaught?'<span class="faculty-pill">Co-taught</span>':'')+'</div><details><summary>Evaluation context & source comparison</summary><dl><div><dt>Survey responses</dt><dd>'+(e?num(e.responded)+' / '+num(e.invited)+' invited':'No evaluation record')+'</dd></div><div><dt>Response rate</dt><dd>'+percent(F.responseRate(e))+'</dd></div><div><dt>September schedule count</dt><dd>'+num(section.evaluation?.september_schedule_student_count)+'</dd></div><div><dt>Present in September assignment list</dt><dd>'+(assignment.in_september_schedule?'Yes':'No — verify assignment history')+'</dd></div><div><dt>TA flag in evaluation export</dt><dd>'+esc(assignment.evaluation_ta_flag_source??'Not supplied')+'</dd></div><div><dt>Teaching share</dt><dd>Not supplied</dd></div></dl><p class="faculty-rating-note">'+esc(e?.ratingStatus??'No evaluation record')+'</p>'+(model.payload.policy.approved&&e?.ratingStatus==='Reported category means'?'<ul class="faculty-rating-list">'+F.categories.map(([key,label])=>'<li>'+label+' <b>'+num(e[key])+'</b></li>').join('')+'</ul>':'')+'<p class="fine">Different snapshot dates and populations can produce different counts. No causal faculty-performance conclusion is implied.</p></details></article>';
+    }).join('')+'</aside>';
+  }
+  function coverage(rows){return '<div class="table-wrap faculty-scroll"><table class="faculty-coverage-table"><caption class="sr-only">Section enrollment and evaluation coverage</caption><thead><tr><th scope="col">Course / section</th><th scope="col">Faculty assignments</th><th scope="col" class="num">Enrollments</th><th scope="col" class="num">Capacity</th><th scope="col">Evaluation coverage</th></tr></thead><tbody>'+(rows.map(s=>'<tr><th scope="row"><button type="button" class="course-link" data-open="'+esc(s.year+'|'+s.term+'|'+s.course)+'">'+esc(s.course)+'</button><span class="cell-sub">'+esc(s.title)+'</span><span class="cell-sub">Section '+esc(s.section)+'</span></th><td>'+(s.teaching.length?s.teaching.map(a=>'<button type="button" class="faculty-name" data-faculty-id="'+esc(a.faculty_id)+'">'+esc(name(a.faculty))+'</button>').join('<br>'):'<span class="faculty-muted">Assignment not supplied</span>')+'</td><td class="num">'+num(s.enrolled)+'</td><td class="num">'+num(s.capacity)+'</td><td><span class="faculty-pill '+(s.hasEvaluation?'':'faculty-pill-missing')+'">'+(s.hasEvaluation?'Record available':'Evaluation unavailable')+'</span>'+(s.coTaught?'<span class="cell-sub">Co-taught · counted once</span>':'')+'</td></tr>').join('')||'<tr><td colspan="5" class="faculty-empty">No sections match. Reset the filters to see the full term.</td></tr>')+'</tbody></table></div>';}
+  function quality(){
+    const all=F.summary(model.sections),issues=model.payload.issues;
+    return '<div class="faculty-quality"><h3>Fall 2025 reconciliation</h3><div class="faculty-quality-grid"><div><strong>'+all.evaluated+' of '+all.sections+' sections linked</strong><p>'+model.unmatched.length+' evaluation sections unmatched to the enrollment source.</p></div><div><strong>'+(all.sections-all.evaluated)+' sections without evaluations</strong><p>All are retained in enrollment. Evaluation eligibility requires source-owner confirmation.</p></div><div><strong>Unknown stays unknown</strong><p>Blank responses, TA flags, course units and teaching shares are not converted to zero.</p></div></div><p class="fine">This issue list covers the whole Fall 2025 import; program/search filters do not change source-quality findings.</p><div class="table-wrap faculty-scroll"><table><thead><tr><th scope="col">Section</th><th scope="col">Record</th><th scope="col">Finding</th><th scope="col">Source context</th></tr></thead><tbody>'+issues.map(i=>'<tr><td>'+esc(i.section_id)+'</td><td>'+esc(model.profiles.find(p=>p.faculty_id===i.faculty_id)?name(model.profiles.find(p=>p.faculty_id===i.faculty_id)):'Section snapshot')+'</td><td>'+esc(i.issue)+'</td><td>'+esc(i.detail)+'</td></tr>').join('')+'</tbody></table></div></div>';
+  }
+  function bind(){
+    document.getElementById('facultyProgram').value=state.program;document.getElementById('facultyCoverage').value=state.coverage;
+    document.getElementById('facultyProgram').onchange=e=>{state.program=e.target.value;render();document.getElementById('facultyProgram').focus();};
+    document.getElementById('facultyCoverage').onchange=e=>{state.coverage=e.target.value;render();document.getElementById('facultyCoverage').focus();};
+    document.getElementById('facultySearch').oninput=e=>{const position=e.target.selectionStart;state.query=e.target.value;render();const input=document.getElementById('facultySearch');input.focus();try{input.setSelectionRange(position,position);}catch{}};
+    document.getElementById('facultyFilters').onsubmit=e=>e.preventDefault();
+    document.getElementById('facultyReset').onclick=()=>{state={program:'all',query:'',coverage:'all'};render();document.getElementById('facultySearch').focus();};
+    document.getElementById('facultyLock').onclick=()=>{if(client)client.clearCache();lock();document.getElementById('facultyConnect').focus();};
+    document.getElementById('facultyRefresh').onclick=()=>{lock('Refreshing faculty records…');connect();};
+    document.querySelectorAll('[data-faculty-view]').forEach(b=>{
+      b.onclick=()=>{view=b.dataset.facultyView;render();document.getElementById('facultyTab-'+view).focus();};
+      b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const views=['directory','coverage','quality'],i=views.indexOf(view);view=e.key==='Home'?views[0]:e.key==='End'?views[2]:views[(i+(e.key==='ArrowRight'?1:2))%3];render();document.getElementById('facultyTab-'+view).focus();};
+    });
+    document.querySelectorAll('[data-faculty-id]').forEach(b=>b.onclick=()=>{selected=b.dataset.facultyId;view='directory';render();document.getElementById('facultyProfileTitle')?.focus();});
+    if(document.getElementById('facultyShowCoverage'))document.getElementById('facultyShowCoverage').onclick=()=>{view='coverage';render();};
+    document.getElementById('facultyExport').onclick=()=>{
+      const rows=F.select(model,state).sections;
+      const text=F.csv([['Term','Course','Section','Faculty (overlapping assignments)','Course enrollments','Capacity','Evaluation record','Reported credit hours','Units status'],...rows.map(s=>['20253',s.course,s.section,s.teaching.map(a=>name(a.faculty)).join('; '),s.enrolled,s.capacity,s.hasEvaluation?'Available':'Unavailable',s.reportedCredits==null?'':s.enrolled*s.reportedCredits,s.reportedCredits==null?'Unverified':'Reported'])]);
+      const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='IYA-Fall-2025-section-coverage.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+  }
+  lock('Faculty & Teaching');
+  document.addEventListener('faculty:open',()=>{if(!model&&document.getElementById('facultyAccessMessage'))document.getElementById('facultyAccessMessage').textContent='Choose Connect faculty workspace to open authorized records.';});
+  window.addEventListener('pagehide',()=>{lock();if(client)client.clearCache();});
+})();

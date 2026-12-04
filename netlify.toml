@@ -1,5 +1,26 @@
 [build]
   command = "node build.cjs"
-  publish = "."
+  publish = "dist"
 [build.environment]
   NODE_VERSION = "22"
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+[[redirects]]
+  from = "/api/faculty-config"
+  to = "/.netlify/functions/faculty-config"
+  status = 200
+[[redirects]]
+  from = "/api/faculty"
+  to = "/.netlify/functions/faculty"
+  status = 200
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "private, no-store"
+    X-Content-Type-Options = "nosniff"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "same-origin"
+    X-Content-Type-Options = "nosniff"

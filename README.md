@@ -1,3 +1,11 @@
+# Faculty & Teaching release — Fall 2025
+
+Start with [START-HERE-FACULTY.md](START-HERE-FACULTY.md) for the private preview and code-only GitHub upload. Institutional authentication/source configuration is documented in [FACULTY-DEPLOYMENT.md](FACULTY-DEPLOYMENT.md). Production now publishes only **dist**. Real faculty data is never included in this repository.
+
+The original enrollment documentation follows; its standalone HTML instructions apply to public enrollment features, not the new restricted faculty module.
+
+---
+
 # IYA Enrollment Intelligence — Section Efficiency & Savings Planner
 
 An interactive CRM-style leadership workspace using all 13 supplied annual dashboard sources, AY 2014–15 through 2026–27. Includes 1,333 source section records grouped into 944 course-semester records. Saved source snapshots were downloaded November 29, 2026.
