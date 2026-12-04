@@ -2,6 +2,17 @@
   'use strict';
   const categories=[['course.design.avg','Course design'],['instruction.practice.avg','Instruction'],['inclusion.practice.avg','Inclusion'],['assessment.practice.avg','Assessment'],['course.impact.avg','Course impact']];
   const feedbackQuestions=[['most_valuable','Most valuable aspects'],['least_valuable','Least valuable aspects'],['improvements','Suggested improvements'],['additional','Additional feedback']];
+  function normalizeEvaluationHistory(source,faculty){
+    if(source==null)return [];
+    if(!Array.isArray(source)||source.length>2000)throw Error('Invalid evaluation history');
+    const people=new Set(faculty.map(p=>p.faculty_id)),keys=new Set();
+    return source.map(r=>{
+      if(!people.has(r.faculty_id)||typeof r.course!=='string'||!r.course||!/^20\d{2}[123]$/.test(r.term_code)||!categories.some(c=>c[0]===r.category)||typeof r.instrument_key!=='string'||!r.instrument_key||typeof r.series_id!=='string'||!r.series_id||typeof r.source_label!=='string'||!r.source_label)throw Error('Evaluation history needs faculty, course, term, instrument, series and source references');
+      if(!Number.isFinite(r.reported_mean)||!Number.isFinite(r.scale_min)||!Number.isFinite(r.scale_max)||r.scale_max<=r.scale_min||r.reported_mean<r.scale_min||r.reported_mean>r.scale_max)throw Error('Evaluation history score is outside its stated scale');
+      const key=[r.faculty_id,r.course,r.term_code,r.category,r.series_id,r.instrument_key].join('|');if(keys.has(key))throw Error('Duplicate evaluation history point');keys.add(key);
+      return {faculty_id:r.faculty_id,course:r.course,term_code:r.term_code,category:r.category,instrument_key:r.instrument_key,series_id:r.series_id,source_label:r.source_label,reported_mean:r.reported_mean,scale_min:r.scale_min,scale_max:r.scale_max,verified_comparable:r.verified_comparable===true};
+    });
+  }
   function normalizeFeedback(source,assignmentRows){
     if(source==null)return [];
     if(!Array.isArray(source)||source.length>10000)throw Error('Invalid student feedback collection');
@@ -56,14 +67,14 @@
     }).sort((a,b)=>a.last_name.localeCompare(b.last_name)||a.first_name.localeCompare(b.first_name));
     return {payload,sections,profiles,feedback,unmatched:[...covered.keys()].filter(k=>!sectionMap.has(k)),source:enrollment.sources.find(s=>s.year==='2025-26'&&s.term==='fall')};
   }
-  function selectFeedback(model,{sectionKeys=null,faculty='all',course='all',section='all',question='all',query='',page=1,pageSize=20}={}){
+  function selectFeedback(model,{sectionKeys=null,entryIds=null,faculty='all',course='all',section='all',question='all',query='',page=1,pageSize=20}={}){
     const keys=sectionKeys?new Set(sectionKeys):null;
     const sections=new Map(model.sections.filter(s=>!keys||keys.has(s.key)).map(s=>[s.key,s]));
     const people=new Map(model.profiles.map(p=>[p.faculty_id,p]));
-    const q=query.trim().toLowerCase();
+    const q=query.trim().toLowerCase(),entriesAllowed=entryIds?new Set(entryIds):null;
     const entries=model.feedback.filter(r=>{
       const s=sections.get(sectionKey(r.section_id));
-      return s&&(faculty==='all'||r.faculty_id===faculty)&&(course==='all'||s.course===course)&&(section==='all'||r.section_id===section)&&(question==='all'||r.question===question)&&(!q||r.text.toLowerCase().includes(q));
+      return s&&(!entriesAllowed||entriesAllowed.has(r.id))&&(faculty==='all'||r.faculty_id===faculty)&&(course==='all'||s.course===course)&&(section==='all'||r.section_id===section)&&(question==='all'||r.question===question)&&(!q||r.text.toLowerCase().includes(q));
     }).map(r=>({...r,course:sections.get(sectionKey(r.section_id)).course,title:sections.get(sectionKey(r.section_id)).title,faculty:people.get(r.faculty_id)}));
     const pages=Math.max(1,Math.ceil(entries.length/pageSize)),current=Math.max(1,Math.min(pages,page));
     return {entries:entries.slice((current-1)*pageSize,current*pageSize),total:entries.length,page:current,pages,masked:entries.filter(r=>r.redaction_count>0).length};
@@ -94,9 +105,10 @@
       }),
       issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail'])),
       feedback:normalizeFeedback(source.feedback,source.assignments),
-      feedbackMeta:source.feedbackMeta?pick(source.feedbackMeta,['available','sourceFilename','sourceSha256','preparedAt','entryCount','reviewStatus','originalsIncluded']):null};
+      feedbackMeta:source.feedbackMeta?pick(source.feedbackMeta,['available','sourceFilename','sourceSha256','preparedAt','entryCount','reviewStatus','originalsIncluded']):null,
+      evaluationHistory:normalizeEvaluationHistory(source.evaluationHistory,source.faculty)};
     return build(payload,enrollment);
   }
-  const api={sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback};
+  const api={sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);

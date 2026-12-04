@@ -59,7 +59,8 @@ export function projectDataset(source,env={}){
     }),
     issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail'])),
     feedback:FacultyEngine.normalizeFeedback(source.feedback,source.assignments),
-    feedbackMeta:source.feedbackMeta?pick(source.feedbackMeta,['available','sourceFilename','sourceSha256','preparedAt','entryCount','reviewStatus','originalsIncluded']):null
+    feedbackMeta:source.feedbackMeta?pick(source.feedbackMeta,['available','sourceFilename','sourceSha256','preparedAt','entryCount','reviewStatus','originalsIncluded']):null,
+    evaluationHistory:FacultyEngine.normalizeEvaluationHistory(source.evaluationHistory,source.faculty)
   };
 }
 export const responseHeaders={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store','Vary':'Authorization','X-Content-Type-Options':'nosniff'};
