@@ -4,9 +4,15 @@ import FacultyEngine from '../../faculty-core.js';
 export const allowedRoles=['Faculty.Reviewer','Faculty.Dean','Faculty.Provost'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const scoreKeys=['course.design.avg','instruction.practice.avg','inclusion.practice.avg','assessment.practice.avg','course.impact.avg'];
+function sourceConfigured(env){
+  if((env.FACULTY_DATA_SOURCE||'sharepoint')==='sharepoint')return !!env.FACULTY_API_CLIENT_SECRET&&!!env.FACULTY_SHAREPOINT_DRIVE_ID&&!!env.FACULTY_SHAREPOINT_ITEM_ID;
+  if(env.FACULTY_DATA_SOURCE!=='github')return false;
+  const path=env.FACULTY_GITHUB_PATH||'';
+  return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(env.FACULTY_GITHUB_REPO||'')&&!!env.FACULTY_GITHUB_TOKEN&&path.endsWith('.json')&&!path.startsWith('/')&&!path.includes('\\')&&path.split('/').every(s=>s&&s!=='.'&&s!=='..');
+}
 export function configuration(env){
   const tenantId=env.FACULTY_ENTRA_TENANT_ID,clientId=env.FACULTY_SPA_CLIENT_ID,apiId=env.FACULTY_API_CLIENT_ID;
-  const configured=[tenantId,clientId,apiId].every(v=>uuid.test(v||''))&&!!env.FACULTY_API_CLIENT_SECRET&&!!env.FACULTY_SHAREPOINT_DRIVE_ID&&!!env.FACULTY_SHAREPOINT_ITEM_ID;
+  const configured=[tenantId,clientId,apiId].every(v=>uuid.test(v||''))&&sourceConfigured(env);
   return configured?{mode:'entra',tenantId,clientId,apiId,scope:'api://'+apiId+'/access_as_user'}:{mode:'unconfigured'};
 }
 export function httpError(status,message){return Object.assign(new Error(message),{status});}
@@ -40,6 +46,19 @@ export async function loadSharePoint(env,fetcher=fetch){
   if(text.length>2000000)throw httpError(502,'The faculty dataset exceeds the supported size.');
   try{return JSON.parse(text);}catch{throw httpError(502,'The faculty source is not valid JSON.');}
 }
+export async function loadGitHub(env,fetcher=fetch){
+  if(env.FACULTY_DATA_SOURCE!=='github'||!sourceConfigured(env))throw httpError(503,'The private GitHub source is not configured.');
+  const repo=env.FACULTY_GITHUB_REPO.split('/').map(encodeURIComponent).join('/');
+  const path=env.FACULTY_GITHUB_PATH.split('/').map(encodeURIComponent).join('/');
+  const url=new URL('https://api.github.com/repos/'+repo+'/contents/'+path);
+  if(env.FACULTY_GITHUB_REF)url.searchParams.set('ref',env.FACULTY_GITHUB_REF);
+  const response=await fetcher(url.href,{headers:{Authorization:'Bearer '+env.FACULTY_GITHUB_TOKEN,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2026-03-10'},redirect:'error',signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw httpError(502,'The private GitHub dataset could not be read. Ask the administrator to check the file path and repository credential.');
+  const text=await response.text();
+  if(text.length>2000000)throw httpError(502,'The faculty dataset exceeds the supported size.');
+  try{return JSON.parse(text);}catch{throw httpError(502,'The private GitHub source is not valid JSON.');}
+}
+export function loadConnectedSource(env){return env.FACULTY_DATA_SOURCE==='github'?loadGitHub(env):loadSharePoint(env);}
 function pick(row,keys){return Object.fromEntries(keys.map(k=>[k,row[k]??null]));}
 export function projectDataset(source,env={}){
   source=FacultyEngine.excludeCourseAssistants(source);
@@ -69,7 +88,7 @@ export async function facultyResponse(request,env,dependencies={}){
   if(request.method!=='GET')return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers:{...responseHeaders,Allow:'GET'}});
   try{
     await authorize(request.headers.get('authorization'),env,dependencies);
-    const source=await (dependencies.load||loadSharePoint)(env);
+    const source=await (dependencies.load||loadConnectedSource)(env);
     return new Response(JSON.stringify(projectDataset(source,env)),{headers:responseHeaders});
   }catch(error){return new Response(JSON.stringify({error:error.status?error.message:'The faculty service is unavailable. Try again later.'}),{status:error.status||502,headers:responseHeaders});}
 }

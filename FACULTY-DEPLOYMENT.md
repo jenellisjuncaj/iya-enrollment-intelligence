@@ -1,10 +1,12 @@
+> Automatic source retrieval is now the default when Faculty & Teaching opens. See AUTOMATIC-FACULTY-SETUP.md. Manual file opening remains a backup.
+
 # Restricted Faculty & Teaching deployment
 
 ## Architecture
 
 Browser → MSAL / USC Microsoft Entra sign-in → access token for the Faculty API → Netlify server function validates signature, tenant, issuer, audience, authorized SPA, delegated scope, expiry and reviewer role → Microsoft Graph app-only read of one configured SharePoint file → allowlisted response to the reviewer.
 
-The public build publishes an explicit file allowlist to `dist`. Real faculty records are never embedded into JS, HTML, browser storage, GitHub source, or static JSON. The backend sets private/no-store cache headers and exposes no anonymous faculty endpoint or local-preview switch. The separate preview server binds only to 127.0.0.1 and is not a production function.
+The public build publishes an explicit file allowlist to `dist`. Real faculty records are never embedded into JS, HTML, browser storage, GitHub source, or static JSON. MSAL authentication tokens use per-tab sessionStorage; explicit Lock workspace clears this cache. The backend sets private/no-store cache headers and exposes no anonymous faculty endpoint or local-preview switch. The separate preview server binds only to 127.0.0.1 and is not a production function.
 
 ## Configuration owned by the institutional administrator
 
@@ -51,7 +53,7 @@ On the deployed site, verify these cases with designated test accounts:
 3. Assigned reviewer, Dean and Provost accounts can retrieve the prepared dataset. Confirm the access token has the API audience, v2 issuer, SPA `azp`, delegated `scp`, and allowed role.
 4. Tokens for another tenant, application, audience or expired session fail. Graph source failures produce an unavailable state, not stale private records.
 5. A revoked SharePoint site grant prevents source retrieval. Confirm app permissions are limited to the approved site.
-6. Confirm 25 faculty, 56 assignments, 52 matched evaluation sections, all 59 enrollment sections and 1,444 enrollments. Confirm no raw comments or PV_ID values in API responses.
+6. Confirm 25 faculty, 56 assignments, 52 matched evaluation sections, all 59 enrollment sections and 1,444 enrollments. Confirm only prepared, normalized feedback is returned, without raw CSV rows or PV_ID values.
 7. Confirm static requests for `.private/fall-2025.json`, faculty data JSON/CSV, source code and environment files are unavailable. Verify the publish directory is `dist`.
 8. Confirm ratings are absent before policy approval and appropriately suppressed afterward. Verify unknown versus zero and co-teaching counts with the source owner.
 9. Lock and reload the workspace; verify private content clears and no faculty records are persisted in browser local/session storage. Existing public planning scenarios still use their pre-existing localStorage workflow.

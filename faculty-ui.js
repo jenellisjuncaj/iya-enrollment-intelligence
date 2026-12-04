@@ -11,45 +11,37 @@
   let config=null,client=null,model=null,selected=null,view='directory',state={program:'all',query:'',coverage:'all'},epoch=0,lockTimer=null;
   let feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
   let chartState={metric:F.categories[0][0],mode:'own'};
+  let connecting=false;
   function button(text,id,primary=false){return '<button type="button" class="btn '+(primary?'primary':'')+'" id="'+id+'">'+text+'</button>';}
-  const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='.json,application/json';fileInput.hidden=true;fileInput.id='facultyLocalFile';fileInput.setAttribute('aria-label','Open prepared faculty data file');document.body.append(fileInput);
-  fileInput.onchange=async()=>{
-    const file=fileInput.files?.[0];fileInput.value='';if(!file)return;
-    lock('Opening faculty data…');const current=epoch,message=document.getElementById('facultyAccessMessage');
-    try{
-      if(file.size>2000000)throw Error('Choose a prepared faculty JSON file smaller than 2 MB.');
-      const text=await file.text();if(current!==epoch)return;
-      const next=F.openLocalFile(text,window.PLANNER_DATA);if(current!==epoch)return;
-      config={mode:'file'};model=next;state={program:'all',query:'',coverage:'all'};selected=null;view='directory';render();
-    }catch(error){if(current!==epoch)return;message.className='faculty-error';message.textContent=error.message||'The file could not be opened. No faculty records are loaded.';}
-  };
-  function openFile(){fileInput.click();}
   function lock(message='Open your faculty data'){
     epoch++;clearTimeout(lockTimer);model=null;selected=null;chartState={metric:F.categories[0][0],mode:'own'};feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
-    root.innerHTML='<section class="card faculty-lock"><div class="faculty-lock-icon" aria-hidden="true">▧</div><div class="eyebrow">FACULTY & TEACHING · FALL 2025</div><h2>'+esc(message)+'</h2><p>Open the prepared faculty JSON file to connect teaching assignments and evaluation scores with enrollment.</p><div class="faculty-lock-actions">'+button('Open faculty data file','facultyOpenFile',true)+reportsButton+'</div><p class="fine">No SharePoint connection or sign-in is needed. The file is read in this browser; it is not uploaded or saved by the dashboard. Reopen it after refreshing the page. Share the file directly with the Dean through your approved internal channel.</p><div id="facultyAccessMessage" role="status" aria-live="polite"></div><details class="faculty-optional-connection"><summary>Optional: use the institutional connection</summary><p class="fine">For organizations with USC sign-in and restricted SharePoint already configured.</p>'+button('Connect institutional workspace','facultyConnect')+'</details></section>';
-    document.getElementById('facultyOpenFile').onclick=openFile;
-    document.getElementById('facultyConnect').onclick=connect;
+    root.innerHTML='<section class="card faculty-lock"><div class="eyebrow">FACULTY & TEACHING</div><h2>Connected faculty workspace</h2><p>Faculty records load automatically from the connected source for authorized reviewers.</p><div class="faculty-lock-actions">'+button('Sign in with USC','facultyConnect',true)+'</div><div id="facultyAccessMessage" role="status" aria-live="polite">'+esc(message)+'</div></section>';
+    document.getElementById('facultyConnect').onclick=()=>connect(true);
   }
+
   async function initClient(){
     if(client)return client;
     if(!window.msal)throw Error('The sign-in library is unavailable. Ask the administrator to rebuild with dependencies installed.');
-    client=new msal.PublicClientApplication({auth:{clientId:config.clientId,authority:'https://login.microsoftonline.com/'+config.tenantId,redirectUri:location.origin+'/auth-redirect.html'},cache:{cacheLocation:'memoryStorage'}});
+    client=new msal.PublicClientApplication({auth:{clientId:config.clientId,authority:'https://login.microsoftonline.com/'+config.tenantId,redirectUri:location.origin+'/auth-redirect.html'},cache:{cacheLocation:'sessionStorage'}});
     await client.initialize();return client;
   }
-  async function connect(){
+  async function connect(interactive=false){
+    if(connecting)return;connecting=true;
     const current=epoch,connectButton=document.getElementById('facultyConnect'),message=document.getElementById('facultyAccessMessage');
     connectButton.disabled=true;message.textContent='Checking the faculty connection…';
     try{
       let response=await fetch('/api/faculty-config',{cache:'no-store'});
       if(!response.ok)throw Error('The faculty connection could not be checked.');
-      config=await response.json();
-      if(config.mode==='unconfigured')throw Error('The optional institutional connection is not configured. Use Open faculty data file above; no sign-in is needed for that option.');
+      const nextConfig=await response.json();if(current!==epoch)return;config=nextConfig;
+      if(config.mode==='unconfigured')throw Error('The connected source needs administrator setup. No faculty records have been loaded.');
       const headers={};
       if(config.mode==='entra'){
         await initClient();let account=client.getActiveAccount()||client.getAllAccounts()[0],token;
         if(account){try{token=await client.acquireTokenSilent({scopes:[config.scope],account});}catch(error){if(!(error instanceof msal.InteractionRequiredAuthError))throw error;}}
+        if(!token&&!account&&!interactive){try{token=await client.ssoSilent({scopes:[config.scope]});}catch(error){if(!(error instanceof msal.InteractionRequiredAuthError)&&!['monitor_window_timeout','silent_sso_error','third_party_cookies_blocked'].includes(error.errorCode))throw error;}}
+        if(!token&&!interactive){message.textContent='Sign in with USC to load your faculty records. No file selection is needed.';return;}
         if(!token){token=await client.acquireTokenPopup({scopes:[config.scope],...(account?{account}:{prompt:'select_account'})});}
-        client.setActiveAccount(token.account);headers.Authorization='Bearer '+token.accessToken;
+        if(current!==epoch)return;client.setActiveAccount(token.account);headers.Authorization='Bearer '+token.accessToken;
       }else if(config.mode!=='local'||location.hostname!=='127.0.0.1')throw Error('Unsupported faculty connection mode.');
       message.textContent='Loading and validating Fall 2025 records…';
       response=await fetch('/api/faculty',{headers,cache:'no-store',credentials:'same-origin'});
@@ -57,18 +49,18 @@
       if(!response.ok)throw Error(payload.error||'Faculty records are unavailable.');
       if(current!==epoch)return;
       model=F.build(payload,window.PLANNER_DATA);state={program:'all',query:'',coverage:'all'};selected=null;view='directory';
-      lockTimer=setTimeout(()=>{if(client)client.clearCache();lock('Session locked after 20 minutes.');},20*60*1000);
+      lockTimer=setTimeout(()=>{if(client)client.clearCache();lock('Session locked. Sign in with USC to reload connected records.');},20*60*1000);
       render();
     }catch(error){
       if(current!==epoch)return;
-      message.textContent=error.message||'Faculty records could not be loaded.';message.className='faculty-error';connectButton.disabled=false;
-    }
+      message.textContent=error.message||'Faculty records could not be loaded.';message.className='faculty-error';
+    }finally{connecting=false;connectButton.disabled=false;}
   }
   function kpi(label,value,note){return '<article class="kpi"><div class="kpi-label">'+label+'</div><div class="kpi-value">'+value+'</div><div class="kpi-note">'+note+'</div></article>';}
   function render(){
     const selection=F.select(model,state),s=selection.summary,total=F.summary(model.sections);
     const sources=model.payload.provenance;
-    root.innerHTML='<section class="faculty-intro card"><div><div class="eyebrow">AAR & FACULTY REVIEW</div><h2>Faculty Teaching Review <span class="faculty-term">Fall 2025</span></h2><p>Understand the student experience, recognize teaching strengths, and prepare a focused faculty conversation.</p><div class="faculty-access-badge"><span aria-hidden="true">●</span> '+(config.mode==='file'?'Opened on this device · not uploaded':config.mode==='local'?'Private local preview':'Restricted reviewer workspace')+'</div></div><div class="faculty-toolbar">'+button('Export AAR spreadsheet (.csv)','facultyAAR',true)+button(config.mode==='file'?'Open another file':'Refresh records','facultyRefresh')+button(config.mode==='file'?'Clear faculty data':'Lock workspace','facultyLock')+reportsButton+'</div></section>'+
+    root.innerHTML='<section class="faculty-intro card"><div><div class="eyebrow">AAR & FACULTY REVIEW</div><h2>Faculty Teaching Review <span class="faculty-term">Fall 2025</span></h2><p>Understand the student experience, recognize teaching strengths, and prepare a focused faculty conversation.</p><div class="faculty-access-badge"><span aria-hidden="true">●</span> '+(config.mode==='file'?'Opened on this device · not uploaded':config.mode==='local'?'Private local preview':'Restricted reviewer workspace')+'</div></div><div class="faculty-toolbar">'+button('Export AAR spreadsheet (.csv)','facultyAAR',true)+button('Refresh records','facultyRefresh')+button('Lock workspace','facultyLock')+reportsButton+'</div></section>'+
       '<div class="faculty-kpis kpi-grid">'+kpi('FACULTY IN SELECTED RECORDS',num(selection.profiles.length),'Evaluation export roster; not the full faculty census')+kpi('ENROLLMENT SECTIONS',num(s.sections),num(s.enrollment)+' course enrollments · not unique students')+kpi('EVALUATION COVERAGE',s.evaluated+' <small>/ '+s.sections+'</small>','Sections with a faculty evaluation record')+kpi('CO-TAUGHT SECTIONS',num(s.coTaught),'Each section is counted once in enrollment totals')+'</div>'+
       '<section class="faculty-context faculty-context-single" aria-label="Data interpretation"><div><strong>Reported credit hours / units</strong><span>'+(s.sections===0?'No sections':s.unknownUnitSections===s.sections?'Not available':num(s.knownSch)+' known units')+'</span><small>'+s.unknownUnitSections+' sections / '+num(s.unknownUnitEnrollment)+' enrollments have unverified units. No 1-credit assumptions are added here.</small></div></section>'+
       '<section class="card faculty-workspace"><form id="facultyFilters" class="faculty-filters" role="search"><label>Academic period<select id="facultyTerm"><option>Fall 2025 · AY 2025–26</option></select></label><label>Program<select id="facultyProgram"><option value="all">All programs</option><option>ACAD</option><option>IDSN</option><option>PRIN</option></select></label><label class="faculty-search-label">Search faculty, course, or section<input id="facultySearch" type="search" placeholder="e.g. faculty name, ACAD 174, 10200" value="'+esc(state.query)+'"></label><label>Section coverage<select id="facultyCoverage"><option value="all">All sections</option><option value="evaluated">Evaluation record available</option><option value="missing">No evaluation record</option><option value="coTaught">Co-taught sections</option></select></label>'+button('Reset','facultyReset')+'</form>'+
@@ -95,8 +87,8 @@
     document.getElementById('facultySearch').oninput=e=>{const position=e.target.selectionStart;state.query=e.target.value;render();const input=document.getElementById('facultySearch');input.focus();try{input.setSelectionRange(position,position);}catch{}};
     document.getElementById('facultyFilters').onsubmit=e=>e.preventDefault();
     document.getElementById('facultyReset').onclick=()=>{state={program:'all',query:'',coverage:'all'};render();document.getElementById('facultySearch').focus();};
-    document.getElementById('facultyLock').onclick=()=>{if(client)client.clearCache();lock();document.getElementById('facultyOpenFile').focus();};
-    document.getElementById('facultyRefresh').onclick=()=>{if(config.mode==='file'){openFile();return;}lock('Refreshing faculty records…');connect();};
+    document.getElementById('facultyLock').onclick=()=>{if(client)client.clearCache();lock('Workspace locked.');document.getElementById('facultyConnect').focus();};
+    document.getElementById('facultyRefresh').onclick=()=>{lock('Refreshing faculty records…');connect(false);};
     document.querySelectorAll('[data-feedback-back]').forEach(b=>b.onclick=()=>{view='directory';render();const tab=document.getElementById('facultyTab-directory');tab.focus({preventScroll:true});tab.scrollIntoView({block:'start'});});
     document.querySelectorAll('[data-faculty-view]').forEach(b=>{
       b.onclick=()=>{view=b.dataset.facultyView;render();document.getElementById('facultyTab-'+view).focus();};
@@ -131,7 +123,7 @@
       const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='IYA-Fall-2025-section-coverage.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
   }
-  lock();
-  document.addEventListener('faculty:open',()=>{if(!model&&document.getElementById('facultyAccessMessage'))document.getElementById('facultyAccessMessage').textContent='Choose Open faculty data file. SharePoint and sign-in are optional.';});
-  window.addEventListener('pagehide',()=>{lock();if(client)client.clearCache();});
+  lock('Ready to connect.');
+  document.addEventListener('faculty:open',()=>{if(!model)connect(false);});
+  window.addEventListener('pagehide',()=>{lock('Ready to reconnect.');});
 })();
