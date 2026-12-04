@@ -18,13 +18,22 @@ export function configuration(env){
 }
 export function httpError(status,message){return Object.assign(new Error(message),{status});}
 const jwksByTenant=new Map();
-export async function authorize(header,env,{keySet,getIdentityUser}={}){
+export async function authorize(header,env,{keySet,getIdentityUser,getIdentityProfile}={}){
   const c=configuration(env);
   if(c.mode==='netlify'){
     const user=await (getIdentityUser||(async()=> (await import('@netlify/identity')).getUser()))();
     if(!user?.id)throw httpError(401,'Sign in to your faculty workspace.');
     const emails=env.FACULTY_ALLOWED_EMAILS.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
-    if(!user.confirmedAt||!user.email||!emails.includes(user.email.toLowerCase()))throw httpError(403,'This account does not have faculty reviewer access.');
+    const email=String(user.email||'').trim().toLowerCase();
+    if(!email||!emails.includes(email))throw httpError(403,'Your signed-in email is not on the faculty reviewer list. Ask the site owner to check FACULTY_ALLOWED_EMAILS.');
+    // Verified JWT fallback sessions omit confirmedAt. Read the authoritative
+    // account rather than treating an absent JWT field as an unconfirmed email.
+    if(!user.confirmedAt){
+      let profile;
+      try{profile=await (getIdentityProfile||(async id=>(await import('@netlify/identity')).admin.getUser(id)))(user.id);}
+      catch{throw httpError(503,'Your sign-in was recognized, but account confirmation could not be checked. Please try again.');}
+      if(profile?.id!==user.id||String(profile.email||'').trim().toLowerCase()!==email||!profile.confirmedAt)throw httpError(403,'Your account email confirmation is incomplete. Please complete your invitation or contact the site owner.');
+    }
     return {id:user.id,roles:['Faculty.Reviewer']};
   }
   if(c.mode!=='entra')throw httpError(503,'Faculty connection is not configured.');
