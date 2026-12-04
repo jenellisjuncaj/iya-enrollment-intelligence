@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@azure/msal-browser": "4.30.0",
+    "@netlify/identity": "2.0.1",
+    "esbuild": "0.25.12",
     "jose": "6.2.19"
   },
   "packageManager": "pnpm@11.25.0"

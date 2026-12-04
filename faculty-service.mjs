@@ -11,14 +11,22 @@ function sourceConfigured(env){
   return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(env.FACULTY_GITHUB_REPO||'')&&!!env.FACULTY_GITHUB_TOKEN&&path.endsWith('.json')&&!path.startsWith('/')&&!path.includes('\\')&&path.split('/').every(s=>s&&s!=='.'&&s!=='..');
 }
 export function configuration(env){
+  if(env.FACULTY_AUTH_PROVIDER==='netlify')return sourceConfigured(env)&&!!env.FACULTY_ALLOWED_EMAILS?.trim()?{mode:'netlify'}:{mode:'unconfigured'};
   const tenantId=env.FACULTY_ENTRA_TENANT_ID,clientId=env.FACULTY_SPA_CLIENT_ID,apiId=env.FACULTY_API_CLIENT_ID;
   const configured=[tenantId,clientId,apiId].every(v=>uuid.test(v||''))&&sourceConfigured(env);
   return configured?{mode:'entra',tenantId,clientId,apiId,scope:'api://'+apiId+'/access_as_user'}:{mode:'unconfigured'};
 }
 export function httpError(status,message){return Object.assign(new Error(message),{status});}
 const jwksByTenant=new Map();
-export async function authorize(header,env,{keySet}={}){
+export async function authorize(header,env,{keySet,getIdentityUser}={}){
   const c=configuration(env);
+  if(c.mode==='netlify'){
+    const user=await (getIdentityUser||(async()=> (await import('@netlify/identity')).getUser()))();
+    if(!user?.id)throw httpError(401,'Sign in to your faculty workspace.');
+    const emails=env.FACULTY_ALLOWED_EMAILS.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+    if(!user.confirmedAt||!user.email||!emails.includes(user.email.toLowerCase()))throw httpError(403,'This account does not have faculty reviewer access.');
+    return {id:user.id,roles:['Faculty.Reviewer']};
+  }
   if(c.mode!=='entra')throw httpError(503,'Faculty connection is not configured.');
   const match=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(header||'');
   if(!match)throw httpError(401,'Sign in with an authorized USC account.');
@@ -83,7 +91,7 @@ export function projectDataset(source,env={}){
     evaluationHistory:FacultyEngine.normalizeEvaluationHistory(source.evaluationHistory,source.faculty)
   };
 }
-export const responseHeaders={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store','Vary':'Authorization','X-Content-Type-Options':'nosniff'};
+export const responseHeaders={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store','Vary':'Authorization, Cookie','X-Content-Type-Options':'nosniff'};
 export async function facultyResponse(request,env,dependencies={}){
   if(request.method!=='GET')return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers:{...responseHeaders,Allow:'GET'}});
   try{

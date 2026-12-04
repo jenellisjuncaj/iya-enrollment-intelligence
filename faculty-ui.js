@@ -15,7 +15,7 @@
   function button(text,id,primary=false){return '<button type="button" class="btn '+(primary?'primary':'')+'" id="'+id+'">'+text+'</button>';}
   function lock(message='Open your faculty data'){
     epoch++;clearTimeout(lockTimer);model=null;selected=null;chartState={metric:F.categories[0][0],mode:'own'};feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
-    root.innerHTML='<section class="card faculty-lock"><div class="eyebrow">FACULTY & TEACHING</div><h2>Connected faculty workspace</h2><p>Faculty records load automatically from the connected source for authorized reviewers.</p><div class="faculty-lock-actions">'+button('Sign in with USC','facultyConnect',true)+'</div><div id="facultyAccessMessage" role="status" aria-live="polite">'+esc(message)+'</div></section>';
+    root.innerHTML='<section class="card faculty-lock"><div class="eyebrow">FACULTY & TEACHING</div><h2>Connected faculty workspace</h2><p>Faculty records load automatically from the connected source for authorized reviewers.</p><div class="faculty-lock-actions">'+button('Sign in','facultyConnect',true)+'</div><div id="facultyAccessMessage" role="status" aria-live="polite">'+esc(message)+'</div></section>';
     document.getElementById('facultyConnect').onclick=()=>connect(true);
   }
 
@@ -35,7 +35,11 @@
       const nextConfig=await response.json();if(current!==epoch)return;config=nextConfig;
       if(config.mode==='unconfigured')throw Error('The connected source needs administrator setup. No faculty records have been loaded.');
       const headers={};
-      if(config.mode==='entra'){
+      if(config.mode==='netlify'){
+        if(!window.FacultyIdentity)throw Error('The sign-in module is unavailable. Please refresh the page.');
+        const user=await window.FacultyIdentity.getUser();
+        if(!user){message.textContent='Sign in to load your private faculty records automatically.';if(interactive)window.FacultyIdentity.open();return;}
+      }else if(config.mode==='entra'){
         await initClient();let account=client.getActiveAccount()||client.getAllAccounts()[0],token;
         if(account){try{token=await client.acquireTokenSilent({scopes:[config.scope],account});}catch(error){if(!(error instanceof msal.InteractionRequiredAuthError))throw error;}}
         if(!token&&!account&&!interactive){try{token=await client.ssoSilent({scopes:[config.scope]});}catch(error){if(!(error instanceof msal.InteractionRequiredAuthError)&&!['monitor_window_timeout','silent_sso_error','third_party_cookies_blocked'].includes(error.errorCode))throw error;}}
@@ -49,7 +53,7 @@
       if(!response.ok)throw Error(payload.error||'Faculty records are unavailable.');
       if(current!==epoch)return;
       model=F.build(payload,window.PLANNER_DATA);state={program:'all',query:'',coverage:'all'};selected=null;view='directory';
-      lockTimer=setTimeout(()=>{if(client)client.clearCache();lock('Session locked. Sign in with USC to reload connected records.');},20*60*1000);
+      lockTimer=setTimeout(()=>{if(client)client.clearCache();if(config?.mode==='netlify')window.FacultyIdentity?.logout();lock('Session locked. Sign in to reload connected records.');},20*60*1000);
       render();
     }catch(error){
       if(current!==epoch)return;
@@ -87,7 +91,7 @@
     document.getElementById('facultySearch').oninput=e=>{const position=e.target.selectionStart;state.query=e.target.value;render();const input=document.getElementById('facultySearch');input.focus();try{input.setSelectionRange(position,position);}catch{}};
     document.getElementById('facultyFilters').onsubmit=e=>e.preventDefault();
     document.getElementById('facultyReset').onclick=()=>{state={program:'all',query:'',coverage:'all'};render();document.getElementById('facultySearch').focus();};
-    document.getElementById('facultyLock').onclick=()=>{if(client)client.clearCache();lock('Workspace locked.');document.getElementById('facultyConnect').focus();};
+    document.getElementById('facultyLock').onclick=async()=>{lock('Workspace locked.');if(client)await client.clearCache();if(config?.mode==='netlify')await window.FacultyIdentity?.logout();document.getElementById('facultyConnect').focus();};
     document.getElementById('facultyRefresh').onclick=()=>{lock('Refreshing faculty records…');connect(false);};
     document.querySelectorAll('[data-feedback-back]').forEach(b=>b.onclick=()=>{view='directory';render();const tab=document.getElementById('facultyTab-directory');tab.focus({preventScroll:true});tab.scrollIntoView({block:'start'});});
     document.querySelectorAll('[data-faculty-view]').forEach(b=>{
@@ -124,6 +128,8 @@
     };
   }
   lock('Ready to connect.');
+  document.addEventListener('faculty:identity-login',()=>{if(!model)connect(false);});
+  document.addEventListener('faculty:identity-logout',()=>{if(config?.mode==='netlify')lock('Signed out.');});
   document.addEventListener('faculty:open',()=>{if(!model)connect(false);});
   window.addEventListener('pagehide',()=>{lock('Ready to reconnect.');});
 })();
