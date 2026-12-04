@@ -1,4 +1,5 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
+import FacultyEngine from '../../faculty-core.js';
 
 export const allowedRoles=['Faculty.Reviewer','Faculty.Dean','Faculty.Provost'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -56,7 +57,9 @@ export function projectDataset(source,env={}){
       const scoresValid=scoreKeys.every(k=>r[k]==null||(typeof r[k]==='number'&&r[k]>=scaleMin&&r[k]<=scaleMax));
       return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename']),...Object.fromEntries(scoreKeys.map(k=>[k,valid&&scoresValid?r[k]??null:null])),ratingStatus:!approved?'Instrument scale and reporting policy awaiting verification':!valid?'Below approved reporting minimum or response count unavailable':!scoresValid?'Source rating falls outside the verified scale':'Reported category means'};
     }),
-    issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail']))
+    issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail'])),
+    feedback:FacultyEngine.normalizeFeedback(source.feedback,source.assignments),
+    feedbackMeta:source.feedbackMeta?pick(source.feedbackMeta,['available','sourceFilename','sourceSha256','preparedAt','entryCount','reviewStatus','originalsIncluded']):null
   };
 }
 export const responseHeaders={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store','Vary':'Authorization','X-Content-Type-Options':'nosniff'};

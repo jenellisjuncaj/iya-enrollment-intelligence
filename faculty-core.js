@@ -1,6 +1,21 @@
 (function(root){
   'use strict';
   const categories=[['course.design.avg','Course design'],['instruction.practice.avg','Instruction'],['inclusion.practice.avg','Inclusion'],['assessment.practice.avg','Assessment'],['course.impact.avg','Course impact']];
+  const feedbackQuestions=[['most_valuable','Most valuable aspects'],['least_valuable','Least valuable aspects'],['improvements','Suggested improvements'],['additional','Additional feedback']];
+  function normalizeFeedback(source,assignmentRows){
+    if(source==null)return [];
+    if(!Array.isArray(source)||source.length>10000)throw Error('Invalid student feedback collection');
+    const assignments=new Map(assignmentRows.map(a=>[a.assignment_id,a])),seen=new Set(),questions=new Set(feedbackQuestions.map(q=>q[0]));
+    return source.map(r=>{
+      const assignment=assignments.get(r.assignment_id);
+      if(typeof r.id!=='string'||!r.id||r.id.length>80||seen.has(r.id))throw Error('Invalid or duplicate feedback identifier');
+      seen.add(r.id);
+      if(!assignment||assignment.faculty_id!==r.faculty_id||assignment.section_id!==r.section_id)throw Error('Orphan student feedback record');
+      if(!questions.has(r.question)||typeof r.text!=='string'||!r.text.trim()||r.text.length>20000)throw Error('Invalid student feedback text or question');
+      if(!Number.isInteger(r.redaction_count)||r.redaction_count<0)throw Error('Invalid feedback masking count');
+      return {id:r.id,assignment_id:r.assignment_id,section_id:r.section_id,faculty_id:r.faculty_id,question:r.question,scope:r.question==='additional'?'attribution_unverified':'course',text:r.text,redaction_count:r.redaction_count,review_status:'automated_only',source_row:Number.isInteger(r.source_row)&&r.source_row>=2?r.source_row:null,source_field:typeof r.source_field==='string'?r.source_field:null};
+    });
+  }
   function sectionKey(value,term='20253'){
     const s=String(value??'').trim();
     if(/^\d{5}$/.test(s))return term+':'+s;
@@ -28,6 +43,7 @@
       nullableNumber(e.invited);nullableNumber(e.responded);
       if(e.responded!==null&&e.invited!==null&&e.responded>e.invited)throw Error('Response count exceeds invitations');
     }
+    const feedback=normalizeFeedback(payload.feedback,payload.assignments);
     const sections=[...sectionMap.entries()].map(([key,row])=>{
       nullableNumber(row.enrolled);nullableNumber(row.capacity);
       const teaching=[...assignments.values()].filter(a=>sectionKey(a.section_id)===key).map(a=>({...a,faculty:people.get(a.faculty_id),evaluation:evaluations.get(a.assignment_id)??null}));
@@ -38,7 +54,19 @@
       const assigned=sections.filter(s=>s.teaching.some(a=>a.faculty_id===p.faculty_id));
       return {...p,sections:assigned,unmatchedAssignments:[...assignments.values()].filter(a=>a.faculty_id===p.faculty_id&&!sectionMap.has(sectionKey(a.section_id)))};
     }).sort((a,b)=>a.last_name.localeCompare(b.last_name)||a.first_name.localeCompare(b.first_name));
-    return {payload,sections,profiles,unmatched:[...covered.keys()].filter(k=>!sectionMap.has(k)),source:enrollment.sources.find(s=>s.year==='2025-26'&&s.term==='fall')};
+    return {payload,sections,profiles,feedback,unmatched:[...covered.keys()].filter(k=>!sectionMap.has(k)),source:enrollment.sources.find(s=>s.year==='2025-26'&&s.term==='fall')};
+  }
+  function selectFeedback(model,{sectionKeys=null,faculty='all',course='all',section='all',question='all',query='',page=1,pageSize=20}={}){
+    const keys=sectionKeys?new Set(sectionKeys):null;
+    const sections=new Map(model.sections.filter(s=>!keys||keys.has(s.key)).map(s=>[s.key,s]));
+    const people=new Map(model.profiles.map(p=>[p.faculty_id,p]));
+    const q=query.trim().toLowerCase();
+    const entries=model.feedback.filter(r=>{
+      const s=sections.get(sectionKey(r.section_id));
+      return s&&(faculty==='all'||r.faculty_id===faculty)&&(course==='all'||s.course===course)&&(section==='all'||r.section_id===section)&&(question==='all'||r.question===question)&&(!q||r.text.toLowerCase().includes(q));
+    }).map(r=>({...r,course:sections.get(sectionKey(r.section_id)).course,title:sections.get(sectionKey(r.section_id)).title,faculty:people.get(r.faculty_id)}));
+    const pages=Math.max(1,Math.ceil(entries.length/pageSize)),current=Math.max(1,Math.min(pages,page));
+    return {entries:entries.slice((current-1)*pageSize,current*pageSize),total:entries.length,page:current,pages,masked:entries.filter(r=>r.redaction_count>0).length};
   }
   function summary(sections){return sections.reduce((s,r)=>{s.sections++;s.enrollment+=r.enrolled??0;if(r.enrolled==null)s.missingEnrollment++;if(r.hasEvaluation)s.evaluated++;if(r.coTaught)s.coTaught++;if(r.reportedCredits==null){s.unknownUnitSections++;s.unknownUnitEnrollment+=r.enrolled??0;}else s.knownSch+=(r.enrolled??0)*r.reportedCredits;return s;},{sections:0,enrollment:0,missingEnrollment:0,evaluated:0,coTaught:0,knownSch:0,unknownUnitSections:0,unknownUnitEnrollment:0});}
   function select(model,{program='all',query='',coverage='all'}={}){
@@ -64,9 +92,11 @@
         for(const [key] of categories)nullableNumber(r[key]);
         return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename',...categories.map(c=>c[0])]),ratingStatus:'Reported source means; rating scale not verified'};
       }),
-      issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail']))};
+      issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail'])),
+      feedback:normalizeFeedback(source.feedback,source.assignments),
+      feedbackMeta:source.feedbackMeta?pick(source.feedbackMeta,['available','sourceFilename','sourceSha256','preparedAt','entryCount','reviewStatus','originalsIncluded']):null};
     return build(payload,enrollment);
   }
-  const api={sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile};
+  const api={sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);

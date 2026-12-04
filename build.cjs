@@ -4,7 +4,7 @@ const root=__dirname;
 const data=JSON.parse(fs.readFileSync(path.join(root,'data.json'),'utf8'));
 fs.writeFileSync(path.join(root,'data.js'),'window.PLANNER_DATA='+JSON.stringify(data).replace(/</g,'\\u003c')+';');
 // Publish an explicit allowlist. No private faculty source, scripts or config secrets.
-const publish=['index.html','styles.css','data.js','core.js','app.js','forecast-core.js','forecast-ui.js','review-graphs.js','minor-programs.json','minor-participation.json','designing-products.pdf','digital-experiences.pdf','disruptive-innovation.pdf','health-innovation.pdf','xr-design-development.pdf','faculty-core.js','faculty-ui.js','faculty.css','auth-redirect.html'];
+const publish=['index.html','styles.css','data.js','core.js','app.js','forecast-core.js','forecast-ui.js','review-graphs.js','minor-programs.json','minor-participation.json','designing-products.pdf','digital-experiences.pdf','disruptive-innovation.pdf','health-innovation.pdf','xr-design-development.pdf','faculty-core.js','feedback-view.js','faculty-ui.js','faculty.css','auth-redirect.html'];
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 // Remove only stale files inside the verified output folder, never source files.
 for(const entry of fs.readdirSync(path.join(root,'dist'),{withFileTypes:true})){
