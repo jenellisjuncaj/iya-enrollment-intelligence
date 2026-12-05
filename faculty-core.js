@@ -36,6 +36,20 @@
   }
   function unique(rows,key,label){const m=new Map();for(const row of rows){const k=key(row);if(m.has(k))throw Error('Duplicate '+label+': '+k);m.set(k,row);}return m;}
   function nullableNumber(v){if(v===null||v===undefined||v==='')return null;if(typeof v!=='number'||!Number.isFinite(v)||v<0)throw Error('Invalid numeric source value');return v;}
+  function isExcludedCourse(value){return /^ACAD[\s-]*419$/i.test(String(value??'').trim());}
+  function excludeCourses(source,enrollment){
+    if(!source||!Array.isArray(source.sections))return source;
+    const excluded=new Set(source.sections.filter(s=>isExcludedCourse(s.course_id_source)).map(s=>sectionKey(s.section_id)));
+    if(enrollment&&source.termCode){const academic=period(source.termCode);for(const row of enrollment.records.filter(r=>r.year===academic.year&&r.term===academic.term&&isExcludedCourse(r.course)))excluded.add(sectionKey(row.section,source.termCode));}
+    if(!excluded.size&&!source.evaluationHistory?.some(r=>isExcludedCourse(r.course)))return source;
+    const keep=row=>!row.section_id||!excluded.has(sectionKey(row.section_id)),result={...source};
+    for(const key of ['sections','assignments','evaluations','feedback','issues'])if(Array.isArray(source[key]))result[key]=source[key].filter(keep);
+    if(Array.isArray(source.evaluationHistory))result.evaluationHistory=source.evaluationHistory.filter(r=>!isExcludedCourse(r.course));
+    const remaining=new Set((result.assignments||[]).map(a=>a.faculty_id)),removed=new Set((source.assignments||[]).filter(a=>!keep(a)).map(a=>a.faculty_id));
+    if(Array.isArray(source.faculty))result.faculty=source.faculty.filter(p=>!removed.has(p.faculty_id)||remaining.has(p.faculty_id));
+    if(result.feedbackMeta&&Array.isArray(result.feedback))result.feedbackMeta={...result.feedbackMeta,entryCount:result.feedback.length,questionCounts:Object.fromEntries(feedbackQuestions.map(([q])=>[q,result.feedback.filter(r=>r.question===q).length]))};
+    return result;
+  }
   function excludeCourseAssistants(source){
     if(source?.termCode!=='20253')return source;
     const excluded=new Set(['barriaga','skshastr']);
@@ -57,13 +71,13 @@
     return [...terms].sort((a,b)=>b.termCode.localeCompare(a.termCode));
   }
   function build(payload,enrollment){
-    payload=excludeCourseAssistants(payload);
+    payload=excludeCourses(excludeCourseAssistants(payload),enrollment);
     if(payload?.schemaVersion!==1||!/^20\d{2}[123]$/.test(payload.termCode)||!Array.isArray(payload.faculty)||!Array.isArray(payload.assignments)||!Array.isArray(payload.evaluations)||!Array.isArray(payload.sections))throw Error('Invalid faculty dataset schema');
     const academic=period(payload.termCode);
     if(payload.sections.some(r=>!sectionKey(r.section_id).startsWith(payload.termCode+':')))throw Error('Cross-term faculty section');
     const people=unique(payload.faculty,r=>r.faculty_id,'faculty');
     const covered=unique(payload.sections,r=>sectionKey(r.section_id),'evaluation section');
-    const sourceRows=enrollment.records.filter(r=>r.year===academic.year&&r.term===academic.term);
+    const sourceRows=enrollment.records.filter(r=>r.year===academic.year&&r.term===academic.term&&!isExcludedCourse(r.course));
     const sectionMap=unique(sourceRows,r=>sectionKey(r.section,payload.termCode),'enrollment section');
     const assignments=unique(payload.assignments,r=>r.assignment_id,'assignment');
     const evaluations=unique(payload.evaluations,r=>r.assignment_id,'evaluation');
@@ -155,6 +169,6 @@
       evaluationHistory:normalizeEvaluationHistory(source.evaluationHistory,source.faculty)};
     return build(payload,enrollment);
   }
-  const api={period,unpack,academicYears,combine,semesterFor,excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
+  const api={isExcludedCourse,excludeCourses,period,unpack,academicYears,combine,semesterFor,excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);

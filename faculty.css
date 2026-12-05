@@ -117,3 +117,47 @@
 @media(max-width:700px){.faculty-comparison-workspace{padding:18px}.viz-instructor-picker label{min-height:44px}.viz-trend-changes{grid-template-columns:1fr}}
 
 .faculty-comparison-workspace label:has(#vizMode){display:none}.faculty-comparison-workspace .viz-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.viz-original-scores{margin:18px 0}.viz-original-scores>summary{cursor:pointer;color:#1669ab;font-weight:600}
+
+/* Multiple categories remain separate, with exact labeled points. */
+.viz-category-picker{padding:16px;border:1px solid #d0dfeb;border-radius:8px;margin:18px 0;background:#f8fbfe;min-width:0}
+.viz-category-picker legend{font-weight:600;font-size:15px;color:#294e6b;padding:0 5px}
+.viz-category-picker>div{display:flex;flex-wrap:wrap;gap:8px}.viz-category-picker label{display:flex;align-items:center;gap:7px;cursor:pointer;padding:10px 12px;border:1px solid #bccfdf;border-radius:6px;background:white;font-size:13px}
+.viz-category-picker input{width:17px;height:17px;margin:0;accent-color:#1669ab}.viz-category-picker label:has(input:checked){background:#eaf3fd;border-color:#2469a2}
+.viz-category-picker>button{margin-top:9px}.viz-category-trend+.viz-category-trend{margin-top:30px;padding-top:24px;border-top:2px solid #d7e2ec}
+.viz-longitudinal-chart .viz-point-score{font-weight:700;font-size:14px}
+.viz-trend-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.viz-legend-card{display:grid;grid-template-columns:13px minmax(0,1fr) auto;gap:9px;align-items:center;padding:12px;border:1px solid #d3e0eb;border-radius:7px;background:#fff;color:#294e6b}
+.viz-legend-card b{font-size:13px}.viz-legend-card small{display:block;font-size:11px;color:#617b94;margin-top:4px}.viz-legend-card>strong{font-size:23px;line-height:1.1;text-align:right}.viz-legend-card>strong small{display:inline;font-size:11px}
+.viz-same-semester{padding:20px;border:1px solid #d0dfeb;border-radius:8px;background:#fff;margin:22px 0}.viz-same-semester h5{font-size:19px;color:#234e70;margin:0 0 12px}.viz-semester-band th{background:#eaf2f9;color:#234e70;text-align:left;padding:13px}.viz-comparison-score{display:block;font-size:21px;color:#234e70;font-variant-numeric:tabular-nums}.viz-person-key{display:flex!important;align-items:center;gap:8px}.viz-person-key i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.viz-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.faculty-comparison-workspace .viz-controls{grid-template-columns:1fr}
+@media(max-width:700px){.viz-category-picker label{min-height:44px}.viz-trend-legend{grid-template-columns:1fr}.viz-same-semester{padding:14px}.viz-controls{grid-template-columns:1fr}}
+
+.viz-longitudinal-chart{min-width:900px}.viz-semester-context{font-size:11px;font-weight:400;margin-left:12px;color:#536f86}
+
+/* Compact review header and disclosure for period selection. */
+.faculty-intro-compact{padding:14px 18px!important;gap:12px;align-items:center;overflow:visible!important;margin-bottom:14px}
+.faculty-intro-compact>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
+.faculty-intro-compact h2{font-size:21px!important;line-height:1.3;margin:0!important}.faculty-intro-compact .faculty-term{font-size:11px;margin:0 0 0 8px;padding:4px 7px;vertical-align:middle}
+.faculty-intro-compact .faculty-access-badge{padding:0;margin:0;border:0;background:none;font-size:11px;white-space:nowrap}
+.faculty-intro-compact .faculty-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0}
+.faculty-intro-compact .btn{padding:9px 12px;font-size:12px;min-height:36px;white-space:nowrap}
+.faculty-more{position:relative}.faculty-more>summary{list-style:none;cursor:pointer}.faculty-more>summary::-webkit-details-marker{display:none}
+.faculty-more>div{position:absolute;right:0;top:calc(100% + 5px);z-index:30;min-width:250px;display:grid;gap:8px;padding:12px;border:1px solid #d0dfeb;border-radius:7px;background:white;box-shadow:0 8px 24px #183b5626}.faculty-more>div .btn{text-align:left;white-space:normal}
+.faculty-scope .faculty-filters{padding:12px 16px;gap:10px 14px;align-items:end}
+.faculty-period-disclosure{grid-column:1/-1;min-width:0}
+.faculty-period-disclosure>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;background:#f8fbfe;border:1px solid #d0dfeb;border-radius:6px;padding:10px 12px;color:#294e6b;font-size:12px;min-height:40px;box-sizing:border-box}
+.faculty-period-disclosure>summary::-webkit-details-marker{display:none}.faculty-period-disclosure>summary>span:first-child{font-weight:600}.faculty-period-disclosure>summary>strong{font-size:12px;font-weight:400;color:#536f86;flex:1}.faculty-period-action:after{content:'Change years / semesters ▾';color:#1266a6;font-weight:600}.faculty-period-disclosure[open] .faculty-period-action:after{content:'Done ▴'}
+.faculty-period-disclosure .faculty-period-picker{padding:12px 0 5px;border:0;margin:0}.faculty-period-disclosure .faculty-period-help{margin:0 0 8px;font-size:11px}.faculty-period-disclosure .faculty-year-options{display:flex;flex-direction:column;gap:6px}
+.faculty-period-disclosure .faculty-year-group{display:grid;grid-template-columns:140px 155px minmax(0,1fr);align-items:center;gap:10px;padding:8px 10px}.faculty-period-disclosure .faculty-year-count{margin:0;font-size:11px}.faculty-period-disclosure .faculty-year-choice{font-size:13px!important}.faculty-period-disclosure .faculty-semester-choice{padding:6px 9px!important;min-height:32px!important}
+.faculty-scope .faculty-filters input[type=search],.faculty-scope .faculty-filters select{min-height:36px;padding:8px 10px}
+.faculty-kpis{gap:10px;margin-bottom:12px}.faculty-kpis .kpi{padding:12px 15px}.faculty-kpis .kpi-label{font-size:10px}.faculty-kpis .kpi-value{font-size:27px;line-height:1.2;margin:8px 0}.faculty-kpis .kpi-note{font-size:11px;line-height:1.4}
+.faculty-context-single{margin:12px 0!important}.faculty-context-single>div{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:12px;padding:12px 16px!important}.faculty-context-single strong{font-size:11px}.faculty-context-single span{font-size:14px!important;margin:0!important}.faculty-context-single small{font-size:11px!important;margin:0!important}
+@media(max-width:900px){.faculty-intro-compact{flex-direction:column;align-items:stretch}.faculty-period-disclosure .faculty-year-group{grid-template-columns:140px minmax(0,1fr)}.faculty-period-disclosure .faculty-semester-options{grid-column:1/-1}.faculty-context-single>div{grid-template-columns:auto 1fr}.faculty-context-single small{grid-column:1/-1}}
+@media(max-width:700px){.faculty-intro-compact{padding:12px!important}.faculty-intro-compact h2{font-size:19px!important}.faculty-intro-compact .faculty-toolbar .btn{min-height:44px}.faculty-period-disclosure>summary{flex-wrap:wrap;gap:6px 10px}.faculty-period-disclosure>summary>strong{flex-basis:100%;order:3}.faculty-period-action{margin-left:auto}.faculty-period-action:after{content:'Change ▾'}.faculty-period-disclosure .faculty-semester-choice{min-height:44px!important}.faculty-kpis{gap:8px}.faculty-kpis .kpi{padding:11px}.faculty-more>div{right:auto;left:0;max-width:calc(100vw - 55px);min-width:225px}}
+
+/* Source-question word clouds, linked to the written entries. */
+.feedback-clouds{margin:20px 0 24px}.feedback-cloud-heading h4{font-size:19px;color:#234e70;margin:0 0 8px}.feedback-cloud-heading .fine{margin:0 0 14px}
+.feedback-cloud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.feedback-cloud-panel{padding:18px;border:1px solid #d1dfeb;border-radius:8px;background:#f8fbfe;min-width:0}.feedback-cloud-title{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.feedback-cloud-title h5{font-size:18px;color:#234e70;margin:0}.feedback-cloud-title>span{font-size:12px;color:#617b94}
+.feedback-word-cloud{display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;gap:7px 12px;min-height:165px;margin:15px 0;padding:10px;background:white;border:1px solid #e0e9f0;border-radius:6px}
+.feedback-cloud-word{font-family:inherit;line-height:1.25;font-weight:600;color:#235e8b;border:0;border-radius:4px;background:none;padding:3px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}.feedback-cloud-panel[data-cloud-question=least_valuable] .feedback-cloud-word{color:#765b87}.feedback-cloud-word sup{font-size:10px;font-weight:400;margin-left:3px;vertical-align:super}.feedback-cloud-word:hover,.feedback-cloud-word:focus-visible,.feedback-cloud-word-active{background:#eaf2fb;outline:2px solid #90b3d0;outline-offset:1px}.feedback-cloud-panel>.btn{font-size:12px}.feedback-cloud-method{margin-top:12px!important;font-size:11px!important}
+@media(max-width:700px){.feedback-cloud-grid{grid-template-columns:1fr}.feedback-cloud-panel{padding:14px}.feedback-cloud-word{min-height:36px}}
