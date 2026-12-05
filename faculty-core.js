@@ -44,13 +44,27 @@
     if(result.feedbackMeta&&Array.isArray(result.feedback))result.feedbackMeta={...result.feedbackMeta,entryCount:result.feedback.length,questionCounts:Object.fromEntries(feedbackQuestions.map(([q])=>[q,result.feedback.filter(r=>r.question===q).length]))};
     return result;
   }
+  function period(termCode='20253'){
+    if(typeof termCode!=='string'||!/^20\d{2}[123]$/.test(termCode))throw Error('Invalid academic term');
+    const calendar=Number(termCode.slice(0,4)),season={1:'spring',2:'summer',3:'fall'}[termCode.slice(-1)],start=season==='fall'?calendar:calendar-1;
+    return {termCode,term:season,label:season[0].toUpperCase()+season.slice(1)+' '+calendar,year:start+'-'+String(start+1).slice(-2),academicYear:start+'–'+String(start+1).slice(-2)};
+  }
+  function unpack(source){
+    const terms=source?.schemaVersion===2?source.terms:[source];
+    if(!Array.isArray(terms)||!terms.length||terms.length>12)throw Error('Invalid faculty semester collection');
+    const seen=new Set();
+    for(const t of terms){if(t?.schemaVersion!==1||typeof t.termCode!=='string')throw Error('Invalid faculty semester');period(t.termCode);if(seen.has(t.termCode))throw Error('Duplicate faculty semester');seen.add(t.termCode);}
+    return [...terms].sort((a,b)=>b.termCode.localeCompare(a.termCode));
+  }
   function build(payload,enrollment){
     payload=excludeCourseAssistants(payload);
-    if(payload?.schemaVersion!==1||payload.termCode!=='20253'||!Array.isArray(payload.faculty)||!Array.isArray(payload.assignments)||!Array.isArray(payload.evaluations)||!Array.isArray(payload.sections))throw Error('Invalid faculty dataset schema');
+    if(payload?.schemaVersion!==1||!/^20\d{2}[123]$/.test(payload.termCode)||!Array.isArray(payload.faculty)||!Array.isArray(payload.assignments)||!Array.isArray(payload.evaluations)||!Array.isArray(payload.sections))throw Error('Invalid faculty dataset schema');
+    const academic=period(payload.termCode);
+    if(payload.sections.some(r=>!sectionKey(r.section_id).startsWith(payload.termCode+':')))throw Error('Cross-term faculty section');
     const people=unique(payload.faculty,r=>r.faculty_id,'faculty');
     const covered=unique(payload.sections,r=>sectionKey(r.section_id),'evaluation section');
-    const sourceRows=enrollment.records.filter(r=>r.year==='2025-26'&&r.term==='fall');
-    const sectionMap=unique(sourceRows,r=>sectionKey(r.section),'enrollment section');
+    const sourceRows=enrollment.records.filter(r=>r.year===academic.year&&r.term===academic.term);
+    const sectionMap=unique(sourceRows,r=>sectionKey(r.section,payload.termCode),'enrollment section');
     const assignments=unique(payload.assignments,r=>r.assignment_id,'assignment');
     const evaluations=unique(payload.evaluations,r=>r.assignment_id,'evaluation');
     for(const a of assignments.values()){
@@ -74,7 +88,7 @@
       const assigned=sections.filter(s=>s.teaching.some(a=>a.faculty_id===p.faculty_id));
       return {...p,sections:assigned,unmatchedAssignments:[...assignments.values()].filter(a=>a.faculty_id===p.faculty_id&&!sectionMap.has(sectionKey(a.section_id)))};
     }).sort((a,b)=>a.last_name.localeCompare(b.last_name)||a.first_name.localeCompare(b.first_name));
-    return {payload,sections,profiles,feedback,unmatched:[...covered.keys()].filter(k=>!sectionMap.has(k)),source:enrollment.sources.find(s=>s.year==='2025-26'&&s.term==='fall')};
+    return {payload,period:academic,sections,profiles,feedback,unmatched:[...covered.keys()].filter(k=>!sectionMap.has(k)),source:enrollment.sources.find(s=>s.year===academic.year&&s.term===academic.term)};
   }
   function selectFeedback(model,{sectionKeys=null,entryIds=null,faculty='all',course='all',section='all',question='all',query='',page=1,pageSize=20}={}){
     const keys=sectionKeys?new Set(sectionKeys):null;
@@ -101,11 +115,11 @@
   function openLocalFile(text,enrollment){
     if(typeof text!=='string'||text.length>2000000)throw Error('Choose a prepared faculty JSON file smaller than 2 MB.');
     let source;try{source=JSON.parse(text.replace(/^\ufeff/,''));}catch{throw Error('This is not a valid faculty JSON file. Choose the prepared dashboard data file.');}
-    if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw Error('Choose the prepared Fall 2025 faculty data file, not a raw CSV or another dashboard file.');
+    if(source?.schemaVersion!==1||!/^20\d{2}[123]$/.test(source.termCode)||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw Error('Choose a prepared faculty semester file, not a raw CSV or another dashboard file.');
     if(!source.provenance||!Array.isArray(source.provenance.sourceFiles)||source.faculty.some(p=>typeof p.first_name!=='string'||typeof p.last_name!=='string'))throw Error('The faculty file is missing its names or source information.');
     source=excludeCourseAssistants(source);
     const pick=(r,keys)=>Object.fromEntries(keys.map(k=>[k,r[k]??null]));
-    const payload={schemaVersion:1,termCode:'20253',preparedAt:source.preparedAt,provenance:{evaluationExportDate:source.provenance.evaluationExportDate,scheduleLabel:source.provenance.scheduleLabel,sourceFiles:source.provenance.sourceFiles.map(r=>pick(r,['filename','sha256']))},policy:{approved:false,sourceValues:true,minimumResponses:null,scale:null},
+    const payload={schemaVersion:1,termCode:source.termCode,preparedAt:source.preparedAt,provenance:{evaluationExportDate:source.provenance.evaluationExportDate,scheduleLabel:source.provenance.scheduleLabel,sourceFiles:source.provenance.sourceFiles.map(r=>pick(r,['filename','sha256']))},policy:{approved:false,sourceValues:true,minimumResponses:null,scale:null},
       faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
       sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
       assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','teaching_share'])),
@@ -119,6 +133,6 @@
       evaluationHistory:normalizeEvaluationHistory(source.evaluationHistory,source.faculty)};
     return build(payload,enrollment);
   }
-  const api={excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
+  const api={period,unpack,excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);
