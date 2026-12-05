@@ -69,3 +69,51 @@
 @media(max-width:700px){.faculty-filters{grid-template-columns:1fr 1fr}.faculty-picker{align-items:stretch;flex-direction:column;gap:6px;padding:20px}.faculty-picker label{flex:auto}.faculty-semester-cards{grid-template-columns:1fr}.faculty-filters .faculty-search-label{grid-column:1/-1}}
 
 .faculty-scope{padding:0!important;margin-bottom:22px;overflow:visible}.faculty-scope .faculty-filters{border-radius:8px}.faculty-full-review .faculty-profile{max-height:none;overflow:visible}.faculty-scope .faculty-search-label{min-width:0!important}.faculty-scope .faculty-filters label{min-width:0}
+
+/* Explicit semester multi-selection */
+.faculty-scope .faculty-filters{grid-template-columns:minmax(145px,.9fr) minmax(280px,1.7fr) minmax(125px,.8fr) minmax(180px,1.2fr) minmax(160px,1fr) auto;align-items:start}
+.faculty-semesters{min-width:0;padding:0;margin:0;border:0}
+.faculty-semesters legend{font-size:11px;font-weight:600;color:#5d7185;padding:0;margin-bottom:6px}
+.faculty-semester-options{display:flex;flex-wrap:wrap;gap:6px}
+.faculty-scope .faculty-filters .faculty-semester-choice{display:flex;flex-direction:row;align-items:center;gap:7px;min-width:0;padding:9px 11px;border:1px solid #bccfdf;border-radius:6px;background:#fff;cursor:pointer;color:#294e6b;min-height:38px;font-size:12px;box-sizing:border-box}
+.faculty-semester-choice:has(input:checked){background:#eaf3fd!important;border-color:#2469a2!important;color:#164d7b!important}
+.faculty-semester-choice:focus-within{outline:2px solid #c69228;outline-offset:2px}
+.faculty-scope .faculty-filters .faculty-semester-choice input{width:17px;height:17px;min-height:0;margin:0;accent-color:#1669ab;flex:0 0 17px;cursor:pointer}
+.faculty-semester-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:6px;font-size:11px;color:#617b94}
+.faculty-select-all{border:0;background:transparent;color:#1266a6;text-decoration:underline;padding:2px;font:inherit;cursor:pointer;min-height:24px}
+@media(max-width:1250px){.faculty-scope .faculty-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.faculty-semesters{grid-column:span 2}}
+@media(max-width:700px){.faculty-scope .faculty-filters{grid-template-columns:1fr 1fr}.faculty-semesters{grid-column:1/-1;grid-row:2}.faculty-scope .faculty-filters .faculty-semester-choice{padding:11px;min-height:44px}.faculty-semesters legend{font-size:12px}}
+
+.faculty-semester-choice span{white-space:nowrap}
+@media(max-width:700px){.faculty-scope .faculty-filters>label:has(#facultyYear){grid-column:1/-1}}
+
+/* Academic-year parents with independent semester children */
+.faculty-scope .faculty-filters{grid-template-columns:minmax(130px,1fr) minmax(220px,2fr) minmax(180px,1fr) auto}
+.faculty-period-picker{grid-column:1/-1;min-width:0;border:0;padding:0 0 18px;margin:0 0 5px;border-bottom:1px solid #d7e2ec}
+.faculty-period-picker>legend{font-size:14px;font-weight:600;color:#294e6b;padding:0}
+.faculty-period-help{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:7px 0 15px;font-size:12px;color:#617b94}
+.faculty-year-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.faculty-year-group{padding:16px;background:#f8fbfe;border:1px solid #d0dfeb;border-radius:8px;min-width:0}
+.faculty-scope .faculty-filters .faculty-year-choice{flex-direction:row;align-items:center;gap:9px;font-size:15px;color:#234e70;cursor:pointer}
+.faculty-scope .faculty-filters .faculty-year-choice input{width:19px;height:19px;min-height:0;margin:0;accent-color:#1669ab;cursor:pointer}
+.faculty-year-count{display:block;font-size:11px;color:#617b94;margin:6px 0 13px 28px}
+@media(max-width:700px){.faculty-scope .faculty-filters{grid-template-columns:1fr 1fr}.faculty-year-options{grid-template-columns:1fr}.faculty-period-picker{grid-row:1}.faculty-scope .faculty-filters .faculty-search-label{grid-column:1/-1}}
+
+.faculty-scope .faculty-filters .faculty-semester-choice{flex:0 0 auto}
+.faculty-comparison-workspace{padding:28px;min-width:0;background:#f9fbfd}
+.faculty-comparison-workspace>h3{font-size:24px;color:#233b50;margin:0 0 12px}
+.viz-instructor-picker{padding:16px;border:1px solid #d0dfeb;border-radius:8px;margin:18px 0;background:#f8fbfe;min-width:0}
+.viz-instructor-picker legend{font-weight:600;font-size:15px;color:#294e6b;padding:0 5px}
+.viz-instructor-picker>div{display:flex;flex-wrap:wrap;gap:10px}
+.viz-instructor-picker label{display:flex;align-items:center;gap:7px;cursor:pointer;padding:9px 12px;border:1px solid #bccfdf;border-radius:6px;background:white;font-size:13px}
+.viz-instructor-picker input{width:17px;height:17px;margin:0;accent-color:#1669ab}
+.viz-instructor-picker label:has(input:checked){background:#eaf3fd;border-color:#2469a2}
+.viz-longitudinal h5{font-size:18px;margin:15px 0 10px}.viz-trend-legend{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.viz-trend-legend span{display:flex;align-items:center;gap:6px;font-size:13px}.viz-trend-legend i{width:13px;height:13px;display:inline-block;border-radius:50%}
+.viz-longitudinal-chart{display:block;width:100%;min-width:600px;height:auto;background:white;border:1px solid #e0e8ef;border-radius:7px}
+.viz-longitudinal-chart text{fill:#536f86;font-size:13px;font-family:inherit}
+.viz-trend-changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:16px 0}.viz-trend-changes p{padding:12px;background:#edf4fa;border-radius:6px;font-size:13px;margin:0}
+.viz-section-context{margin:18px 0;padding:14px;border:1px solid #d0dfeb;border-radius:6px}.viz-section-context summary,.viz-trend summary{cursor:pointer;color:#1669ab;font-weight:600}
+@media(max-width:700px){.faculty-comparison-workspace{padding:18px}.viz-instructor-picker label{min-height:44px}.viz-trend-changes{grid-template-columns:1fr}}
+
+.faculty-comparison-workspace label:has(#vizMode){display:none}.faculty-comparison-workspace .viz-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.viz-original-scores{margin:18px 0}.viz-original-scores>summary{cursor:pointer;color:#1669ab;font-weight:600}

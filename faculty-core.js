@@ -98,13 +98,13 @@
   function combine(terms,enrollment){
     const ordered=unpack({schemaVersion:2,terms}).reverse(),models=ordered.map(t=>build(t,enrollment));
     if(models.length===1)return models[0];
-    const years=new Set(models.map(m=>m.period.year));if(years.size!==1)throw Error('Choose semesters within one academic year');
+    const years=new Set(models.map(m=>m.period.year));
     const sections=models.flatMap(m=>m.sections),people=new Map();
     for(const m of models)for(const p of m.profiles)people.set(p.faculty_id,p);
     const profiles=[...people.values()].map(p=>({...p,sections:sections.filter(s=>s.teaching.some(a=>a.faculty_id===p.faculty_id)),unmatchedAssignments:models.flatMap(m=>m.profiles.find(q=>q.faculty_id===p.faculty_id)?.unmatchedAssignments||[])})).sort((a,b)=>a.last_name.localeCompare(b.last_name)||a.first_name.localeCompare(b.first_name));
     const policies=models.map(m=>m.payload.policy),first=policies[0],sameScale=!!first?.scale&&policies.every(p=>p?.scaleVerified&&p.scale?.min===first.scale.min&&p.scale?.max===first.scale.max);
     const policy=sameScale?{...first}:{approved:false,scaleVerified:false,scale:null};
-    return {combined:true,models,period:{...models[0].period,termCode:null,term:null,label:'Academic year '+models[0].period.academicYear},
+    return {combined:true,models,period:{...models[0].period,termCode:null,term:null,year:years.size===1?models[0].period.year:null,academicYear:years.size===1?models[0].period.academicYear:null,label:years.size===1?'Academic year '+models[0].period.academicYear:years.size+' academic years · '+models.length+' semesters'},
       payload:{schemaVersion:2,termCode:null,preparedAt:models.map(m=>m.payload.preparedAt||'').sort().at(-1),policy,
         provenance:{sourceFiles:models.flatMap(m=>m.payload.provenance?.sourceFiles||[])},issues:models.flatMap(m=>m.payload.issues||[]),
         feedbackMeta:{available:models.some(m=>m.payload.feedbackMeta?.available),sourceFilename:'Multiple semester sources; see each entry'},
