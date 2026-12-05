@@ -78,21 +78,23 @@ export async function loadGitHub(env,fetcher=fetch){
 export function loadConnectedSource(env){return env.FACULTY_DATA_SOURCE==='github'?loadGitHub(env):loadSharePoint(env);}
 function pick(row,keys){return Object.fromEntries(keys.map(k=>[k,row[k]??null]));}
 export function projectDataset(source,env={}){
+  if(source?.schemaVersion===2){let terms;try{terms=FacultyEngine.unpack(source);}catch{throw httpError(502,'The faculty semester collection is invalid.');}return {schemaVersion:2,preparedAt:source.preparedAt,terms:terms.map(t=>projectDataset(t,env))};}
   source=FacultyEngine.excludeCourseAssistants(source);
-  if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw httpError(502,'The faculty dataset has an unsupported schema.');
-  // Fall 2025 questionnaire scale confirmed by the source owner on Dec 4, 2026.
+  if(source?.schemaVersion!==1||!/^20\d{2}[123]$/.test(source.termCode)||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw httpError(502,'The faculty dataset has an unsupported schema.');
+  if(source.sections.some(r=>!FacultyEngine.sectionKey(r.section_id).startsWith(source.termCode+':')))throw httpError(502,'A faculty section belongs to a different semester.');
+  // Questionnaire uses the source-owner-confirmed 1–4 rating scale.
   const min=Number(env.FACULTY_MIN_RESPONSES),scaleMin=Number(env.FACULTY_SCALE_MIN??1),scaleMax=Number(env.FACULTY_SCALE_MAX??4);
   const scaleVerified=Number.isFinite(scaleMin)&&Number.isFinite(scaleMax)&&scaleMax>scaleMin;
   const minimumVerified=!!env.FACULTY_MIN_RESPONSES?.trim()&&Number.isInteger(min)&&min>0;
   const approved=env.FACULTY_EVALUATION_POLICY_APPROVED==='true'&&minimumVerified&&scaleVerified;
   const scoreStatus=!scaleVerified?'Evaluation scale settings need correction.':approved?'Reported source averages on the confirmed scale; the configured reporting minimum applies.':'Reported source averages for authorized internal review. Minimum-response reporting rule not confirmed; no assumed minimum is applied.';
   return {
-    schemaVersion:1,termCode:'20253',preparedAt:source.preparedAt,
+    schemaVersion:1,termCode:source.termCode,preparedAt:source.preparedAt,
     provenance:source.provenance,
     policy:{approved,sourceValues:!approved,scaleVerified,scoreStatus,minimumResponses:minimumVerified?min:null,scale:scaleVerified?{min:scaleMin,max:scaleMax}:null},
     faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
-    sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
-    assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','teaching_share'])),
+    sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
+    assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','in_schedule','teaching_share'])),
     evaluations:source.evaluations.map(r=>{
       const eligible=!approved||(Number.isInteger(r.responded)&&r.responded>=min);
       const validScore=v=>v==null||(typeof v==='number'&&Number.isFinite(v)&&v>=scaleMin&&v<=scaleMax);
