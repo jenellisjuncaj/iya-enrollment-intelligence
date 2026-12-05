@@ -138,6 +138,20 @@
     const pages=Math.max(1,Math.ceil(entries.length/pageSize)),current=Math.max(1,Math.min(pages,page));
     return {entries:entries.slice((current-1)*pageSize,current*pageSize),total:entries.length,page:current,pages,masked:entries.filter(r=>r.redaction_count>0).length};
   }
+  function teachingUnits(section,facultyId){
+    const ids=new Set((section.teaching||[]).map(a=>a.faculty_id)),variable=/variable|range/i.test(section.unitType||'');
+    const courseUnits=!section.unitsAssumed&&!variable&&Number.isFinite(section.reportedCredits)&&section.reportedCredits>=0?section.reportedCredits:null;
+    const instructorCount=ids.size,assigned=ids.has(facultyId),allocatedUnits=courseUnits!==null&&assigned&&instructorCount>0?courseUnits/instructorCount:null;
+    return {courseUnits,instructorCount,allocatedUnits,status:courseUnits===null?'Units missing or unverified':!assigned?'Instructor assignment unavailable':instructorCount>1?'Equal split across '+instructorCount+' listed instructors':'Single listed instructor'};
+  }
+  function teachingLoad(model,person){
+    const full=model.profiles.find(p=>p.faculty_id===person.faculty_id)||person,sections=[...new Map(full.sections.map(s=>[s.key,s])).values()],models=model.combined?model.models:[model];
+    const summarizeLoad=rows=>({sections:rows.length,knownCourseUnits:rows.reduce((n,r)=>n+(r.courseUnits??0),0),knownTeachingUnits:rows.reduce((n,r)=>n+(r.allocatedUnits??0),0),unknownUnits:rows.filter(r=>r.courseUnits===null).length,unknownAllocation:rows.filter(r=>r.courseUnits!==null&&r.allocatedUnits===null).length,coTaught:rows.filter(r=>r.instructorCount>1).length});
+    return academicYears(models.map(m=>m.payload)).map(year=>{
+      const terms=year.terms.map(term=>{const rows=sections.filter(s=>s.key.startsWith(term.termCode+':')).map(section=>({section,...teachingUnits(section,person.faculty_id)}));return {...term,rows,...summarizeLoad(rows)};});
+      return {...year,terms,...summarizeLoad(terms.flatMap(t=>t.rows))};
+    });
+  }
   function summary(sections){return sections.reduce((s,r)=>{s.sections++;s.enrollment+=r.enrolled??0;if(r.enrolled==null)s.missingEnrollment++;if(r.hasEvaluation)s.evaluated++;if(r.coTaught)s.coTaught++;if(r.reportedCredits==null){s.unknownUnitSections++;s.unknownUnitEnrollment+=r.enrolled??0;}else s.knownSch+=(r.enrolled??0)*r.reportedCredits;return s;},{sections:0,enrollment:0,missingEnrollment:0,evaluated:0,coTaught:0,knownSch:0,unknownUnitSections:0,unknownUnitEnrollment:0});}
   function select(model,{program='all',query='',coverage='all'}={}){
     const q=query.trim().toLowerCase();
@@ -169,6 +183,6 @@
       evaluationHistory:normalizeEvaluationHistory(source.evaluationHistory,source.faculty)};
     return build(payload,enrollment);
   }
-  const api={isExcludedCourse,excludeCourses,period,unpack,academicYears,combine,semesterFor,excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
+  const api={teachingUnits,teachingLoad,isExcludedCourse,excludeCourses,period,unpack,academicYears,combine,semesterFor,excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);
