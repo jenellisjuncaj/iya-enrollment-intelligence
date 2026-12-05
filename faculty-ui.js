@@ -11,7 +11,7 @@
   let config=null,client=null,model=null,selected=null,view='directory',state={program:'all',query:'',coverage:'all'},epoch=0,lockTimer=null;
   let feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
   let chartState={metric:F.categories[0][0],mode:'own'},comparisonState={metric:F.categories[0][0],mode:'course',course:'ACAD 176'},feedbackReturnView='directory';
-  let connecting=false,datasets=[],selectedTerms=[],periodsExpanded=false;
+  let connecting=false,datasets=[],selectedTerms=[];
   const academic=()=>model?.period||F.period(model?.payload.termCode||'20253');
   function changeSemester(choice){
     const codes=choice==='all'?datasets.map(t=>t.termCode):Array.isArray(choice)?[...new Set(choice)]:[choice];
@@ -24,11 +24,10 @@
     feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};chartState={metric:F.categories[0][0],mode:'own'};
   }
   function semesterPicker(){
-    const groups=F.academicYears(datasets.filter(t=>selectedTerms.includes(t.termCode))),summary=groups.map(g=>g.label).join(', ')+' · '+selectedTerms.length+' semester'+(selectedTerms.length===1?'':'s');
-    return '<details id="facultyPeriodChooser" class="faculty-period-disclosure" '+(periodsExpanded?'open':'')+'><summary><span>Years &amp; semesters</span><strong>'+esc(summary)+'</strong><span class="faculty-period-action" aria-hidden="true"></span></summary><fieldset class="faculty-period-picker"><legend class="sr-only">Academic years &amp; semesters</legend><div class="faculty-period-help"><span id="facultySemesterHint" role="status" aria-live="polite">Check one or more years, or choose individual semesters.</span><button type="button" id="facultySelectAllTerms" class="faculty-select-all">Select all years</button></div><div class="faculty-year-options">'+F.academicYears(datasets).map(group=>{
+    return '<section id="facultyPeriodChooser" class="faculty-period-disclosure faculty-period-always"><fieldset class="faculty-period-picker"><legend>Academic years &amp; semesters</legend><div class="faculty-period-help"><span id="facultySemesterHint" role="status" aria-live="polite">Check one or more years, or choose individual semesters.</span><button type="button" id="facultySelectAllTerms" class="faculty-select-all">Select all years</button></div><div class="faculty-year-options">'+F.academicYears(datasets).map(group=>{
       const count=group.terms.filter(t=>selectedTerms.includes(t.termCode)).length;
       return '<div class="faculty-year-group" role="group" aria-labelledby="facultyYearLabel-'+esc(group.year)+'"><label class="faculty-year-choice"><input type="checkbox" id="facultyYear-'+esc(group.year)+'" data-faculty-year="'+esc(group.year)+'" '+(count===group.terms.length?'checked':'')+' aria-describedby="facultyYearCount-'+esc(group.year)+'"><span id="facultyYearLabel-'+esc(group.year)+'">'+esc(group.label)+'</span></label><span class="faculty-year-count" id="facultyYearCount-'+esc(group.year)+'">'+count+' of '+group.terms.length+' semesters selected</span><div class="faculty-semester-options">'+group.terms.map(t=>'<label class="faculty-semester-choice" for="facultyTerm-'+esc(t.termCode)+'"><input type="checkbox" id="facultyTerm-'+esc(t.termCode)+'" data-faculty-semester="'+esc(t.termCode)+'" '+(selectedTerms.includes(t.termCode)?'checked':'')+' aria-describedby="facultySemesterHint"><span>'+esc(t.label)+'</span></label>').join('')+'</div></div>';
-    }).join('')+'</div></fieldset></details>';
+    }).join('')+'</div></fieldset></section>';
   }
   function button(text,id,primary=false){return '<button type="button" class="btn '+(primary?'primary':'')+'" id="'+id+'">'+text+'</button>';}
   function lock(message='Open your faculty data'){
@@ -119,7 +118,6 @@
     view=next;
   }
   function bind(){
-    if(document.getElementById('facultyPeriodChooser'))document.getElementById('facultyPeriodChooser').ontoggle=e=>{periodsExpanded=e.target.open;};
     document.querySelectorAll('[data-faculty-year]').forEach(input=>{
       const group=F.academicYears(datasets).find(g=>g.year===input.dataset.facultyYear),codes=group.terms.map(t=>t.termCode),count=codes.filter(c=>selectedTerms.includes(c)).length;
       input.indeterminate=count>0&&count<codes.length;
