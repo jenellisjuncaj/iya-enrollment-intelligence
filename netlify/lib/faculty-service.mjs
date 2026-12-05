@@ -80,19 +80,24 @@ function pick(row,keys){return Object.fromEntries(keys.map(k=>[k,row[k]??null]))
 export function projectDataset(source,env={}){
   source=FacultyEngine.excludeCourseAssistants(source);
   if(source?.schemaVersion!==1||source.termCode!=='20253'||!['faculty','sections','assignments','evaluations','issues'].every(k=>Array.isArray(source[k])))throw httpError(502,'The faculty dataset has an unsupported schema.');
-  const min=Number(env.FACULTY_MIN_RESPONSES),scaleMin=Number(env.FACULTY_SCALE_MIN),scaleMax=Number(env.FACULTY_SCALE_MAX);
-  const approved=env.FACULTY_EVALUATION_POLICY_APPROVED==='true'&&Number.isInteger(min)&&min>0&&env.FACULTY_SCALE_MIN!==undefined&&env.FACULTY_SCALE_MAX!==undefined&&Number.isFinite(scaleMin)&&Number.isFinite(scaleMax)&&scaleMax>scaleMin;
+  // Fall 2025 questionnaire scale confirmed by the source owner on Dec 4, 2026.
+  const min=Number(env.FACULTY_MIN_RESPONSES),scaleMin=Number(env.FACULTY_SCALE_MIN??1),scaleMax=Number(env.FACULTY_SCALE_MAX??4);
+  const scaleVerified=Number.isFinite(scaleMin)&&Number.isFinite(scaleMax)&&scaleMax>scaleMin;
+  const minimumVerified=!!env.FACULTY_MIN_RESPONSES?.trim()&&Number.isInteger(min)&&min>0;
+  const approved=env.FACULTY_EVALUATION_POLICY_APPROVED==='true'&&minimumVerified&&scaleVerified;
+  const scoreStatus=!scaleVerified?'Evaluation scale settings need correction.':approved?'Reported source averages on the confirmed scale; the configured reporting minimum applies.':'Reported source averages for authorized internal review. Minimum-response reporting rule not confirmed; no assumed minimum is applied.';
   return {
     schemaVersion:1,termCode:'20253',preparedAt:source.preparedAt,
     provenance:source.provenance,
-    policy:{approved,minimumResponses:approved?min:null,scale:approved?{min:scaleMin,max:scaleMax}:null},
+    policy:{approved,sourceValues:!approved,scaleVerified,scoreStatus,minimumResponses:minimumVerified?min:null,scale:scaleVerified?{min:scaleMin,max:scaleMax}:null},
     faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
     sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
     assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','teaching_share'])),
     evaluations:source.evaluations.map(r=>{
-      const valid=approved&&Number.isInteger(r.responded)&&r.responded>=min;
-      const scoresValid=scoreKeys.every(k=>r[k]==null||(typeof r[k]==='number'&&r[k]>=scaleMin&&r[k]<=scaleMax));
-      return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename']),...Object.fromEntries(scoreKeys.map(k=>[k,valid&&scoresValid?r[k]??null:null])),ratingStatus:!approved?'Instrument scale and reporting policy awaiting verification':!valid?'Below approved reporting minimum or response count unavailable':!scoresValid?'Source rating falls outside the verified scale':'Reported category means'};
+      const eligible=!approved||(Number.isInteger(r.responded)&&r.responded>=min);
+      const validScore=v=>v==null||(typeof v==='number'&&Number.isFinite(v)&&v>=scaleMin&&v<=scaleMax);
+      const hasInvalid=scoreKeys.some(k=>!validScore(r[k]));
+      return {...pick(r,['assignment_id','section_id','faculty_id','invited','responded','response_rate_source','raw_included_submitted_records','raw_responded_difference','export_date_from_filename']),...Object.fromEntries(scoreKeys.map(k=>[k,scaleVerified&&eligible&&validScore(r[k])?r[k]??null:null])),ratingStatus:!scaleVerified?scoreStatus:!eligible?'Below configured reporting minimum or response count unavailable':hasInvalid?'Out-of-range category values omitted. '+scoreStatus:scoreStatus};
     }),
     issues:source.issues.map(r=>pick(r,['section_id','faculty_id','issue','detail'])),
     feedback:FacultyEngine.normalizeFeedback(source.feedback,source.assignments),
