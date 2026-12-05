@@ -83,6 +83,16 @@ jobs:
           console.log(`Refreshed ${records.length} Spring 2027 IYA sections.`);
           NODE
 
+            - name: Set up pnpm
+        if: steps.pacific-time.outputs.run == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+
+      - name: Install dependencies
+        if: steps.pacific-time.outputs.run == 'true'
+        run: pnpm install --frozen-lockfile
+
       - name: Rebuild browser data
         if: steps.pacific-time.outputs.run == 'true'
         run: node build.cjs
