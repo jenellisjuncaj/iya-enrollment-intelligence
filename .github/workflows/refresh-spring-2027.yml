@@ -83,7 +83,7 @@ jobs:
           console.log(`Refreshed ${records.length} Spring 2027 IYA sections.`);
           NODE
 
-            - name: Set up pnpm
+      - name: Set up pnpm
         if: steps.pacific-time.outputs.run == 'true'
         uses: pnpm/action-setup@v4
         with:
