@@ -90,6 +90,28 @@
     }).sort((a,b)=>a.last_name.localeCompare(b.last_name)||a.first_name.localeCompare(b.first_name));
     return {payload,period:academic,sections,profiles,feedback,unmatched:[...covered.keys()].filter(k=>!sectionMap.has(k)),source:enrollment.sources.find(s=>s.year===academic.year&&s.term===academic.term)};
   }
+  function academicYears(terms){
+    const groups=new Map();
+    for(const t of unpack({schemaVersion:2,terms})){const p=period(t.termCode);if(!groups.has(p.year))groups.set(p.year,{year:p.year,label:'AY '+p.academicYear,terms:[]});groups.get(p.year).terms.push(p);}
+    return [...groups.values()].sort((a,b)=>b.year.localeCompare(a.year)).map(g=>({...g,terms:g.terms.sort((a,b)=>a.termCode.localeCompare(b.termCode))}));
+  }
+  function combine(terms,enrollment){
+    const ordered=unpack({schemaVersion:2,terms}).reverse(),models=ordered.map(t=>build(t,enrollment));
+    if(models.length===1)return models[0];
+    const years=new Set(models.map(m=>m.period.year));if(years.size!==1)throw Error('Choose semesters within one academic year');
+    const sections=models.flatMap(m=>m.sections),people=new Map();
+    for(const m of models)for(const p of m.profiles)people.set(p.faculty_id,p);
+    const profiles=[...people.values()].map(p=>({...p,sections:sections.filter(s=>s.teaching.some(a=>a.faculty_id===p.faculty_id)),unmatchedAssignments:models.flatMap(m=>m.profiles.find(q=>q.faculty_id===p.faculty_id)?.unmatchedAssignments||[])})).sort((a,b)=>a.last_name.localeCompare(b.last_name)||a.first_name.localeCompare(b.first_name));
+    const policies=models.map(m=>m.payload.policy),first=policies[0],sameScale=!!first?.scale&&policies.every(p=>p?.scaleVerified&&p.scale?.min===first.scale.min&&p.scale?.max===first.scale.max);
+    const policy=sameScale?{...first}:{approved:false,scaleVerified:false,scale:null};
+    return {combined:true,models,period:{...models[0].period,termCode:null,term:null,label:'Academic year '+models[0].period.academicYear},
+      payload:{schemaVersion:2,termCode:null,preparedAt:models.map(m=>m.payload.preparedAt||'').sort().at(-1),policy,
+        provenance:{sourceFiles:models.flatMap(m=>m.payload.provenance?.sourceFiles||[])},issues:models.flatMap(m=>m.payload.issues||[]),
+        feedbackMeta:{available:models.some(m=>m.payload.feedbackMeta?.available),sourceFilename:'Multiple semester sources; see each entry'},
+        evaluationHistory:models.flatMap(m=>m.payload.evaluationHistory||[])},
+      sections,profiles,feedback:models.flatMap(m=>m.feedback),unmatched:models.flatMap(m=>m.unmatched),source:null};
+  }
+  function semesterFor(model,section){const code=sectionKey(typeof section==='string'?section:section.key).split(':')[0];return model.combined?model.models.find(m=>m.payload.termCode===code):model;}
   function selectFeedback(model,{sectionKeys=null,entryIds=null,faculty='all',course='all',section='all',question='all',query='',page=1,pageSize=20}={}){
     const keys=sectionKeys?new Set(sectionKeys):null;
     const sections=new Map(model.sections.filter(s=>!keys||keys.has(s.key)).map(s=>[s.key,s]));
@@ -133,6 +155,6 @@
       evaluationHistory:normalizeEvaluationHistory(source.evaluationHistory,source.faculty)};
     return build(payload,enrollment);
   }
-  const api={period,unpack,excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
+  const api={period,unpack,academicYears,combine,semesterFor,excludeCourseAssistants,sectionKey,build,summary,select,responseRate,csv,categories,openLocalFile,feedbackQuestions,normalizeFeedback,selectFeedback,normalizeEvaluationHistory};
   if(typeof module!=='undefined')module.exports=api;else root.FacultyEngine=api;
 })(typeof window==='undefined'?globalThis:window);

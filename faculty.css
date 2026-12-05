@@ -49,3 +49,23 @@
 .faculty-login-dialog{width:min(440px,calc(100% - 32px));padding:28px;border:1px solid #cbdbea;border-radius:12px;color:#203b52;background:#fff}.faculty-login-dialog::backdrop{background:rgba(16,38,58,.55)}.faculty-login-dialog h2{font-size:22px;margin:0 0 12px}.faculty-login-dialog p{font-size:13px;line-height:1.6}.faculty-login-dialog label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;margin:17px 0}.faculty-login-dialog [hidden]{display:none!important}.faculty-login-dialog input{width:100%;min-height:44px}.faculty-login-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}#facultyIdentityMessage{color:#9b3a21}
 
 .viz-policy-status{padding:14px 16px;border:1px solid #cadcec;border-left:4px solid #2469a2;border-radius:5px;background:#edf4fb;color:#294f70;font-size:13px;line-height:1.7}.viz-policy-status strong{display:block;margin-bottom:3px}
+
+/* Academic-year hierarchy and full-width faculty review */
+.faculty-filters{display:grid;grid-template-columns:minmax(160px,1fr) minmax(190px,1.2fr) minmax(130px,.8fr) minmax(220px,1.5fr) minmax(180px,1fr) auto}
+.faculty-filters label,.faculty-picker label{min-width:0}
+.faculty-full-review{width:100%;min-width:0}
+.faculty-picker{display:flex;align-items:center;gap:24px;padding:24px 30px;border-bottom:1px solid #d7e2ec;background:#f8fbfe}
+.faculty-picker label{display:grid;gap:8px;flex:0 1 420px;font-weight:600;color:#355b79}
+.faculty-picker select{width:100%;padding:13px 16px;border:1px solid #bccfdf;border-radius:6px;background:#fff;color:#183a56;font:inherit;min-height:48px}
+.faculty-picker p{color:#617b94;font-size:14px}
+.faculty-full-review .faculty-profile{width:100%;min-width:0;box-sizing:border-box;border-left:0}
+.faculty-semester-overview{padding:24px 0;border-bottom:1px solid #d7e2ec;margin-bottom:26px}
+.faculty-semester-overview h4{margin:0 0 16px}
+.faculty-semester-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.faculty-semester-cards article{padding:20px;background:#fff;border:1px solid #d0dfeb;border-top:3px solid #2469a2;border-radius:8px}
+.faculty-semester-cards h5{font-size:18px;margin:0 0 12px;color:#23597e}
+.faculty-semester-cards p{font-size:14px;color:#617b94;margin:10px 0 0}
+@media(max-width:1200px){.faculty-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.faculty-filters .faculty-search-label{grid-column:auto}}
+@media(max-width:700px){.faculty-filters{grid-template-columns:1fr 1fr}.faculty-picker{align-items:stretch;flex-direction:column;gap:6px;padding:20px}.faculty-picker label{flex:auto}.faculty-semester-cards{grid-template-columns:1fr}.faculty-filters .faculty-search-label{grid-column:1/-1}}
+
+.faculty-scope{padding:0!important;margin-bottom:22px;overflow:visible}.faculty-scope .faculty-filters{border-radius:8px}.faculty-full-review .faculty-profile{max-height:none;overflow:visible}.faculty-scope .faculty-search-label{min-width:0!important}.faculty-scope .faculty-filters label{min-width:0}

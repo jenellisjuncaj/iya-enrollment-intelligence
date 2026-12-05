@@ -12,9 +12,10 @@
     ['pace','Workload & pace',/\b(workload|pace|pacing|rushed|deadline\w*|time.consum\w*|too.fast|too.slow|overwhelm\w*)\b/i]
   ];
   const format=v=>v==null?'Unavailable':Number(v).toFixed(2);
+  const termLabel=s=>({fall:'Fall',spring:'Spring',summer:'Summer'}[s.term]+' '+(s.term==='fall'?s.year.slice(0,4):String(Number(s.year.slice(0,4))+1)));
   function series(model,p,state){
     const sections=(state.mode==='course'?model.sections:p.sections).filter(s=>s.course===state.course);
-    return sections.flatMap(s=>s.teaching.filter(a=>state.mode==='course'||a.faculty_id===p.faculty_id).map(a=>({section:s,assignment:a,label:s.section+' · '+a.faculty.first_name+' '+a.faculty.last_name})));
+    return sections.flatMap(s=>s.teaching.filter(a=>state.mode==='course'||a.faculty_id===p.faculty_id).map(a=>({section:s,assignment:a,label:termLabel(s)+' · '+s.section+' · '+a.faculty.first_name+' '+a.faculty.last_name})));
   }
   function axis(model,F){
     const verified=(model.payload.policy?.scaleVerified||model.payload.policy?.approved)&&model.payload.policy.scale?.max>0;
@@ -47,7 +48,7 @@
   function scoreOverview(rows,scale,F,state){
     return '<div class="viz-score-overview">'+rows.map((r,i)=>{
       const e=r.assignment.evaluation;
-      return '<section class="viz-score-card"><div class="viz-score-heading"><strong>'+esc(r.assignment.faculty.first_name+' '+r.assignment.faculty.last_name)+'</strong><span>Section '+esc(r.section.section)+'</span></div><p class="viz-score-response">'+(e?.responded==null?'Survey responses unavailable':e.responded+' / '+(e.invited??'unavailable')+' survey responses / invited')+' · '+(e?.invited>0&&e.responded!=null?(100*e.responded/e.invited).toFixed(1)+'% response rate':'Response rate unavailable')+'</p>'+F.categories.map(([key,label])=>{
+      return '<section class="viz-score-card"><div class="viz-score-heading"><strong>'+esc(r.assignment.faculty.first_name+' '+r.assignment.faculty.last_name)+'</strong><span>'+esc(termLabel(r.section))+' · Section '+esc(r.section.section)+'</span></div><p class="viz-score-response">'+(e?.responded==null?'Survey responses unavailable':e.responded+' / '+(e.invited??'unavailable')+' survey responses / invited')+' · '+(e?.invited>0&&e.responded!=null?(100*e.responded/e.invited).toFixed(1)+'% response rate':'Response rate unavailable')+'</p>'+F.categories.map(([key,label])=>{
         const v=e?.[key];
         return '<button type="button" class="viz-score-button '+(key===state.metric?'viz-score-active':'')+'" data-viz-assignment="'+esc(r.assignment.assignment_id)+'" data-viz-metric="'+esc(key)+'" aria-label="'+esc(label)+' '+format(v)+' for '+esc(r.label)+'; show evidence"><span class="viz-score-label">'+esc(label)+'</span><span class="viz-score-track" aria-hidden="true">'+(v==null?'':'<i style="width:'+Math.max(0,Math.min(100,100*v/scale.max))+'%;background:'+colors[i%colors.length]+'"></i>')+'</span><strong class="'+(v==null?'viz-score-unavailable':'')+'">'+format(v)+'</strong></button>';
       }).join('')+'</section>';
@@ -66,7 +67,7 @@
   function renderThemes(model,p,F,state){
     if(!model.payload.feedbackMeta?.available)return '<p class="fine">Open the feedback-enabled faculty JSON to explore student feedback topics.</p>';
     const groups=themeGroups(model,p,state);
-    return '<div class="viz-theme-intro"><strong>'+esc(state.course)+' · feedback topics for '+esc(p.first_name+' '+p.last_name)+'</strong><p>Suggested keyword groupings, not AI-written findings. A comment may appear in several topics. Counts are comment entries, not unique students. Click a bar to read the matching evidence.</p></div><div class="viz-theme-grid">'+groups.map(g=>{
+    return '<div class="viz-theme-intro"><strong>'+esc(state.course)+' · feedback topics for '+esc(p.first_name+' '+p.last_name)+'</strong><p>'+esc(model.period?.label)+' · Suggested keyword groupings, not AI-written findings. A comment may appear in several topics. Counts are comment entries, not unique students. Click a bar to read the matching evidence.</p></div><div class="viz-theme-grid">'+groups.map(g=>{
       const max=Math.max(1,...g.topics.map(t=>t.ids.length));
       return '<article class="viz-theme-panel"><h5>'+g.label+'</h5><p class="fine">'+g.entries.length+' entries · '+(g.id==='valued'?'Most valuable aspects question':'Improvement and least valuable aspects questions')+'</p>'+g.topics.map(t=>'<button type="button" class="viz-theme-bar" data-viz-theme="'+t.key+'" data-viz-group="'+g.id+'" aria-label="Read '+t.ids.length+' '+esc(t.name)+' entries"><span>'+esc(t.name)+'</span><i><em style="width:'+(100*t.ids.length/max)+'%"></em></i><b>'+t.ids.length+'</b></button>').join('')+(!g.topics.length?'<p class="fine">No entries match these source questions in this course.</p>':'')+'</article>';
     }).join('')+'</div><details class="viz-topic-method"><summary>How suggested topics are grouped</summary><p>Local keyword rules match assignment clarity, feedback/assessment, practical application, collaboration, teaching approach, support/interaction, and workload/pace. Unmatched comments appear as Other / uncategorized. Rules do not infer sentiment, teaching quality or causal effects.</p></details>';
