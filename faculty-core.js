@@ -96,7 +96,9 @@
       nullableNumber(row.enrolled);nullableNumber(row.capacity);
       const teaching=[...assignments.values()].filter(a=>sectionKey(a.section_id)===key).map(a=>({...a,faculty:people.get(a.faculty_id),evaluation:evaluations.get(a.assignment_id)??null}));
       const evaluation=covered.get(key)??null;
-      return {...row,key,teaching,evaluation,coTaught:teaching.length>1,hasEvaluation:teaching.some(a=>a.evaluation!==null),reportedCredits:row.unitsAssumed?null:row.credits??null};
+      const scheduled=evaluation?.schedule_units_verified===true;
+      if(scheduled)nullableNumber(evaluation.schedule_reported_units);
+      return {...row,key,teaching,evaluation,coTaught:teaching.length>1,hasEvaluation:teaching.some(a=>a.evaluation!==null),reportedCredits:scheduled?evaluation.schedule_reported_units:row.unitsAssumed?null:row.credits??null,...(scheduled?{unitsAssumed:false,unitType:evaluation.schedule_reported_units===null?'Variable':null,unitsSource:evaluation.schedule_units_source}:{})};
     });
     const profiles=[...people.values()].map(p=>{
       const assigned=sections.filter(s=>s.teaching.some(a=>a.faculty_id===p.faculty_id));
@@ -146,6 +148,15 @@
   }
   function teachingLoad(model,person){
     const full=model.profiles.find(p=>p.faculty_id===person.faculty_id)||person,sections=[...new Map(full.sections.map(s=>[s.key,s])).values()],models=model.combined?model.models:[model];
+    // Keep assigned IR sections missing from the enrollment snapshot in the load
+    // audit as unknown units; do not invent enrollment records for them.
+    for(const m of models){for(const a of m.payload.assignments||[]){
+      if(a.faculty_id!==person.faculty_id||sections.some(s=>s.key===sectionKey(a.section_id)))continue;
+      const source=m.payload.sections.find(s=>s.section_id===a.section_id);
+      if(!source||isExcludedCourse(source.course_id_source))continue;
+      const teaching=m.payload.assignments.filter(r=>r.section_id===a.section_id);
+      sections.push({key:sectionKey(a.section_id),section:a.section_id.split('-')[0],course:String(source.course_id_source).replace('-',' '),teaching,reportedCredits:source.schedule_units_verified?nullableNumber(source.schedule_reported_units):null,unitType:source.schedule_reported_units==null?'Unknown':null,unmatchedEnrollment:true});
+    }}
     const summarizeLoad=rows=>({sections:rows.length,knownCourseUnits:rows.reduce((n,r)=>n+(r.courseUnits??0),0),knownTeachingUnits:rows.reduce((n,r)=>n+(r.allocatedUnits??0),0),unknownUnits:rows.filter(r=>r.courseUnits===null).length,unknownAllocation:rows.filter(r=>r.courseUnits!==null&&r.allocatedUnits===null).length,coTaught:rows.filter(r=>r.instructorCount>1).length});
     return academicYears(models.map(m=>m.payload)).map(year=>{
       const terms=year.terms.map(term=>{const rows=sections.filter(s=>s.key.startsWith(term.termCode+':')).map(section=>({section,...teachingUnits(section,person.faculty_id)}));return {...term,rows,...summarizeLoad(rows)};});

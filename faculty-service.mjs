@@ -97,7 +97,7 @@ export function projectDataset(source,env={}){
     provenance:source.provenance,
     policy:{approved,sourceValues:!approved,scaleVerified,scoreStatus,minimumResponses:minimumVerified?min:null,scale:scaleVerified?{min:scaleMin,max:scaleMax}:null},
     faculty:source.faculty.map(r=>pick(r,['faculty_id','first_name','last_name','email','appointment_type','fte'])),
-    sections:source.sections.map(r=>pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','schedule_student_count','evaluation_invited_min','evaluation_invited_max'])),
+    sections:source.sections.map(r=>({...pick(r,['section_id','course_id_source','session_source','modality_source','september_schedule_student_count','schedule_student_count','evaluation_invited_min','evaluation_invited_max']),...(r.schedule_units_verified===true?{schedule_units_verified:true,...pick(r,['schedule_reported_units','schedule_unit_values','schedule_units_source'])}:{})})),
     assignments:source.assignments.map(r=>pick(r,['assignment_id','section_id','faculty_id','role_source','evaluation_ta_flag_source','in_september_schedule','in_schedule','teaching_share'])),
     evaluations:source.evaluations.map(r=>{
       const eligible=!approved||(Number.isInteger(r.responded)&&r.responded>=min);

@@ -187,3 +187,11 @@
 .faculty-period-always .faculty-year-options{gap:6px}
 
 .faculty-selected-context span:last-child{flex-basis:auto}
+
+/* Keep semester rows and their subtotal inside a distinct academic-year group. */
+.faculty-teaching-load .faculty-load-year-heading th{background:#193e57;color:#fff;padding:14px 16px;border-bottom:0;text-align:left}
+.faculty-load-year-heading span{font-size:16px;font-weight:700;display:inline-block;margin-right:24px}
+.faculty-load-year-heading small{font-size:12px;font-weight:400;color:#e1ebf3;display:inline-block}
+.faculty-teaching-load .faculty-load-year+.faculty-load-year .faculty-load-year-heading th{border-top:22px solid #fff;background-clip:padding-box}
+.faculty-teaching-load .faculty-load-total th,.faculty-teaching-load .faculty-load-total td{background:#e5eff6;border-top:2px solid #6b8da5;border-bottom:2px solid #6b8da5;padding-top:14px;padding-bottom:14px}
+@media(max-width:600px){.faculty-load-year-heading small{display:block;margin-top:5px}.faculty-load-year-heading span{font-size:15px}}
