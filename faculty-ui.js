@@ -11,7 +11,7 @@
   let config=null,client=null,model=null,selected=null,view='directory',state={program:'all',query:'',coverage:'all'},epoch=0,lockTimer=null;
   let feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
   let chartState={metric:F.categories[0][0],mode:'own'},comparisonState={metric:F.categories[0][0],mode:'course',course:'ACAD 176'},feedbackReturnView='directory';
-  let connecting=false,datasets=[],selectedTerms=[];
+  let connecting=false,datasets=[],selectedTerms=[],collectionIndex=null,pageHeaders={},loadingTerms=false;
   const academic=()=>model?.period||F.period(model?.payload.termCode||'20253');
   function changeSemester(choice){
     const codes=choice==='all'?datasets.map(t=>t.termCode):Array.isArray(choice)?[...new Set(choice)]:[choice];
@@ -23,6 +23,42 @@
     view=view==='comparison'?'comparison':'directory';state={program:'all',query:'',coverage:'all'};
     feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};chartState={metric:F.categories[0][0],mode:'own'};
   }
+  async function ensureSemesters(codes,current,onProgress=()=>{}){
+    const index=collectionIndex,headers={...pageHeaders};
+    const missing=codes.filter(code=>!datasets.some(t=>t.termCode===code&&Array.isArray(t.assignments)));
+    if(!index&&missing.length)throw Error('Faculty semester information is unavailable. Refresh records.');
+    for(let offset=0;offset<missing.length;offset+=3){
+      if(current!==epoch)return;
+      onProgress('Loading selected semesters '+(offset+1)+'–'+Math.min(offset+3,missing.length)+' of '+missing.length+'…');
+      const batch=await Promise.all(missing.slice(offset,offset+3).map(async code=>{
+        const response=await fetch('/api/faculty?term='+encodeURIComponent(code)+'&version='+encodeURIComponent(index.preparedAt),{headers,cache:'no-store',credentials:'same-origin'});
+        let data;try{data=await response.json();}catch{throw Error('A faculty semester returned an invalid response.');}
+        if(!response.ok)throw Error(data.error||'A faculty semester could not be loaded. Refresh records to try again.');
+        if(data.schemaVersion!==2||data.preparedAt!==index.preparedAt||!Array.isArray(data.terms)||data.terms.length!==1||data.terms[0].termCode!==code)throw Error('Faculty semesters did not match. Refresh records to try again.');
+        return data.terms[0];
+      }));
+      if(current!==epoch)return;
+      for(const term of batch)datasets[datasets.findIndex(t=>t.termCode===term.termCode)]=term;
+    }
+  }
+  function setSemesterBusy(){
+    document.querySelectorAll('[data-faculty-year], [data-faculty-semester], #facultySelectAllTerms, #facultyRefresh').forEach(n=>n.disabled=loadingTerms);
+    root.setAttribute('aria-busy',String(loadingTerms));
+  }
+  function chooseSemesters(choice,focusId){
+    if(loadingTerms)return;
+    const codes=choice==='all'?datasets.map(t=>t.termCode):[...new Set(choice)];
+    const apply=()=>{changeSemester(codes);render();document.getElementById(focusId)?.focus({preventScroll:true});};
+    if(codes.every(c=>datasets.some(t=>t.termCode===c&&Array.isArray(t.assignments)))){apply();return;}
+    const current=epoch;loadingTerms=true;setSemesterBusy();
+    const hint=document.getElementById('facultySemesterHint');hint.className='';
+    ensureSemesters(codes,current,text=>{if(current===epoch)hint.textContent=text;}).then(()=>{
+      if(current!==epoch)return;loadingTerms=false;apply();
+    }).catch(error=>{
+      if(current!==epoch)return;loadingTerms=false;render();
+      const status=document.getElementById('facultySemesterHint');status.textContent=error.message;status.className='faculty-error';
+    });
+  }
   function semesterPicker(){
     return '<section id="facultyPeriodChooser" class="faculty-period-disclosure faculty-period-always"><fieldset class="faculty-period-picker"><legend>Academic years &amp; semesters</legend><div class="faculty-period-help"><span id="facultySemesterHint" role="status" aria-live="polite">Check one or more years, or choose individual semesters.</span><button type="button" id="facultySelectAllTerms" class="faculty-select-all">Select all years</button></div><div class="faculty-year-options">'+F.academicYears(datasets).map(group=>{
       const count=group.terms.filter(t=>selectedTerms.includes(t.termCode)).length;
@@ -31,7 +67,7 @@
   }
   function button(text,id,primary=false){return '<button type="button" class="btn '+(primary?'primary':'')+'" id="'+id+'">'+text+'</button>';}
   function lock(message='Open your faculty data'){
-    epoch++;clearTimeout(lockTimer);model=null;datasets=[];selected=null;comparisonState={metric:F.categories[0][0],mode:'course',course:'ACAD 176'};feedbackReturnView='directory';chartState={metric:F.categories[0][0],mode:'own'};feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
+    epoch++;clearTimeout(lockTimer);model=null;datasets=[];collectionIndex=null;pageHeaders={};loadingTerms=false;selected=null;comparisonState={metric:F.categories[0][0],mode:'course',course:'ACAD 176'};feedbackReturnView='directory';chartState={metric:F.categories[0][0],mode:'own'};feedbackState={faculty:'all',course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};
     root.innerHTML='<section class="card faculty-lock"><div class="eyebrow">FACULTY & TEACHING</div><h2>Connected faculty workspace</h2><p>Faculty records load automatically from the connected source for authorized reviewers.</p><div class="faculty-lock-actions">'+button('Sign in','facultyConnect',true)+'</div><div id="facultyAccessMessage" role="status" aria-live="polite">'+esc(message)+'</div></section>';
     document.getElementById('facultyConnect').onclick=()=>connect(true);
   }
@@ -65,33 +101,24 @@
         if(current!==epoch)return;client.setActiveAccount(token.account);headers.Authorization='Bearer '+token.accessToken;
       }else if(config.mode!=='local'||location.hostname!=='127.0.0.1')throw Error('Unsupported faculty connection mode.');
       message.textContent='Loading and validating faculty records…';
-      response=await fetch('/api/faculty',{headers,cache:'no-store',credentials:'same-origin'});
+      response=await fetch('/api/faculty?index=1',{headers,cache:'no-store',credentials:'same-origin'});
       let payload;try{payload=await response.json();}catch{throw Error('The faculty service returned an invalid response.');}
       if(!response.ok)throw Error(payload.error||'Faculty records are unavailable.');
       if(current!==epoch)return;
       if(payload.schemaVersion===3){
         if(payload.delivery!=='semester-pages'||typeof payload.preparedAt!=='string'||!Array.isArray(payload.terms)||!payload.terms.length||payload.terms.length>60)throw Error('The faculty semester index is invalid.');
-        const index=payload,codes=index.terms.map(t=>t.termCode);
+        const codes=payload.terms.map(t=>t.termCode);
         if(codes.some(c=>typeof c!=='string'||!/^20\d{2}[123]$/.test(c))||new Set(codes).size!==codes.length)throw Error('The faculty semester index is invalid.');
-        const loaded=[];
-        // Bound concurrent source reads; all pages use the same verified
-        // session and revision. Do not render a partially loaded collection.
-        for(let offset=0;offset<codes.length;offset+=3){
-          if(current!==epoch)return;
-          message.textContent='Loading faculty semesters '+(offset+1)+'–'+Math.min(offset+3,codes.length)+' of '+codes.length+'…';
-          const batch=await Promise.all(codes.slice(offset,offset+3).map(async code=>{
-            const page=await fetch('/api/faculty?term='+encodeURIComponent(code)+'&version='+encodeURIComponent(index.preparedAt),{headers,cache:'no-store',credentials:'same-origin'});
-            let data;try{data=await page.json();}catch{throw Error('A faculty semester returned an invalid response.');}
-            if(!page.ok)throw Error(data.error||'A faculty semester could not be loaded. Refresh records to try again.');
-            if(data.schemaVersion!==2||data.preparedAt!==index.preparedAt||!Array.isArray(data.terms)||data.terms.length!==1||data.terms[0].termCode!==code)throw Error('Faculty semesters did not match. Refresh records to try again.');
-            return data.terms[0];
-          }));
-          loaded.push(...batch);
-        }
+        collectionIndex=payload;pageHeaders={...headers};
+        datasets=F.unpack({schemaVersion:2,terms:codes.map(termCode=>({schemaVersion:1,termCode}))});
+        const requested=selectedTerms.length&&selectedTerms.every(c=>codes.includes(c))?[...selectedTerms]:[datasets[0].termCode];
+        await ensureSemesters(requested,current,text=>{message.textContent=text;});
         if(current!==epoch)return;
-        payload={schemaVersion:2,preparedAt:index.preparedAt,terms:loaded};
+        changeSemester(requested);
+      }else{
+        collectionIndex=null;pageHeaders={};datasets=F.unpack(payload);
+        changeSemester(selectedTerms.length&&selectedTerms.every(c=>datasets.some(t=>t.termCode===c))?selectedTerms:datasets[0].termCode);
       }
-      const nextDatasets=F.unpack(payload);datasets=nextDatasets;changeSemester(selectedTerms.length&&selectedTerms.every(c=>nextDatasets.some(t=>t.termCode===c))?selectedTerms:nextDatasets[0].termCode);
       lockTimer=setTimeout(()=>{if(client)client.clearCache();if(config?.mode==='netlify')window.FacultyIdentity?.logout();lock('Session locked. Sign in to reload connected records.');},20*60*1000);
       render();
     }catch(error){
@@ -110,7 +137,7 @@
       '<section class="card faculty-workspace">'+
       '<div class="faculty-viewbar"><div role="tablist" aria-label="Faculty workspace view">'+[['directory','Faculty directory'],['comparison','Compare instructors'],['coverage','Section coverage'],['feedback','Student feedback'],['quality','Data quality']].map(([id,label])=>'<button type="button" role="tab" id="facultyTab-'+id+'" aria-controls="facultyPanel" aria-selected="'+(view===id)+'" tabindex="'+(view===id?'0':'-1')+'" data-faculty-view="'+id+'">'+label+'</button>').join('')+'</div>'+button('Export section coverage','facultyExport')+'</div><p class="fine faculty-results" id="facultyResults" aria-live="polite">'+esc(resultsText)+'</p><div role="tabpanel" id="facultyPanel" aria-labelledby="facultyTab-'+view+'">'+(view==='directory'?directory(selection):view==='comparison'?courseComparison(selection):view==='coverage'?coverage(selection.sections):view==='feedback'?feedbackNavigation()+window.FeedbackView.render(model,selection,feedbackState,F)+feedbackNavigation():quality())+'</div></section>'+
       '<details class="card faculty-provenance"><summary>Sources, definitions & reporting limits</summary><p>ACAD 419 Professional Internship is excluded from faculty reporting, counts, comparisons and exports across all periods. Join key: term code + section number. Faculty assignments are a many-to-many relationship; co-taught enrollments overlap across faculty profiles. No school-wide headcount or workload total is inferred from assignments.</p><div>'+(model.combined?model.models:[model]).map(m=>'<p><strong>'+esc(m.period.label)+'</strong> · Enrollment source retrieved '+esc(m.source?.retrievedAt??'date unavailable')+'. Original observation date: '+esc(m.source?.originalAsOf??'not supplied')+'. Dataset prepared '+esc(m.payload.preparedAt)+'.</p>').join('')+'</div><ul>'+sources.sourceFiles.map(f=>'<li>'+esc(f.filename)+'</li>').join('')+'</ul><p>Missing evaluation records do not imply poor performance or that a section was not taught. Source category averages are not combined into an overall faculty score. Survey respondents may appear in multiple instructor evaluations. Written feedback, when included, uses submitted source records and automated masking; identifying narratives may remain. Raw source response rows are not loaded.</p></details>';
-    bind();
+    bind();setSemesterBusy();
   }
   function feedbackNavigation(){return '<nav class="feedback-backbar" aria-label="Return to faculty workspace"><button type="button" class="btn primary" data-feedback-back>← Back to '+(feedbackReturnView==='comparison'?'instructor comparison':'faculty directory')+'</button><span>Return to evaluation scores and source context.</span></nav>';}
   function courseComparison(selection){
@@ -145,15 +172,15 @@
       input.indeterminate=count>0&&count<codes.length;
       input.onchange=e=>{const next=e.target.checked?[...new Set([...selectedTerms,...codes])]:selectedTerms.filter(c=>!codes.includes(c));
         if(!next.length){e.target.checked=true;document.getElementById('facultySemesterHint').textContent='Keep at least one semester selected.';return;}
-        changeSemester(next);render();document.getElementById('facultyYear-'+group.year).focus({preventScroll:true});};
+        chooseSemesters(next,'facultyYear-'+group.year);};
     });
     if(document.getElementById('facultyPerson'))document.getElementById('facultyPerson').onchange=e=>{selected=e.target.value;feedbackState={faculty:selected,course:'all',section:'all',question:'all',query:'',page:1,pageSize:10};chartState={metric:F.categories[0][0],mode:'own'};render();document.getElementById('facultyPerson').focus();};
     document.querySelectorAll('[data-faculty-semester]').forEach(input=>input.onchange=e=>{
       const code=e.target.dataset.facultySemester,codes=e.target.checked?[...selectedTerms,code]:selectedTerms.filter(c=>c!==code);
       if(!codes.length){e.target.checked=true;document.getElementById('facultySemesterHint').textContent='Keep at least one semester selected.';return;}
-      changeSemester(codes);render();document.getElementById('facultyTerm-'+code).focus({preventScroll:true});
+      chooseSemesters(codes,'facultyTerm-'+code);
     });
-    if(document.getElementById('facultySelectAllTerms'))document.getElementById('facultySelectAllTerms').onclick=()=>{changeSemester('all');render();document.getElementById('facultySelectAllTerms').focus({preventScroll:true});};
+    if(document.getElementById('facultySelectAllTerms'))document.getElementById('facultySelectAllTerms').onclick=()=>{chooseSemesters('all','facultySelectAllTerms');};
     document.getElementById('facultyProgram').value=state.program;document.getElementById('facultyCoverage').value=state.coverage;
     document.getElementById('facultyProgram').onchange=e=>{state.program=e.target.value;feedbackState.page=1;render();document.getElementById('facultyProgram').focus();};
     document.getElementById('facultyCoverage').onchange=e=>{state.coverage=e.target.value;feedbackState.page=1;render();document.getElementById('facultyCoverage').focus();};
