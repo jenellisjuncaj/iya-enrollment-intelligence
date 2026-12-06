@@ -1,6 +1,10 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import FacultyEngine from '../../faculty-core.js';
 
+// Text JSON stays below Netlify's 6 MB buffered response limit, including
+// projection overhead. https://docs.netlify.com/build/functions/configuration/
+export const MAX_FACULTY_SOURCE_BYTES=5_250_000;
+export const MAX_FACULTY_RESPONSE_BYTES=5_500_000;
 export const allowedRoles=['Faculty.Reviewer','Faculty.Dean','Faculty.Provost'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const scoreKeys=['course.design.avg','instruction.practice.avg','inclusion.practice.avg','assessment.practice.avg','course.impact.avg'];
@@ -60,7 +64,7 @@ export async function loadSharePoint(env,fetcher=fetch){
   const response=await fetcher(url,{headers:{Authorization:'Bearer '+token.access_token},signal:AbortSignal.timeout(20000)});
   if(!response.ok)throw httpError(502,'The restricted dataset is unavailable. No prior faculty data has been substituted.');
   const text=await response.text();
-  if(text.length>2000000)throw httpError(502,'The faculty dataset exceeds the supported size.');
+  if(Buffer.byteLength(text,'utf8')>MAX_FACULTY_SOURCE_BYTES)throw httpError(502,'The faculty dataset exceeds the supported size.');
   try{return JSON.parse(text);}catch{throw httpError(502,'The faculty source is not valid JSON.');}
 }
 export async function loadGitHub(env,fetcher=fetch){
@@ -72,7 +76,7 @@ export async function loadGitHub(env,fetcher=fetch){
   const response=await fetcher(url.href,{headers:{Authorization:'Bearer '+env.FACULTY_GITHUB_TOKEN,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2026-03-10'},redirect:'error',signal:AbortSignal.timeout(20000)});
   if(!response.ok)throw httpError(502,'The private GitHub dataset could not be read. Ask the administrator to check the file path and repository credential.');
   const text=await response.text();
-  if(text.length>2000000)throw httpError(502,'The faculty dataset exceeds the supported size.');
+  if(Buffer.byteLength(text,'utf8')>MAX_FACULTY_SOURCE_BYTES)throw httpError(502,'The faculty dataset exceeds the supported size.');
   try{return JSON.parse(text);}catch{throw httpError(502,'The private GitHub source is not valid JSON.');}
 }
 export function loadConnectedSource(env){return env.FACULTY_DATA_SOURCE==='github'?loadGitHub(env):loadSharePoint(env);}
@@ -113,6 +117,8 @@ export async function facultyResponse(request,env,dependencies={}){
   try{
     await authorize(request.headers.get('authorization'),env,dependencies);
     const source=await (dependencies.load||loadConnectedSource)(env);
-    return new Response(JSON.stringify(projectDataset(source,env)),{headers:responseHeaders});
+    const body=JSON.stringify(projectDataset(source,env));
+    if(Buffer.byteLength(body,'utf8')>MAX_FACULTY_RESPONSE_BYTES)throw httpError(502,'The faculty response exceeds the supported size. Ask the administrator to split the dataset before adding more semesters.');
+    return new Response(body,{headers:responseHeaders});
   }catch(error){return new Response(JSON.stringify({error:error.status?error.message:'The faculty service is unavailable. Try again later.'}),{status:error.status||502,headers:responseHeaders});}
 }
