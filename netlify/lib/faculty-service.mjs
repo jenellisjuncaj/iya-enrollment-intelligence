@@ -1,7 +1,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import FacultyEngine from '../../faculty-core.js';
 
-export const MAX_FACULTY_SOURCE_BYTES=4_500_000;
+export const MAX_FACULTY_SOURCE_BYTES=5_250_000;
 export const allowedRoles=['Faculty.Reviewer','Faculty.Dean','Faculty.Provost'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const scoreKeys=['course.design.avg','instruction.practice.avg','inclusion.practice.avg','assessment.practice.avg','course.impact.avg'];
