@@ -121,7 +121,9 @@ export async function facultyResponse(request,env,dependencies={}){
     const source=await (dependencies.load||loadConnectedSource)(env);
     const url=new URL(request.url),term=url.searchParams.get('term');
     let payload;
-    if(term!==null){
+    if(term===null&&url.searchParams.get('index')==='1'&&source.schemaVersion===2){
+      payload={schemaVersion:3,delivery:'semester-pages',preparedAt:String(source.preparedAt||''),terms:FacultyEngine.unpack(source).map(t=>({termCode:t.termCode}))};
+    }else if(term!==null){
       if(!/^20\d{2}[123]$/.test(term))throw httpError(400,'Choose a valid faculty semester.');
       const version=url.searchParams.get('version');
       if(version!==null&&version!==String(source.preparedAt||''))throw httpError(409,'Faculty data changed while loading. Refresh records to load a consistent version.');
