@@ -69,6 +69,28 @@
       let payload;try{payload=await response.json();}catch{throw Error('The faculty service returned an invalid response.');}
       if(!response.ok)throw Error(payload.error||'Faculty records are unavailable.');
       if(current!==epoch)return;
+      if(payload.schemaVersion===3){
+        if(payload.delivery!=='semester-pages'||typeof payload.preparedAt!=='string'||!Array.isArray(payload.terms)||!payload.terms.length||payload.terms.length>60)throw Error('The faculty semester index is invalid.');
+        const index=payload,codes=index.terms.map(t=>t.termCode);
+        if(codes.some(c=>typeof c!=='string'||!/^20\d{2}[123]$/.test(c))||new Set(codes).size!==codes.length)throw Error('The faculty semester index is invalid.');
+        const loaded=[];
+        // Bound concurrent source reads; all pages use the same verified
+        // session and revision. Do not render a partially loaded collection.
+        for(let offset=0;offset<codes.length;offset+=3){
+          if(current!==epoch)return;
+          message.textContent='Loading faculty semesters '+(offset+1)+'–'+Math.min(offset+3,codes.length)+' of '+codes.length+'…';
+          const batch=await Promise.all(codes.slice(offset,offset+3).map(async code=>{
+            const page=await fetch('/api/faculty?term='+encodeURIComponent(code)+'&version='+encodeURIComponent(index.preparedAt),{headers,cache:'no-store',credentials:'same-origin'});
+            let data;try{data=await page.json();}catch{throw Error('A faculty semester returned an invalid response.');}
+            if(!page.ok)throw Error(data.error||'A faculty semester could not be loaded. Refresh records to try again.');
+            if(data.schemaVersion!==2||data.preparedAt!==index.preparedAt||!Array.isArray(data.terms)||data.terms.length!==1||data.terms[0].termCode!==code)throw Error('Faculty semesters did not match. Refresh records to try again.');
+            return data.terms[0];
+          }));
+          loaded.push(...batch);
+        }
+        if(current!==epoch)return;
+        payload={schemaVersion:2,preparedAt:index.preparedAt,terms:loaded};
+      }
       const nextDatasets=F.unpack(payload);datasets=nextDatasets;changeSemester(selectedTerms.length&&selectedTerms.every(c=>nextDatasets.some(t=>t.termCode===c))?selectedTerms:nextDatasets[0].termCode);
       lockTimer=setTimeout(()=>{if(client)client.clearCache();if(config?.mode==='netlify')window.FacultyIdentity?.logout();lock('Session locked. Sign in to reload connected records.');},20*60*1000);
       render();

@@ -65,7 +65,7 @@
   }
   function unpack(source){
     const terms=source?.schemaVersion===2?source.terms:[source];
-    if(!Array.isArray(terms)||!terms.length||terms.length>12)throw Error('Invalid faculty semester collection');
+    if(!Array.isArray(terms)||!terms.length||terms.length>60)throw Error('Invalid faculty semester collection');
     const seen=new Set();
     for(const t of terms){if(t?.schemaVersion!==1||typeof t.termCode!=='string')throw Error('Invalid faculty semester');period(t.termCode);if(seen.has(t.termCode))throw Error('Duplicate faculty semester');seen.add(t.termCode);}
     return [...terms].sort((a,b)=>b.termCode.localeCompare(a.termCode));

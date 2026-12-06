@@ -3,7 +3,9 @@ import FacultyEngine from '../../faculty-core.js';
 
 // Text JSON stays below Netlify's 6 MB buffered response limit, including
 // projection overhead. https://docs.netlify.com/build/functions/configuration/
-export const MAX_FACULTY_SOURCE_BYTES=5_250_000;
+// The source is read server-side. Browser responses are independently capped
+// and large collections are delivered as authenticated semester pages.
+export const MAX_FACULTY_SOURCE_BYTES=24_000_000;
 export const MAX_FACULTY_RESPONSE_BYTES=5_500_000;
 export const allowedRoles=['Faculty.Reviewer','Faculty.Dean','Faculty.Provost'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -117,8 +119,26 @@ export async function facultyResponse(request,env,dependencies={}){
   try{
     await authorize(request.headers.get('authorization'),env,dependencies);
     const source=await (dependencies.load||loadConnectedSource)(env);
-    const body=JSON.stringify(projectDataset(source,env));
-    if(Buffer.byteLength(body,'utf8')>MAX_FACULTY_RESPONSE_BYTES)throw httpError(502,'The faculty response exceeds the supported size. Ask the administrator to split the dataset before adding more semesters.');
+    const url=new URL(request.url),term=url.searchParams.get('term');
+    let payload;
+    if(term!==null){
+      if(!/^20\d{2}[123]$/.test(term))throw httpError(400,'Choose a valid faculty semester.');
+      const version=url.searchParams.get('version');
+      if(version!==null&&version!==String(source.preparedAt||''))throw httpError(409,'Faculty data changed while loading. Refresh records to load a consistent version.');
+      const selected=FacultyEngine.unpack(source).find(t=>t.termCode===term);
+      if(!selected)throw httpError(404,'That faculty semester is not available.');
+      payload={schemaVersion:2,preparedAt:source.preparedAt,terms:[projectDataset(selected,env)]};
+    }else{
+      payload=projectDataset(source,env);
+      if(Buffer.byteLength(JSON.stringify(payload),'utf8')>MAX_FACULTY_RESPONSE_BYTES&&source.schemaVersion===2){
+        // Refuse a collection containing an oversized individual term rather
+        // than returning a manifest whose page could never be loaded.
+        if(payload.terms.some(t=>Buffer.byteLength(JSON.stringify({schemaVersion:2,preparedAt:source.preparedAt,terms:[t]}),'utf8')>MAX_FACULTY_RESPONSE_BYTES))throw httpError(502,'The faculty response exceeds the supported size. Ask the administrator to split the affected semester.');
+        payload={schemaVersion:3,delivery:'semester-pages',preparedAt:String(source.preparedAt||''),terms:payload.terms.map(t=>({termCode:t.termCode}))};
+      }
+    }
+    const body=JSON.stringify(payload);
+    if(Buffer.byteLength(body,'utf8')>MAX_FACULTY_RESPONSE_BYTES)throw httpError(502,'The faculty response exceeds the supported size. Ask the administrator to split the affected semester.');
     return new Response(body,{headers:responseHeaders});
   }catch(error){return new Response(JSON.stringify({error:error.status?error.message:'The faculty service is unavailable. Try again later.'}),{status:error.status||502,headers:responseHeaders});}
 }
