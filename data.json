@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2026-12-27T17:10:58.614Z",
+  "preparedAt": "2026-12-28T19:53:42.721Z",
   "historicalBasis": "User confirmed one saved end-of-semester count per semester; original observation dates not provided. 2026–27 is in progress.",
   "records": [
     {
@@ -19473,7 +19473,7 @@
       "capacity": 32,
       "course": "ACAD 176",
       "credits": 4,
-      "enrolled": 17,
+      "enrolled": 18,
       "number": "176",
       "prefix": "ACAD",
       "section": "10201",
@@ -19713,7 +19713,7 @@
       "capacity": 93,
       "course": "ACAD 307",
       "credits": 4,
-      "enrolled": 27,
+      "enrolled": 28,
       "number": "307",
       "prefix": "ACAD",
       "section": "10252",
@@ -20958,7 +20958,7 @@
       "available": true,
       "excluded": 0,
       "originalAsOf": null,
-      "retrievedAt": "2026-12-27T17:10:58.614Z",
+      "retrievedAt": "2026-12-28T19:53:42.721Z",
       "sections": 72,
       "sourceType": "USC API snapshot",
       "term": "spring",
